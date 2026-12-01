@@ -1,0 +1,46 @@
+id: restart
+area: internet
+title: {en: "Restart the internet box the safe way"}
+intro: {en: "Happy to walk you through a safe restart. It fixes a lot."}
+intents:
+  en:
+    - "how do I restart my router"
+    - "reboot the modem"
+    - "how to unplug and restart the internet"
+    - "power cycle my wifi box"
+    - "turn the router off and on"
+    - "what's the right way to restart the modem"
+  es:
+    - "cómo reinicio el router"
+    - "reiniciar el módem"
+    - "cómo desconecto y reinicio el internet"
+    - "apagar y prender la cajita del wifi"
+    - "cuál es la forma correcta de reiniciar el módem"
+    - "quiero reiniciar el internet"
+requires: []
+steps:
+  - id: s1
+    label: {en: "unplugged the internet box"}
+    say: {en: "Unplug the power cord from your internet box (both boxes, if you have two). Don't press the little pinhole button: that's a factory reset, not a restart."}
+    how: {en: "Follow each box's power cord to the wall or power strip and pull it out there."}
+    why: {en: "Pulling the power is the safe way. Never use the pinhole button: it erases your settings."}
+  - id: s2
+    label: {en: "waited 30 seconds"}
+    say: {en: "Now count to 30."}
+    why: {en: "This gives the box time to fully power down and clear its memory."}
+  - id: s3
+    label: {en: "plugged the modem back in"}
+    say: {en: "Plug the box the internet cable goes into back in first. Wait until its lights settle down, about 2 to 5 minutes."}
+    how: {en: "That's the box with the cable from the wall (round with a screw-on end, thin like a phone cord, or a thin fiber cable). Some lights will blink at first; that's normal."}
+    why: {en: "That box needs to reconnect to your company before the Wi-Fi box can use it."}
+  - id: s4
+    label: {en: "plugged the Wi-Fi box back in"}
+    say: {en: "If you have a second box (the Wi-Fi one), plug it back in now and wait 2 more minutes. If you only have one box, you're already done with this part."}
+    why: {en: "Starting them in order helps them find each other."}
+  - id: s5
+    label: {en: "tested the internet"}
+    say: {en: "Now try a website or video on your phone. Is it working?"}
+    why: {en: "Let's make sure the restart did the trick."}
+links: [isp.support]
+sources: [own]
+tip: {en: "Tip: restarting your internet box once a month keeps things running smoothly."}

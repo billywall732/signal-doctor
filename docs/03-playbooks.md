@@ -12,15 +12,19 @@ title: {en: "Wi-Fi is slow on everything", es: "El Wi-Fi está lento en todo"}
 intents:            # example phrases for the router (add 5–10 per language)
   en: ["wifi is slow", "internet super slow on my phone and tv", "netflix keeps buffering"]
   es: ["el wifi está muy lento", "el internet anda lentísimo", "netflix se traba"]
-requires: [scope]   # context slots to ask before step 1
-steps:
 intro: {en: "Slow Wi-Fi is so annoying. Let's figure out what's going on.", es: "..."}   # first line after they pick the problem
+tip: {en: "Tip: restarting your internet box once a month keeps things running smoothly.", es: "..."}   # shown when resolved
+requires: [scope, thing]   # context slots (buttons.SLOTS) asked one at a time before step 1
+triage:             # checked once, after context is collected; first match wins
+  - {when: {scope: one_device}, goto: "playbook:wifi_one_device"}
+steps:
   - id: s1
     say: {en: "Quick check first: take your phone into the same room as your Wi-Fi box and try {thing} again. Is it better in there?", es: "..."}
     helper: near_box            # buttons: Much better there / Still slow there too / Where's the Wi-Fi box?
     how: {en: "The Wi-Fi box is usually where the internet cable comes into the house…", es: "..."}   # behind "Show me how"
     why: {en: "This tells us whether the internet itself is slow or the Wi-Fi just isn't reaching where you are.", es: "..."}
   - id: s2
+    only_if: {near_box: same}   # step shown only on this path (slot or check value, or a list of values)
     label: {en: "restarted the internet box", es: "..."}   # optional; short past-tense line for Billy's summary ("Tried: …")
     say: {en: "Time to give your internet box a fresh start. Unplug its power cord, count to 30, and plug it back in.", es: "..."}
     how: {en: "It's the box where the internet cable comes in… If you have two boxes, plug the modem in first.", es: "..."}
@@ -32,14 +36,14 @@ intro: {en: "Slow Wi-Fi is so annoying. Let's figure out what's going on.", es: 
     say: {en: "...", es: "..."}
     risk: high                   # goes through the safety gate
     warning: {en: "This erases your Wi-Fi name and password. Text Billy before doing this.", es: "..."}
-escalate_if: ["history.s2 == 'not_fixed' and steps_left == 0"]
-provider_when: ["outage.verdict == 'isp_outage_likely'"]
+  - id: s10
+    say: {en: "...", es: "..."}
+    on: {no: provider}           # checked right after this step's answer: answer or verdict → target
 links: [isp.outage, isp.support]   # resolved from providers.yaml (official pages only)
-branches:           # the fixed decision tree: answers and helper verdicts jump to steps or playbooks
-  - {when: "scope == 'wired_too'", goto: "playbook:internet_down"}
-  - {when: "near_box == 'better'", goto: "s4"}     # coverage problem → placement steps
 sources: [own, fcc:broadband-speed-guide]
 ```
+
+Conditions are structured, never strings to evaluate. `triage.when` / `only_if` keys are a context slot (`buttons.SLOTS`) or a check verdict (`near_box`, `scope_verdict`, `congestion`, `lights_next`, `speed`); targets are a step id, `playbook:<id>`, `provider`, `escalate` or `resolved`. Escalation is the default when the steps run out. `signal_doctor/playbooks.py` validates all of this.
 
 Rules for every playbook: 5–9 steps, each one action, ≤ 2 short sentences, no jargon (say "Wi-Fi box", "internet box", "the light that looks like a globe"). Easiest and safest steps first. Every step that involves finding a setting or a button gets a `how` (per device where it differs: `how: {iphone: {en, es}, android: {en, es}, other: {en, es}}`). Use slots `{device}`, `{carrier}`, `{isp}`, `{thing}` instead of generic wording. Give action steps an optional `label: {en, es}` (a few words, past tense, e.g. "restarted the internet box"); the summary's "Tried:" line uses it and falls back to the step id. `translate_playbooks.py` drafts `label.es` along with `say`, `why`, `how` and `warning`. Follow the voice rules in 01-pushback-and-spec. **Never make a speed test the first step**: diagnose with what they can see, and offer the guided speed check only near the end, as optional. Never a password, address or account number.
 

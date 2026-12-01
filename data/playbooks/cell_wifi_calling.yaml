@@ -1,0 +1,56 @@
+id: cell_wifi_calling
+area: cell
+title: {en: "Wi-Fi calling"}
+intro: {en: "Wi-Fi calling is great for spots with bad signal. Let's get it set up."}
+intents:
+  en:
+    - "how do i set up wifi calling"
+    - "wifi calling isn't working"
+    - "make calls over wifi"
+    - "turn on wi-fi calling on my phone"
+    - "wifi calling option is missing"
+    - "can my phone call using wifi"
+  es:
+    - "cómo activo las llamadas por wifi"
+    - "las llamadas por wifi no funcionan"
+    - "hacer llamadas por wifi"
+    - "prender wifi calling en mi teléfono"
+    - "no me aparece la opción de llamadas por wifi"
+    - "puedo llamar usando el wifi"
+requires: [device_os]
+steps:
+  - id: s1
+    label: {en: "checked that Wi-Fi is working"}
+    say: {en: "First, make sure {device} is on Wi-Fi and websites load."}
+    why: {en: "Wi-Fi calling needs working Wi-Fi."}
+  - id: s2
+    label: {en: "turned on Wi-Fi calling"}
+    say: {en: "Now turn on Wi-Fi calling. It may ask for an emergency address: that's so 911 can find you, and it goes to your phone company, never to me."}
+    how:
+      iphone: {en: "Open Settings, tap Phone (or Cellular), tap Wi-Fi Calling, and turn on Wi-Fi Calling on This iPhone."}
+      android: {en: "Open the Phone app, tap the three dots, tap Settings, tap Calls (or Calling accounts), and turn on Wi-Fi calling."}
+      other: {en: "Look in your phone's call settings for Wi-Fi calling."}
+    why: {en: "Your phone company needs the 911 address before Wi-Fi calling works."}
+  - id: s3
+    label: {en: "restarted the phone"}
+    say: {en: "Now restart {device}: turn it all the way off, wait 10 seconds, and turn it back on."}
+    how:
+      iphone: {en: "Hold the side button and either volume button, slide to turn off, then hold the side button to turn it on."}
+      android: {en: "Hold the power button (or power and volume up) and tap Restart."}
+      other: {en: "Hold the power button and choose Restart."}
+    why: {en: "A restart makes the new setting kick in."}
+  - id: s4
+    label: {en: "checked for 'Wi-Fi' next to the carrier name"}
+    say: {en: "Look at the top of your screen: you should see 'Wi-Fi' next to your phone company's name. Do you see it?"}
+    how:
+      iphone: {en: "Swipe down from the top right corner. It shows next to the signal bars."}
+      android: {en: "Look for a phone icon with Wi-Fi waves at the top of the screen."}
+      other: {en: "Look at the top of the screen near the signal bars."}
+    why: {en: "That's how you know calls will go over Wi-Fi."}
+  - id: s5
+    say: {en: "If you can't find the Wi-Fi calling setting at all, your phone company may need to turn it on for your line."}
+    on: {no: provider}
+    why: {en: "Some plans need Wi-Fi calling turned on from their side."}
+links: [carrier.support]
+sources: [own, fcc:wifi-calling]
+tip: {en: "Tip: Wi-Fi calling only kicks in when the cell signal is weak, so it's fine to leave it on."}

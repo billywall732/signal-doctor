@@ -1,0 +1,14 @@
+# Generic light meanings for interpret_lights (signal_doctor/tools/lights.py returns these keys).
+# Always "usually": every brand is different, so each answer points to the company's own light guide.
+# Every value is {en, es}; translate_playbooks.py drafts es.
+
+meanings:
+  no_power: {en: "No lights usually means the box isn't getting power. Let's check the plug and the outlet."}
+  starting_up: {en: "Blinking right after a restart is usually normal. The box is starting up, which can take a few minutes. Let's give it 5 minutes and check again."}
+  no_provider_connection: {en: "A red or orange internet light usually means the box can't reach your internet company. That's often on their side."}
+  device_problem: {en: "A red or orange light there usually means the box itself has a problem. Your company's light guide will say for sure."}
+  usually_ok: {en: "Solid green, white or blue usually means that part is working fine."}
+  activity_or_connecting: {en: "Blinking usually means it's busy sending data or still connecting. That's normal for a few minutes."}
+  unclear: {en: "That color usually means different things on different boxes. Your company's light guide will say for sure."}
+
+guide_hint: {en: "Every box is a little different, so here's your company's support page with their light guide:"}

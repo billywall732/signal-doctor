@@ -1,0 +1,28 @@
+id: billing_account
+area: other
+title: {en: "Bill, plan, account or contract"}
+intro: {en: "Bills and plans are something only your company can look at."}
+intents:
+  en:
+    - "my bill went up"
+    - "question about my internet bill"
+    - "i want to change my phone plan"
+    - "how do i cancel my service"
+    - "why was i charged extra"
+    - "upgrade my internet plan"
+  es:
+    - "me subió la factura"
+    - "tengo una pregunta sobre mi factura de internet"
+    - "quiero cambiar mi plan del celular"
+    - "cómo cancelo mi servicio"
+    - "por qué me cobraron de más"
+    - "quiero mejorar mi plan de internet"
+requires: []
+steps:
+  - id: s1
+    say: {en: "That's something only your company can see, so here's their support page. Have your bill handy when you contact them, but you don't need to share anything from it with me."}
+    on: {no: provider, yes: provider}
+    why: {en: "Your bill and account are private, and only your company can change them."}
+links: [isp.support, carrier.support]
+sources: [own]
+tip: {en: "Tip: most companies' apps show your bill and plan anytime."}

@@ -1,0 +1,72 @@
+id: wifi_one_device
+area: wifi
+title: {en: "One device can't connect"}
+intro: {en: "Okay, so everything else is fine and just one device is being stubborn. Let's sort it out."}
+intents:
+  en:
+    - "my phone won't connect to the wifi"
+    - "laptop can't join the wifi but others can"
+    - "only my tablet has no wifi"
+    - "one device keeps saying incorrect password"
+    - "my tv won't connect to wifi anymore"
+    - "everything works except my phone"
+  es:
+    - "mi celular no se conecta al wifi"
+    - "la laptop no agarra el wifi pero los demás sí"
+    - "solo mi tablet no tiene wifi"
+    - "la tele ya no se conecta al wifi"
+    - "todo funciona menos mi teléfono"
+    - "un aparato dice contraseña incorrecta"
+requires: [device_os]
+steps:
+  - id: s1
+    label: {en: "turned airplane mode on and off"}
+    say: {en: "Let's start easy: turn on airplane mode, wait 15 seconds, then turn it off. Then try joining the Wi-Fi again."}
+    how:
+      iphone: {en: "Swipe down from the top right corner and tap the airplane. Wait 15 seconds and tap it again. Make sure the Wi-Fi icon is on (blue)."}
+      android: {en: "Swipe down from the top of the screen and tap Airplane mode. Wait 15 seconds and tap it again. Make sure Wi-Fi is on."}
+      other: {en: "On a laptop, turn Wi-Fi off from the Wi-Fi icon, wait 15 seconds, and turn it back on. On a TV, look in Settings under Network."}
+    why: {en: "This makes the device let go of its connections and start fresh."}
+  - id: s2
+    label: {en: "restarted {device}"}
+    say: {en: "Now restart {device}: turn it all the way off, wait 10 seconds, and turn it back on."}
+    how:
+      iphone: {en: "Hold the side button and either volume button until you see the slider, then slide to turn it off. Hold the side button again to turn it on."}
+      android: {en: "Hold the power button (on some phones, power and volume up together) and tap Restart."}
+      other: {en: "Use Restart from the menu, or unplug it for 10 seconds if it's a TV."}
+    why: {en: "A restart clears out glitches in the device's Wi-Fi."}
+  - id: s3
+    label: {en: "forgot the Wi-Fi network and joined again"}
+    say: {en: "Let's make it forget your Wi-Fi and join again fresh. Have the password from the sticker on the Wi-Fi box ready (no need to share it with me)."}
+    how:
+      iphone: {en: "Open Settings, tap Wi-Fi, tap the little (i) next to your network, and tap Forget This Network. Then tap your network in the list and join it with the password from the sticker."}
+      android: {en: "Open Settings, tap Network & internet (or Connections), tap Wi-Fi, tap the gear next to your network, and tap Forget. Then tap your network and join it with the password from the sticker."}
+      other: {en: "In the Wi-Fi settings, find your network, choose Forget (or Remove), then join it again with the password."}
+    why: {en: "The device may be holding on to an old or wrong password. Forgetting the network clears it."}
+  - id: s4
+    label: {en: "set the date and time to automatic"}
+    say: {en: "Check that the date and time on {device} are set automatically."}
+    how:
+      iphone: {en: "Open Settings, tap General, tap Date & Time, and turn on Set Automatically."}
+      android: {en: "Open Settings, tap System, tap Date & time, and turn on Set time automatically."}
+      other: {en: "Look in Settings for Date & time and turn on the automatic option."}
+    why: {en: "A wrong date can stop secure connections from working."}
+  - id: s5
+    label: {en: "turned off VPN and private address for a test"}
+    say: {en: "If {device} has a VPN or security app, turn it off for a minute and try again. Turn it back on afterward."}
+    how:
+      iphone: {en: "Open Settings, tap VPN, and switch it off. Also tap Wi-Fi, tap the (i) by your network, and turn off Private Wi-Fi Address for a test."}
+      android: {en: "Open the VPN or security app and turn it off for now. In Wi-Fi settings, tap the gear by your network and set Privacy to use the device MAC for a test."}
+      other: {en: "Turn off any VPN or security app for a minute."}
+    why: {en: "Some VPNs and privacy features don't get along with certain Wi-Fi boxes."}
+  - id: s6
+    label: {en: "checked for a software update"}
+    say: {en: "Last one: check if {device} has a software update waiting, and install it if it does."}
+    how:
+      iphone: {en: "Open Settings, tap General, tap Software Update. It's best to plug in the charger first."}
+      android: {en: "Open Settings, tap System (or Software update), then System update."}
+      other: {en: "Look in Settings for Update or Software update."}
+    why: {en: "Updates often fix Wi-Fi bugs."}
+links: [isp.support]
+sources: [own]
+tip: {en: "Tip: if this happens again, forgetting the network and rejoining is usually the quickest fix."}

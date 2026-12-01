@@ -1,0 +1,61 @@
+id: cell_texts
+area: cell
+title: {en: "Texts not sending"}
+intro: {en: "Texts not going through can mean a lot of things. Let's narrow it down."}
+intents:
+  en:
+    - "my texts won't send"
+    - "messages say not delivered"
+    - "can't text my brother"
+    - "group texts not working"
+    - "texts fail with a red exclamation mark"
+    - "not getting text messages from some people"
+  es:
+    - "no se envían mis mensajes"
+    - "los mensajes dicen no entregado"
+    - "no le puedo mandar mensajes a mi hermano"
+    - "los mensajes de grupo no funcionan"
+    - "me sale un signo rojo en los mensajes"
+    - "no me llegan los mensajes de algunas personas"
+requires: [text_who]
+steps:
+  - id: s1
+    label: {en: "turned on sending as SMS"}
+    say: {en: "Let's make sure your phone can fall back to a regular text (SMS) when the chat-style messages aren't working. That's often the fix between iPhones and Android phones."}
+    how:
+      iphone: {en: "Open Settings, tap Apps, tap Messages (on older iPhones, just tap Messages), and turn on Send as Text Message (SMS). Also check that iMessage is on."}
+      android: {en: "Open the Messages app, tap your picture or the three dots, tap Messages settings, and make sure Messages is your default texting app. Check that RCS chats says Connected, or turn it off and on."}
+      other: {en: "Look in your messaging app's settings for SMS or text message options."}
+    why: {en: "Chat-style messages need internet. Regular SMS works on just cell signal."}
+  - id: s2
+    label: {en: "checked signal and Wi-Fi"}
+    say: {en: "Check that you have at least a couple of bars, or that you're on working Wi-Fi."}
+    why: {en: "Texts need some signal to go out."}
+  - id: s3
+    label: {en: "restarted the phone"}
+    say: {en: "Now restart your phone: turn it all the way off, wait 10 seconds, and turn it back on."}
+    how:
+      iphone: {en: "Hold the side button and either volume button, slide to turn off, then hold the side button to turn it on."}
+      android: {en: "Hold the power button (or power and volume up) and tap Restart."}
+      other: {en: "Hold the power button and choose Restart."}
+    why: {en: "A restart clears out stuck messages."}
+  - id: s4
+    only_if: {text_who: one_person}
+    label: {en: "checked the number isn't blocked"}
+    say: {en: "Make sure that person's number didn't get blocked by accident on your phone."}
+    how:
+      iphone: {en: "Open Settings, tap Apps, tap Phone (or just Phone on older iPhones), and tap Blocked Contacts."}
+      android: {en: "Open the Phone app, tap the three dots, tap Settings, and tap Blocked numbers."}
+      other: {en: "Look in the phone or messages settings for Blocked numbers."}
+    why: {en: "It's easy to block someone by mistake."}
+  - id: s5
+    label: {en: "sent Billy a test text"}
+    say: {en: "Try sending Billy a quick test text, like 'test'. Did it go through?"}
+    why: {en: "This tells us whether texts work in general, or just to certain people."}
+  - id: s6
+    say: {en: "If texts still won't send, your phone company can check your line and account from their end."}
+    on: {no: provider}
+    why: {en: "Some texting problems can only be fixed on their side."}
+links: [carrier.support]
+sources: [own]
+tip: {en: "Tip: keep 'Send as SMS' on so texts still go through when the internet is spotty."}

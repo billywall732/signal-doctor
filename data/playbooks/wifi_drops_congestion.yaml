@@ -1,0 +1,60 @@
+id: wifi_drops_congestion
+area: wifi
+title: {en: "Wi-Fi keeps dropping or gets slow at busy times"}
+intro: {en: "Wi-Fi that keeps cutting out is so frustrating. A few quick questions first."}
+intents:
+  en:
+    - "wifi keeps disconnecting"
+    - "internet cuts out every few minutes"
+    - "wifi drops at night"
+    - "connection keeps going in and out"
+    - "wifi gets bad in the evening"
+    - "my video calls keep freezing and dropping"
+  es:
+    - "el wifi se desconecta a cada rato"
+    - "el internet se corta cada ratito"
+    - "en la noche se cae el wifi"
+    - "la conexión va y viene"
+    - "en las tardes el wifi se pone malo"
+    - "se me cortan las videollamadas"
+requires: [apartment, many_networks, evenings]
+steps:
+  - id: s1
+    label: {en: "restarted the internet box"}
+    say: {en: "Let's start with a fresh start for the box: unplug its power cord, count to 30, and plug it back in."}
+    how: {en: "Pull the plug at the wall or power strip. If you have two boxes, unplug both, then plug the one the internet cable goes into back in first."}
+    why: {en: "A restart lets the box pick a less crowded Wi-Fi channel."}
+  - id: s2
+    only_if: {congestion: likely}
+    label: {en: "moved the box away from walls shared with neighbors"}
+    say: {en: "Sounds like your neighbors' Wi-Fi may be crowding yours. Move the box away from walls you share with neighbors, toward the middle of your place."}
+    why: {en: "Lots of Wi-Fi boxes close together talk over each other, especially in the evenings."}
+  - id: s3
+    label: {en: "used the 5 GHz network near the box"}
+    say: {en: "If you see a second Wi-Fi name ending in 5G or 5GHz, use that one when you're near the box."}
+    how:
+      iphone: {en: "Open Settings, tap Wi-Fi, and look for a second name with 5G or 5GHz in it. The password is usually the same."}
+      android: {en: "Open Settings, tap Network & internet (or Connections), tap Wi-Fi, and look for a second name with 5G or 5GHz in it."}
+      other: {en: "Open the Wi-Fi settings and look for a second network name with 5G or 5GHz in it."}
+    why: {en: "5 GHz Wi-Fi has more room and is less crowded by neighbors."}
+  - id: s4
+    label: {en: "looked for an optimize button in the router's app"}
+    say: {en: "If your Wi-Fi box has an app, open it and look for a button like Optimize or Auto channel. Tap that if it's there, but don't change anything else you're not sure about."}
+    how: {en: "Most internet companies have an app for their box (it might be the same app you pay your bill with). Sign in there yourself; you don't need to share anything with me."}
+    why: {en: "That button picks the least crowded channel for you."}
+  - id: s5
+    label: {en: "paused devices not in use"}
+    say: {en: "Turn off Wi-Fi on tablets, old phones and TVs nobody's using, and pause big downloads for now."}
+    why: {en: "Fewer devices means less fighting for the same Wi-Fi."}
+  - id: s6
+    label: {en: "noted when it drops"}
+    say: {en: "If it keeps happening, make a note of the times it drops, like 'around 8pm'. That helps Billy a lot."}
+    why: {en: "A pattern tells Billy whether it's neighbors, devices or the company."}
+  - id: s7
+    label: {en: "talked about changing the router's channel by hand"}
+    say: {en: "The last step would be changing the Wi-Fi channel by hand in the box's settings. Only do this with Billy's help."}
+    risk: high
+    warning: {en: "Changing router settings by hand can knock every device offline if something goes wrong. Text Billy before doing this."}
+links: [isp.support]
+sources: [own, openwrt:wifi-channels, archwiki:wireless-channels]
+tip: {en: "Tip: in apartments, the 5 GHz Wi-Fi network is usually the less crowded one."}

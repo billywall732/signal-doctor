@@ -1,0 +1,71 @@
+id: cell_dropped_calls
+area: cell
+title: {en: "Calls keep dropping"}
+intro: {en: "Dropped calls are so annoying, especially mid-sentence. Let's see what helps."}
+intents:
+  en:
+    - "my calls keep dropping"
+    - "calls cut off in the middle"
+    - "phone hangs up by itself during calls"
+    - "calls drop every few minutes"
+    - "i keep losing people on the phone"
+    - "calls fail at my house"
+  es:
+    - "se me cortan las llamadas"
+    - "las llamadas se caen a la mitad"
+    - "el teléfono cuelga solo cuando hablo"
+    - "se cae la llamada cada rato"
+    - "pierdo a la gente cuando estoy hablando"
+    - "en mi casa se caen las llamadas"
+requires: [drop_where, device_os]
+steps:
+  - id: s1
+    only_if: {drop_where: at_home}
+    label: {en: "turned on Wi-Fi calling"}
+    say: {en: "Since it's at home, let's turn on Wi-Fi calling. Your calls will go over your home internet when the cell signal is weak."}
+    how:
+      iphone: {en: "Open Settings, tap Phone (or Cellular), tap Wi-Fi Calling, and turn it on. If it asks for an emergency address, that's for 911 and goes to your phone company, not to me."}
+      android: {en: "Open the Phone app, tap the three dots, tap Settings, tap Calls (or Calling accounts), and turn on Wi-Fi calling."}
+      other: {en: "Look in your phone's call settings for Wi-Fi calling."}
+    why: {en: "Homes often block cell signal, but your Wi-Fi is right there."}
+  - id: s2
+    only_if: {drop_where: [in_car, one_spot, everywhere]}
+    label: {en: "checked the coverage map"}
+    say: {en: "Let's check your phone company's coverage map for the places where calls drop."}
+    why: {en: "Some roads and spots just have weak coverage, and the map shows it."}
+  - id: s3
+    label: {en: "checked for a software update"}
+    say: {en: "Check if {device} has a software update waiting, and install it."}
+    how:
+      iphone: {en: "Open Settings, tap General, tap Software Update. Plug in the charger first."}
+      android: {en: "Open Settings, tap System (or Software update), then System update."}
+      other: {en: "Look in Settings for Update or Software update."}
+    why: {en: "Updates often fix call problems."}
+  - id: s4
+    label: {en: "restarted the phone"}
+    say: {en: "Now restart {device}: turn it all the way off, wait 10 seconds, and turn it back on."}
+    how:
+      iphone: {en: "Hold the side button and either volume button, slide to turn off, then hold the side button to turn it on."}
+      android: {en: "Hold the power button (or power and volume up) and tap Restart."}
+      other: {en: "Hold the power button and choose Restart."}
+    why: {en: "A restart clears out glitches in the phone's connection."}
+  - id: s5
+    label: {en: "tried without the phone case"}
+    say: {en: "If your phone case is thick or has metal in it, take it off for a day and see if calls do better."}
+    why: {en: "Metal and thick cases can block a bit of the signal."}
+  - id: s6
+    label: {en: "checked the phone's network mode"}
+    say: {en: "Check that your phone is set to use the newest network (5G or LTE), not an older one."}
+    how:
+      iphone: {en: "Open Settings, tap Cellular, tap Cellular Data Options, tap Voice & Data, and pick 5G Auto or LTE."}
+      android: {en: "Open Settings, tap Network & internet (or Connections), tap Mobile network, and set Preferred network type to the top 5G or LTE option."}
+      other: {en: "Look in the mobile network settings for Preferred network type."}
+    why: {en: "An older network setting can drop calls more often."}
+  - id: s7
+    only_if: {drop_where: everywhere}
+    say: {en: "If calls drop everywhere, it could be the phone itself or the account. Your phone company can check both."}
+    on: {no: provider}
+    why: {en: "They can see things on their end that we can't from here."}
+links: [carrier.coverage, carrier.support]
+sources: [own]
+tip: {en: "Tip: keep Wi-Fi calling on at home; it only kicks in when the cell signal is weak."}

@@ -1,0 +1,56 @@
+id: too_many_devices
+area: internet
+title: {en: "Slow when everyone's online"}
+intro: {en: "When everyone's online at once, the internet can get stretched thin. Let's lighten the load."}
+intents:
+  en:
+    - "internet slows down when everyone is home"
+    - "too many devices on the wifi"
+    - "it gets slow when the kids are online"
+    - "streaming and gaming at the same time is laggy"
+    - "everybody using the internet makes it crawl"
+    - "it's only slow when the whole family is on"
+  es:
+    - "el internet se pone lento cuando todos están en la casa"
+    - "hay demasiados aparatos en el wifi"
+    - "se pone lento cuando los niños están conectados"
+    - "si todos usan el internet se pone lentísimo"
+    - "solo está lento cuando toda la familia está conectada"
+    - "con los juegos y las películas al mismo tiempo se traba"
+requires: []
+steps:
+  - id: s1
+    label: {en: "paused big uploads, backups and game downloads"}
+    say: {en: "Let's find the hogs first: pause game downloads, big updates, cloud photo backups and security camera uploads for now. Then try again."}
+    how:
+      iphone: {en: "Photo backups: open Settings, tap your name, tap iCloud, tap Photos, and pause syncing."}
+      android: {en: "Photo backups: open Google Photos, tap your picture at the top right, and pause the backup."}
+      other: {en: "On game consoles and computers, look for anything saying 'downloading' or 'updating' and pause it."}
+    why: {en: "Uploads and big downloads use up the internet for everyone else."}
+  - id: s2
+    label: {en: "turned off Wi-Fi on devices not in use"}
+    say: {en: "Take a quick count of what's connected: phones, TVs, tablets, cameras, game consoles. Turn off Wi-Fi on anything nobody's using right now."}
+    why: {en: "Every connected device takes a little bit, even when it's just sitting there."}
+  - id: s3
+    label: {en: "lowered video quality on the TVs"}
+    say: {en: "If more than one TV is streaming, lower the video quality on one of them from 4K to HD."}
+    how: {en: "In Netflix, YouTube and most apps, look in the app's Settings for Video quality or Playback, and pick a lower one."}
+    why: {en: "4K video uses about 4 times as much internet as regular HD."}
+  - id: s4
+    label: {en: "set updates to run overnight"}
+    say: {en: "Set game consoles and computers to install updates overnight instead of during the day."}
+    how: {en: "Look in each device's settings for Updates or Power, and turn on automatic updates in rest mode or overnight."}
+    why: {en: "Updates can be huge, so it's better when nobody's using the internet."}
+  - id: s5
+    label: {en: "restarted the internet box"}
+    say: {en: "Let's give the internet box a fresh start: unplug its power cord, count to 30, and plug it back in."}
+    how: {en: "Pull the plug at the wall or power strip. If you have two boxes, unplug both, then plug the one the internet cable goes into back in first."}
+    why: {en: "A restart clears out a box that's been working hard all day."}
+  - id: s6
+    label: {en: "talked about whether the plan is big enough"}
+    say: {en: "If it's still maxed out every evening, your plan might just be too small for everyone in the house. Billy can help you compare."}
+    on: {no: "playbook:slower_than_plan"}
+    why: {en: "Plans differ a lot in how many people and screens they can handle."}
+links: [isp.support]
+sources: [own, fcc:broadband-speed-guide]
+tip: {en: "Tip: set big updates and backups to run overnight."}

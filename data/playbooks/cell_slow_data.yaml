@@ -1,0 +1,60 @@
+id: cell_slow_data
+area: cell
+title: {en: "Mobile data is slow"}
+intro: {en: "Slow data when you're out and about is no fun. Let's try a few things."}
+intents:
+  en:
+    - "my mobile data is slow"
+    - "cell data is really slow"
+    - "5g is slow on my phone"
+    - "apps won't load when i'm not on wifi"
+    - "phone internet crawls outside the house"
+    - "lte is super slow"
+  es:
+    - "mis datos móviles están lentos"
+    - "el internet del celular está muy lento"
+    - "el 5g está lento en mi teléfono"
+    - "las apps no cargan cuando no estoy en wifi"
+    - "fuera de la casa el internet del cel no sirve"
+    - "el lte está lentísimo"
+requires: [device_os]
+steps:
+  - id: s1
+    label: {en: "turned airplane mode on and off"}
+    say: {en: "Let's start easy: turn on airplane mode, wait 15 seconds, then turn it off."}
+    how:
+      iphone: {en: "Swipe down from the top right corner and tap the airplane. Wait 15 seconds and tap it again."}
+      android: {en: "Swipe down from the top of the screen and tap Airplane mode. Wait 15 seconds and tap it again."}
+      other: {en: "Look in Settings for Airplane mode, turn it on, wait 15 seconds, and turn it off."}
+    why: {en: "This makes the phone connect to the best nearby tower again."}
+  - id: s2
+    label: {en: "turned off Low Data Mode / Data Saver"}
+    say: {en: "Check that Low Data Mode (iPhone) or Data Saver (Android) is turned off."}
+    how:
+      iphone: {en: "Open Settings, tap Cellular, tap Cellular Data Options, and turn off Low Data Mode."}
+      android: {en: "Open Settings, tap Network & internet (or Connections), tap Data Saver (or Data usage), and turn it off."}
+      other: {en: "Look in Settings for Data Saver or Low Data Mode and turn it off."}
+    why: {en: "These modes save data by slowing things down on purpose."}
+  - id: s3
+    label: {en: "checked the plan's data limit"}
+    say: {en: "Some plans slow your data down after you use a certain amount each month. Your phone company's app shows how much you've used and what your plan includes."}
+    why: {en: "If you've hit the limit, it's not something your phone can fix."}
+  - id: s4
+    label: {en: "restarted the phone"}
+    say: {en: "Now restart {device}: turn it all the way off, wait 10 seconds, and turn it back on."}
+    how:
+      iphone: {en: "Hold the side button and either volume button, slide to turn off, then hold the side button to turn it on."}
+      android: {en: "Hold the power button (or power and volume up) and tap Restart."}
+      other: {en: "Hold the power button and choose Restart."}
+    why: {en: "A restart clears out glitches in the data connection."}
+  - id: s5
+    label: {en: "tried another spot"}
+    say: {en: "Try walking to a different spot, ideally outside or near a window, and check again."}
+    why: {en: "Buildings and crowds can slow data in one place."}
+  - id: s6
+    say: {en: "If your plan has a limit and you've hit it, your phone company is the one to talk to about it."}
+    on: {no: provider}
+    why: {en: "Only they can change your plan or check for slowdowns on their side."}
+links: [carrier.support, carrier.coverage]
+sources: [own]
+tip: {en: "Tip: your phone company's app shows how much data you've used this month."}

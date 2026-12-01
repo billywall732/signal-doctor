@@ -1,0 +1,56 @@
+id: internet_down
+area: internet
+title: {en: "Internet is down on everything"}
+intro: {en: "No internet on anything, ugh. Three quick questions so we know where to look."}
+intents:
+  en:
+    - "internet is down"
+    - "nothing in the house can get online"
+    - "internet stopped working on everything"
+    - "no internet at all at home"
+    - "the whole house lost internet"
+    - "every device says offline"
+  es:
+    - "se fue el internet"
+    - "nada en la casa tiene internet"
+    - "dejó de funcionar el internet en todo"
+    - "no hay nada de internet en la casa"
+    - "toda la casa se quedó sin internet"
+    - "todos los aparatos dicen sin conexión"
+requires: [wired_too, cell_works, neighbors_down]
+triage:
+  - {when: {scope_verdict: isp_outage_likely}, goto: provider}
+  - {when: {scope_verdict: home_wifi}, goto: "playbook:wifi_none"}
+steps:
+  - id: s1
+    say: {en: "Let's look at the lights on your internet box."}
+    helper: lights
+    on: {provider: provider}
+    why: {en: "The lights tell us if the box can reach your internet company."}
+  - id: s2
+    label: {en: "checked the cables were pushed in"}
+    say: {en: "Check that every cable on the box is pushed in snug: the power cord, and the internet cable coming from the wall."}
+    how: {en: "The internet cable might be round with a screw-on end (coax), thin like a phone cord, or a thin fiber cable. Gently push or twist each one to make sure it's tight. Don't bend the fiber one sharply."}
+    why: {en: "A cable that got bumped loose is a really common cause."}
+  - id: s3
+    label: {en: "restarted the modem and router"}
+    say: {en: "Let's restart the box: unplug its power cord, count to 30, and plug it back in. If you have two boxes, plug the one the internet cable goes into back in first."}
+    how: {en: "Pull the plugs at the wall or power strip. With two boxes, plug the first one back in, wait 2 minutes, then plug the second one in."}
+    why: {en: "A restart makes the box reconnect to your internet company from scratch."}
+  - id: s4
+    label: {en: "waited a full 5 minutes"}
+    say: {en: "Now give it a full 5 minutes. It can take a while to reconnect, and the lights may blink while it does."}
+    why: {en: "Checking too early makes it look broken when it's still starting up."}
+  - id: s5
+    label: {en: "tried a computer plugged straight into the box"}
+    say: {en: "If you have a computer and a network cable, plug the computer straight into the box. Does the internet work that way?"}
+    how: {en: "Push one end of the network cable into a yellow or numbered port on the box and the other into the computer. Many newer laptops don't have that port, and that's okay: skip this one."}
+    why: {en: "If the cable works, it's only the Wi-Fi part that's stuck."}
+  - id: s6
+    label: {en: "checked the company's outage page"}
+    say: {en: "Let's check your internet company's outage page, just in case they know about a problem in your area."}
+    on: {no: provider}
+    why: {en: "Sometimes outages are small and only show up when you check your address on their page."}
+links: [isp.outage, isp.support]
+sources: [own, fcc:internet-outages]
+tip: {en: "Tip: save your internet company's outage page in your phone's bookmarks for next time."}

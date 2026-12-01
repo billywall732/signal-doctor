@@ -1,0 +1,52 @@
+id: slower_than_plan
+area: internet
+title: {en: "Slower than what I pay for"}
+intro: {en: "Paying for fast internet and not getting it is the worst. Let's see what's really going on."}
+intents:
+  en:
+    - "not getting the speed i pay for"
+    - "my plan says 300 but it's way slower"
+    - "speed test is much lower than my plan"
+    - "i'm paying for gig internet and it's slow"
+    - "internet slower than advertised"
+    - "my speeds don't match my plan"
+  es:
+    - "no me llega la velocidad que pago"
+    - "mi plan dice 300 pero es mucho más lento"
+    - "la prueba de velocidad sale mucho más baja que mi plan"
+    - "pago por internet rápido y está lento"
+    - "el internet es más lento de lo que anuncian"
+    - "la velocidad no es la de mi plan"
+requires: [wired_device]
+steps:
+  - id: s1
+    say: {en: "First, take your phone next to your Wi-Fi box. Is it still slow right there?"}
+    helper: near_box
+    why: {en: "Wi-Fi always loses speed through walls, so we want to test close to the box."}
+  - id: s2
+    label: {en: "restarted the internet box"}
+    say: {en: "Let's give the box a fresh start: unplug its power cord, count to 30, and plug it back in. Wait a few minutes for it to come back."}
+    how: {en: "Pull the plug at the wall or power strip. If you have two boxes, unplug both, then plug the one the internet cable goes into back in first."}
+    why: {en: "A restart clears out slowdowns that build up over time."}
+  - id: s3
+    say: {en: "Now let's check the speed right next to the box. I'll walk you through it."}
+    helper: speed_check_guided
+    why: {en: "This is the one case where the number really matters."}
+  - id: s4
+    only_if: {wired_device: has_wired}
+    label: {en: "checked the speed with a cable"}
+    say: {en: "Plug your computer into the box with a network cable, and check the speed again on the computer at fast.com."}
+    how: {en: "Push one end of the cable into a yellow or numbered port on the box and the other into the computer. Then open the browser, type fast.com, and wait for the big number to stop."}
+    why: {en: "A cable gets close to the full plan speed. Wi-Fi usually gets about half to two-thirds of it."}
+  - id: s5
+    label: {en: "checked again at a different time"}
+    say: {en: "Try the speed check again at a different time of day, like morning and evening, and remember both numbers."}
+    why: {en: "If it's only slow at busy times, it may be your company's network or your neighbors."}
+  - id: s6
+    label: {en: "compared the speed with the plan"}
+    say: {en: "On Wi-Fi, getting about half to two-thirds of your plan is normal. If you're way below that more than once, it's worth calling your company with the numbers."}
+    on: {no: provider}
+    why: {en: "Your company can check the line and the box from their end."}
+links: [isp.support]
+sources: [own, fcc:broadband-speed-guide]
+tip: {en: "Tip: for the real plan speed, check with a cable right next to the box."}

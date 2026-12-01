@@ -1,0 +1,60 @@
+id: wifi_none
+area: wifi
+title: {en: "No Wi-Fi at all"}
+intro: {en: "No Wi-Fi at all is the worst. Let's get it back."}
+intents:
+  en:
+    - "my wifi is gone"
+    - "wifi network not showing up"
+    - "no wifi in the house"
+    - "the wifi name disappeared from the list"
+    - "wifi is completely dead"
+    - "can't find my home network anymore"
+  es:
+    - "no hay wifi"
+    - "desapareció mi red de wifi"
+    - "no aparece el nombre del wifi"
+    - "el wifi no funciona para nada"
+    - "no encuentro mi red en la lista"
+    - "se murió el wifi de la casa"
+requires: [network_visible, router_lights]
+steps:
+  - id: s1
+    only_if: {router_lights: lights_off}
+    label: {en: "checked the power cord and outlet"}
+    say: {en: "No lights usually means no power. Check that the Wi-Fi box's power cord is pushed in all the way at both ends, and try a different outlet if you can."}
+    how: {en: "Follow the cord from the back of the box to the wall or power strip. If it's on a power strip, make sure the strip's switch is on. To test an outlet, plug a lamp or phone charger into it."}
+    why: {en: "Loose plugs and switched-off power strips cause this more often than you'd think."}
+  - id: s2
+    only_if: {router_lights: lights_on}
+    say: {en: "The box has power, good. Let's look at its lights."}
+    helper: lights
+    on: {provider: provider}
+    why: {en: "The lights tell us if the box is talking to your internet company."}
+  - id: s3
+    label: {en: "restarted the internet box"}
+    say: {en: "Let's give the box a fresh start: unplug its power cord, count to 30, and plug it back in. Then wait about 5 minutes for it to come back up."}
+    how: {en: "Pull the plug at the wall or power strip. If you have two boxes, unplug both, then plug the one the internet cable goes into back in first."}
+    why: {en: "A restart clears out glitches. Your Wi-Fi name should come back once it's fully started."}
+  - id: s4
+    label: {en: "looked for the Wi-Fi name on another device"}
+    say: {en: "Now check the Wi-Fi list on a different phone or laptop. Does your network's name show up there?"}
+    why: {en: "If it shows up on another device, the problem is with the first phone, not the box."}
+  - id: s5
+    label: {en: "checked the Wi-Fi name on the box's sticker"}
+    say: {en: "Find the Wi-Fi name on the sticker on the bottom or back of the box (keep the password to yourself, I don't need it). Is that exact name in your Wi-Fi list?"}
+    why: {en: "Sometimes the name was changed, and we're looking for the wrong one."}
+  - id: s6
+    label: {en: "tried a laptop plugged in with a cable"}
+    say: {en: "If you have a laptop and a network cable, plug the laptop straight into the box. Does the internet work that way?"}
+    how: {en: "A network cable has a plug like a wide phone plug. Push one end into a yellow or numbered port on the box and the other into the laptop's matching port. Many newer laptops don't have that port, and that's okay: skip this one."}
+    why: {en: "If the cable works, the internet is fine and only the Wi-Fi part is stuck."}
+  - id: s7
+    label: {en: "talked about a factory reset"}
+    say: {en: "The last thing would be a factory reset, which puts the box back the way it came from the store. Only do this with Billy's OK."}
+    risk: high
+    warning: {en: "A factory reset erases your Wi-Fi name and password, and every device will need to reconnect. Text Billy before doing this."}
+    how: {en: "Billy will walk you through it if it's needed."}
+links: [isp.outage, isp.support]
+sources: [own]
+tip: {en: "Tip: keep the Wi-Fi box on a power strip you won't switch off by accident."}

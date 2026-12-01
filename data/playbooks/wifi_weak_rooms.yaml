@@ -1,0 +1,59 @@
+id: wifi_weak_rooms
+area: wifi
+title: {en: "Wi-Fi is weak in some rooms"}
+intro: {en: "Dead spots are a pain. The good news is they're usually fixable."}
+intents:
+  en:
+    - "wifi doesn't reach the back bedroom"
+    - "weak signal in some rooms"
+    - "no wifi in the garage"
+    - "only one bar of wifi upstairs"
+    - "wifi is bad far from the router"
+    - "the kitchen has a dead spot"
+  es:
+    - "el wifi no llega al cuarto de atrás"
+    - "la señal es débil en algunos cuartos"
+    - "no hay wifi en el garaje"
+    - "arriba casi no llega el wifi"
+    - "lejos del router no hay señal"
+    - "en la cocina no agarra el wifi"
+requires: [router_location]
+steps:
+  - id: s1
+    only_if: {router_location: [router_closet, router_floor, router_tv]}
+    label: {en: "moved the Wi-Fi box up and out in the open"}
+    say: {en: "Wi-Fi boxes really don't like closets, floors or hiding behind the TV. Move it higher and more central, like on a shelf out in the open."}
+    how: {en: "Keep it plugged into the same cables; you only need a little slack. Even a couple of feet higher can make a big difference."}
+    why: {en: "Wi-Fi spreads out and down from the box, and cabinets, TVs and floors block a lot of it."}
+  - id: s2
+    label: {en: "moved the box away from the microwave, mirrors and fish tanks"}
+    say: {en: "Next, keep the box away from microwaves, fish tanks, big mirrors and thick walls."}
+    why: {en: "Water, metal and glass soak up Wi-Fi signals."}
+  - id: s3
+    label: {en: "used the right Wi-Fi network for each room"}
+    say: {en: "If you see two Wi-Fi names, like one ending in 5G or 5GHz, use the 5G one near the box and the other one in the far rooms."}
+    how:
+      iphone: {en: "Open Settings, tap Wi-Fi, and look for a second name with 5G or 5GHz in it. The password is usually the same."}
+      android: {en: "Open Settings, tap Network & internet (or Connections), tap Wi-Fi, and look for a second name with 5G or 5GHz in it."}
+      other: {en: "Open the Wi-Fi settings and look for a second network name with 5G or 5GHz in it."}
+    why: {en: "5G Wi-Fi (not the same as 5G phone service) is faster up close but doesn't reach as far."}
+  - id: s4
+    label: {en: "restarted the internet box"}
+    say: {en: "Let's give the box a fresh start: unplug its power cord, count to 30, and plug it back in."}
+    how: {en: "Pull the plug at the wall or power strip, count to 30, and plug it back in. Give it a few minutes to come back."}
+    why: {en: "A restart can help it pick a clearer Wi-Fi channel."}
+  - id: s5
+    label: {en: "talked about a mesh system or extender"}
+    say: {en: "If your home is big or has two floors, a mesh system or an extender adds a second Wi-Fi spot. Billy can help pick one."}
+    why: {en: "Mesh systems spread Wi-Fi across the whole house instead of from one corner."}
+  - id: s6
+    label: {en: "turned on Wi-Fi calling for dead spots"}
+    say: {en: "For phone calls in those rooms, turning on Wi-Fi calling can help when cell signal is weak too."}
+    how:
+      iphone: {en: "Open Settings, tap Phone (or Cellular), tap Wi-Fi Calling, and turn it on."}
+      android: {en: "Open the Phone app, tap the three dots, tap Settings, tap Calls (or Calling accounts), and turn on Wi-Fi calling."}
+      other: {en: "Look in your phone's call settings for Wi-Fi calling."}
+    why: {en: "Wi-Fi calling sends calls over your internet when cell signal is bad."}
+links: [isp.support]
+sources: [own, openwrt:wifi-placement]
+tip: {en: "Tip: keep the Wi-Fi box high, central and out in the open."}

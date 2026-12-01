@@ -1,0 +1,78 @@
+id: wifi_slow_all
+area: wifi
+title: {en: "Wi-Fi is slow on everything"}
+intro: {en: "Slow Wi-Fi is so annoying. Let's figure out what's going on."}
+intents:
+  en:
+    - "wifi is slow"
+    - "internet is really slow on all my devices"
+    - "everything keeps buffering"
+    - "videos won't load fast"
+    - "the wifi is crawling"
+    - "pages take forever to open"
+    - "slow internet on the tv and phones"
+  es:
+    - "el wifi está lento"
+    - "el internet anda muy lento en todo"
+    - "todo se queda cargando"
+    - "los videos tardan mucho"
+    - "las páginas tardan una eternidad"
+    - "el internet está lentísimo en la tele y los celulares"
+requires: [scope, thing]
+triage:
+  - {when: {scope: one_device}, goto: "playbook:wifi_one_device"}
+steps:
+  - id: s1
+    say: {en: "Quick check first: take your phone into the same room as your Wi-Fi box and try {thing} again. Is it better in there?"}
+    helper: near_box
+    why: {en: "This tells us whether the internet itself is slow, or the Wi-Fi just isn't reaching where you are."}
+  - id: s2
+    only_if: {near_box: same}
+    label: {en: "restarted the internet box"}
+    say: {en: "Okay, so it's slow even right next to it. Time to give your internet box a fresh start: unplug its power cord, count to 30, and plug it back in."}
+    how: {en: "It's the box where the internet cable comes into the house. Follow its power cord to the wall or power strip and pull it out there. If you have two boxes, unplug both, then plug the one the internet cable goes into back in first. Give it a few minutes to come back."}
+    why: {en: "A restart clears out glitches that build up over time. It fixes a lot of slow internet."}
+    risk: low
+  - id: s3
+    only_if: {near_box: same}
+    label: {en: "paused big downloads and backups"}
+    say: {en: "Is anyone streaming or downloading something big right now? Pause game updates, big downloads and photo backups for a bit, then try {thing} again."}
+    how:
+      iphone: {en: "Photo backups: open Settings, tap your name, tap iCloud, tap Photos, and pause syncing for now."}
+      android: {en: "Photo backups: open Google Photos, tap your picture at the top right, and pause the backup for now."}
+      other: {en: "Look for anything saying 'downloading' or 'updating' on game consoles, computers or TVs, and pause it."}
+    why: {en: "One big download can use up most of your internet and slow down everyone else."}
+  - id: s4
+    only_if: {near_box: better}
+    label: {en: "moved the Wi-Fi box up and out in the open"}
+    say: {en: "Good news: the internet itself is fine, the Wi-Fi just isn't reaching you. Try moving the Wi-Fi box up high and out in the open, like on a shelf, not in a cabinet or on the floor."}
+    how: {en: "Keep it plugged into the same cables; you only need a little slack. Higher and more central in the house is better. Keep it away from the microwave, fish tanks and big mirrors."}
+    why: {en: "Wi-Fi spreads out and down from the box, and walls, metal and water block it."}
+  - id: s5
+    only_if: {near_box: better}
+    label: {en: "tried the 5 GHz network near the box"}
+    say: {en: "If you see two Wi-Fi names, like one ending in 5G or 5GHz, use that one when you're close to the box, and the other one when you're far away."}
+    how:
+      iphone: {en: "Open Settings, tap Wi-Fi, and look for a second name with 5G or 5GHz in it. Tap it to join. The password is usually the same as your normal Wi-Fi."}
+      android: {en: "Open Settings, tap Network & internet (or Connections), tap Wi-Fi, and look for a second name with 5G or 5GHz in it. Tap it to join."}
+      other: {en: "Open the Wi-Fi settings and look for a second network name with 5G or 5GHz in it."}
+    why: {en: "The 5 GHz one is faster up close but doesn't reach as far through walls."}
+  - id: s6
+    label: {en: "turned off Wi-Fi on devices not in use"}
+    say: {en: "Let's lighten the load: turn off Wi-Fi on tablets, old phones and TVs nobody's using right now, then try {thing} again."}
+    why: {en: "Every connected device takes a little of the Wi-Fi's attention, even when it's just sitting there."}
+  - id: s7
+    label: {en: "restarted the phone or TV that's slow"}
+    say: {en: "Now restart the phone, TV or computer you're using: turn it all the way off, wait 10 seconds, and turn it back on."}
+    how:
+      iphone: {en: "Hold the side button and either volume button until you see the slider, then slide to turn it off. Hold the side button again to turn it back on."}
+      android: {en: "Hold the power button (on some phones, power and volume up together) and tap Restart."}
+      other: {en: "For a TV, unplug it from the wall for 10 seconds. For a computer, use Restart from the menu."}
+    why: {en: "Phones and TVs can get stuck on a slow connection until they reconnect fresh."}
+  - id: s8
+    say: {en: "One more thing, and it's totally optional: want to check your internet speed? Takes 30 seconds, and I'll walk you through it."}
+    helper: speed_check_guided
+    why: {en: "The number helps Billy see how slow it really is."}
+links: [isp.outage, isp.support]
+sources: [own, fcc:broadband-speed-guide]
+tip: {en: "Tip: restarting your internet box once a month keeps things running smoothly."}

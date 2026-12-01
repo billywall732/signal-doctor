@@ -1,0 +1,64 @@
+id: wifi_connected_no_internet
+area: wifi
+title: {en: "Connected, but nothing loads"}
+intro: {en: "Connected but nothing loads is a tricky one. Let's figure it out."}
+intents:
+  en:
+    - "wifi connected but no internet"
+    - "it says no internet connection"
+    - "wifi bars but websites won't load"
+    - "connected to the hotel wifi but nothing works"
+    - "apps say no connection even on wifi"
+    - "full wifi signal but nothing opens"
+  es:
+    - "dice conectado pero no hay internet"
+    - "tengo wifi pero no cargan las páginas"
+    - "estoy en el wifi del hotel y no funciona nada"
+    - "dice sin conexión a internet"
+    - "las apps no cargan aunque tengo wifi"
+    - "tengo todas las rayitas pero no abre nada"
+requires: [scope]
+triage:
+  - {when: {scope: all_devices}, goto: "playbook:internet_down"}
+steps:
+  - id: s1
+    label: {en: "looked for a sign-in page in the browser"}
+    say: {en: "Open your web browser (not an app) and go to any website: hotels, airports and some apartment buildings show a sign-in page first. Do you see one?"}
+    how: {en: "Open Safari or Chrome and type example.com in the bar at the top. If a page asks you to accept terms or enter a room number, do that, then try your apps again."}
+    why: {en: "Places with shared Wi-Fi often block the internet until you accept their page."}
+  - id: s2
+    label: {en: "turned Wi-Fi off and on"}
+    say: {en: "Turn Wi-Fi off, wait 10 seconds, and turn it back on."}
+    how:
+      iphone: {en: "Open Settings, tap Wi-Fi, switch it off, wait 10 seconds, and switch it on."}
+      android: {en: "Swipe down from the top of the screen, tap Wi-Fi to turn it off, wait 10 seconds, and tap it again."}
+      other: {en: "Click the Wi-Fi icon, turn it off, wait 10 seconds, and turn it on."}
+    why: {en: "This makes the device ask the Wi-Fi box for a fresh connection."}
+  - id: s3
+    label: {en: "restarted the internet box"}
+    say: {en: "If you're at home, give your internet box a fresh start: unplug its power cord, count to 30, and plug it back in. If you're somewhere else, skip this one."}
+    how: {en: "Pull the plug at the wall or power strip. If you have two boxes, unplug both, then plug the one the internet cable goes into back in first."}
+    why: {en: "The box may have lost its connection to the internet even though Wi-Fi still shows up."}
+  - id: s4
+    label: {en: "forgot the Wi-Fi network and joined again"}
+    say: {en: "Let's make your device forget this Wi-Fi and join it again fresh. You'll need the Wi-Fi password (no need to share it with me)."}
+    how:
+      iphone: {en: "Open Settings, tap Wi-Fi, tap the (i) next to the network, and tap Forget This Network. Then join it again."}
+      android: {en: "Open Settings, tap Network & internet (or Connections), tap Wi-Fi, tap the gear by the network, and tap Forget. Then join it again."}
+      other: {en: "In the Wi-Fi settings, choose Forget (or Remove) on the network, then join it again."}
+    why: {en: "This clears out an old connection that might be stuck."}
+  - id: s5
+    label: {en: "turned off VPN and ad blockers for a test"}
+    say: {en: "If you have a VPN, ad blocker or security app, turn it off for a minute and try again."}
+    why: {en: "These apps can block the internet when they glitch."}
+  - id: s6
+    label: {en: "restarted the device"}
+    say: {en: "Last one: restart your phone or computer all the way, then try again."}
+    how:
+      iphone: {en: "Hold the side button and either volume button, slide to turn off, then hold the side button to turn it on."}
+      android: {en: "Hold the power button (or power and volume up) and tap Restart."}
+      other: {en: "Use Restart from the menu."}
+    why: {en: "A restart clears out network glitches on the device."}
+links: [isp.outage, isp.support]
+sources: [own]
+tip: {en: "Tip: on hotel or airport Wi-Fi, always open a website in the browser first to catch the sign-in page."}

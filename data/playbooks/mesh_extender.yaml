@@ -1,0 +1,55 @@
+id: mesh_extender
+area: internet
+title: {en: "Extender or mesh not working"}
+intro: {en: "Extenders and mesh points can be finicky. Let's get yours back."}
+intents:
+  en:
+    - "my wifi extender isn't working"
+    - "mesh point is offline"
+    - "the satellite has a red light"
+    - "extender light is orange"
+    - "my booster isn't giving any wifi"
+    - "second wifi unit lost connection"
+  es:
+    - "el extensor de wifi no funciona"
+    - "el punto de la malla está desconectado"
+    - "el satélite tiene una luz roja"
+    - "la luz del extensor está naranja"
+    - "el repetidor no da wifi"
+    - "la segunda unidad de wifi perdió la conexión"
+requires: []
+steps:
+  - id: s1
+    label: {en: "restarted the extender"}
+    say: {en: "Let's restart the extender first: unplug it, count to 30, and plug it back in. Give it 2 minutes."}
+    why: {en: "A restart makes it reconnect to the main Wi-Fi box."}
+  - id: s2
+    label: {en: "restarted the whole system, main box first"}
+    say: {en: "Now restart everything in order: unplug the main box and all extenders. Plug the main box in first, wait 2 minutes, then plug in the extenders."}
+    how: {en: "The main box is the one with the internet cable going into it. The extenders are the other units around the house."}
+    why: {en: "The extenders need the main box up and running before they can join it."}
+  - id: s3
+    label: {en: "moved the extender halfway to the dead spot"}
+    say: {en: "Where the extender sits matters a lot. Move it about halfway between the main box and the weak spot, not in the weak spot itself."}
+    why: {en: "The extender needs a good signal from the main box to pass along. In the dead spot, it has nothing to repeat."}
+  - id: s4
+    label: {en: "checked the extender's light in its app"}
+    say: {en: "If your mesh system has an app, open it and check what it says about that unit."}
+    how: {en: "The app is usually made by the same company as the units, like eero, Google Home or Orbi. Sign in there yourself; I don't need anything from it."}
+    why: {en: "The app usually says exactly what's wrong, like 'weak connection' or 'offline'."}
+  - id: s5
+    label: {en: "tested the internet next to the main box"}
+    say: {en: "Stand right next to the main Wi-Fi box and try a video. Does it work well there?"}
+    why: {en: "If it's bad next to the main box too, the problem is the internet itself, not the extender."}
+  - id: s6
+    label: {en: "tried re-pairing in the maker's app"}
+    say: {en: "Some apps have a button to reconnect or re-pair a unit. If you see one, follow the app's steps."}
+    why: {en: "Re-pairing makes the unit join the main box fresh."}
+  - id: s7
+    label: {en: "talked about resetting the extender"}
+    say: {en: "The last step would be resetting the extender and setting it up again. Only do this with Billy's help."}
+    risk: high
+    warning: {en: "Resetting an extender erases its setup, and it won't work until it's set up again. Text Billy before doing this."}
+links: [isp.support]
+sources: [own]
+tip: {en: "Tip: extenders work best about halfway between the main box and the weak spot."}

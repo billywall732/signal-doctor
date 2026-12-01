@@ -1,0 +1,71 @@
+id: cell_no_service
+area: cell
+title: {en: "No bars, No Service or SOS only"}
+intro: {en: "No service on your phone is stressful. Let's try the quick fixes."}
+intents:
+  en:
+    - "my phone says no service"
+    - "no bars on my cell"
+    - "phone only says sos"
+    - "can't make calls no signal"
+    - "lost cell service all of a sudden"
+    - "my cell has zero bars everywhere"
+  es:
+    - "mi teléfono dice sin servicio"
+    - "no tengo barras en el celular"
+    - "el teléfono solo dice sos"
+    - "no puedo hacer llamadas, no hay señal"
+    - "de repente me quedé sin señal"
+    - "el cel no agarra señal en ningún lado"
+requires: [signal_where, device_os]
+steps:
+  - id: s1
+    label: {en: "turned airplane mode on and off"}
+    say: {en: "Let's start easy: turn on airplane mode, wait 15 seconds, then turn it off."}
+    how:
+      iphone: {en: "Swipe down from the top right corner and tap the airplane. Wait 15 seconds and tap it again."}
+      android: {en: "Swipe down from the top of the screen and tap Airplane mode. Wait 15 seconds and tap it again."}
+      other: {en: "Look in Settings for Airplane mode, turn it on, wait 15 seconds, and turn it off."}
+    why: {en: "This makes the phone search for the nearest cell tower again."}
+  - id: s2
+    label: {en: "restarted the phone"}
+    say: {en: "Now restart {device}: turn it all the way off, wait 10 seconds, and turn it back on."}
+    how:
+      iphone: {en: "Hold the side button and either volume button until you see the slider, then slide to turn it off. Hold the side button again to turn it on."}
+      android: {en: "Hold the power button (on some phones, power and volume up together) and tap Restart."}
+      other: {en: "Hold the power button and choose Restart or Power off."}
+    why: {en: "A restart clears out glitches in the phone's connection."}
+  - id: s3
+    label: {en: "checked the phone company's outage page and coverage map"}
+    say: {en: "Let's check your phone company's outage page and coverage map. Use Wi-Fi to open them if you can."}
+    why: {en: "If there's an outage or a gap in coverage, there's nothing to fix on your phone."}
+  - id: s4
+    label: {en: "checked for a phone or carrier update"}
+    say: {en: "Check for a software update on {device}. Updates sometimes include new settings from your phone company."}
+    how:
+      iphone: {en: "Open Settings, tap General, tap Software Update. Also tap General, then About: if a 'Carrier Settings Update' pops up, tap Update."}
+      android: {en: "Open Settings, tap System (or Software update), then System update."}
+      other: {en: "Look in Settings for Update or Software update."}
+    why: {en: "Old phone company settings can stop the phone from connecting."}
+  - id: s5
+    label: {en: "took the SIM card out and put it back"}
+    say: {en: "If your phone has a SIM card, pop out the little SIM tray on the side (only the tray, nothing else), wait a few seconds, and push it back in. If your phone uses an eSIM, don't delete it: skip this one."}
+    how: {en: "The SIM tray has a tiny hole next to it. Push the SIM tool (or a straightened paper clip) gently into the hole and the tray slides out."}
+    why: {en: "A SIM card that shifted a little can lose contact."}
+  - id: s6
+    only_if: {signal_where: one_place}
+    label: {en: "turned on Wi-Fi calling for that spot"}
+    say: {en: "Since it's only in one place, Wi-Fi calling can cover you there."}
+    how:
+      iphone: {en: "Open Settings, tap Phone (or Cellular), tap Wi-Fi Calling, and turn it on."}
+      android: {en: "Open the Phone app, tap the three dots, tap Settings, tap Calls (or Calling accounts), and turn on Wi-Fi calling."}
+      other: {en: "Look in your phone's call settings for Wi-Fi calling."}
+    why: {en: "Wi-Fi calling uses your internet when the cell signal can't reach you."}
+  - id: s7
+    label: {en: "talked about resetting network settings"}
+    say: {en: "The last step would be 'Reset network settings'. Only do this with Billy's OK."}
+    risk: high
+    warning: {en: "Resetting network settings erases all your saved Wi-Fi passwords and Bluetooth connections. Text Billy or call your phone company first."}
+links: [carrier.outage, carrier.coverage, carrier.support]
+sources: [own, fcc:wireless-outages]
+tip: {en: "Tip: when you lose service, airplane mode on and off is the quickest thing to try."}

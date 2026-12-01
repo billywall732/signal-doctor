@@ -1,0 +1,47 @@
+id: lights
+area: internet
+title: {en: "The lights on the box look wrong"}
+intro: {en: "Those little lights tell us a lot. Let's see what yours are saying."}
+intents:
+  en:
+    - "the light on my modem is red"
+    - "router light is blinking orange"
+    - "the globe light is off"
+    - "what do the lights on my router mean"
+    - "modem has a weird color light"
+    - "internet light keeps flashing"
+  es:
+    - "la luz del módem está roja"
+    - "la luz del router parpadea naranja"
+    - "la luz del globito está apagada"
+    - "qué significan las luces del router"
+    - "el módem tiene una luz de color raro"
+    - "la luz del internet no deja de parpadear"
+requires: []
+steps:
+  - id: s1
+    say: {en: "Tell me about the light that looks wrong."}
+    helper: lights
+    on: {provider: provider}
+    why: {en: "Each light has a job, so which one it is matters."}
+  - id: s2
+    label: {en: "checked the power cord and outlet"}
+    say: {en: "Let's make sure the box has steady power: check that the power cord is pushed in at both ends and the outlet works."}
+    how: {en: "Follow the cord from the box to the wall or power strip. Make sure a power strip is switched on. Plug a lamp or charger into the outlet to test it."}
+    why: {en: "Low or missing power makes lights act strange."}
+  - id: s3
+    label: {en: "waited 5 minutes after a restart"}
+    say: {en: "If you restarted the box recently, wait a full 5 minutes. Blinking while it starts up is normal."}
+    why: {en: "The box goes through a few stages when it starts, and the lights change along the way."}
+  - id: s4
+    label: {en: "checked the cables were pushed in"}
+    say: {en: "Check that the internet cable from the wall is pushed in snug on both ends."}
+    how: {en: "It might be round with a screw-on end, thin like a phone cord, or a thin fiber cable. Gently push or twist each one. Don't bend the fiber one sharply."}
+    why: {en: "A loose cable is the most common reason for a red internet light."}
+  - id: s5
+    say: {en: "If the internet light is still red or orange after all that, it's usually on your company's side."}
+    on: {no: provider}
+    why: {en: "At that point the box is fine; it just can't reach your company."}
+links: [isp.outage, isp.support]
+sources: [own]
+tip: {en: "Tip: take a quick photo of the lights when everything's working, so you can compare next time."}

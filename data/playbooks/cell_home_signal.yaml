@@ -1,0 +1,49 @@
+id: cell_home_signal
+area: cell
+title: {en: "Bad cell signal at home"}
+intro: {en: "Bad signal at home is really common. There are some good ways around it."}
+intents:
+  en:
+    - "no signal inside my house"
+    - "bad reception at home"
+    - "one bar in my apartment"
+    - "cell service is terrible at home but fine outside"
+    - "can't get signal indoors"
+    - "phone barely works in my house"
+  es:
+    - "no hay señal dentro de mi casa"
+    - "la recepción es mala en la casa"
+    - "una sola barra en mi departamento"
+    - "en la casa no hay señal pero afuera sí"
+    - "no agarra señal adentro"
+    - "el celular casi no funciona en mi casa"
+requires: []
+steps:
+  - id: s1
+    label: {en: "checked the coverage map for home"}
+    say: {en: "Let's check your phone company's coverage map for your home. You put your address in on their site, not here."}
+    why: {en: "The map shows whether your home is in a weak spot."}
+  - id: s2
+    label: {en: "turned on Wi-Fi calling"}
+    say: {en: "The best fix at home is Wi-Fi calling: your calls and texts go over your home internet when the signal is weak."}
+    how:
+      iphone: {en: "Open Settings, tap Phone (or Cellular), tap Wi-Fi Calling, and turn it on. If it asks for an emergency address, that's for 911 and goes to your phone company, not to me."}
+      android: {en: "Open the Phone app, tap the three dots, tap Settings, tap Calls (or Calling accounts), and turn on Wi-Fi calling."}
+      other: {en: "Look in your phone's call settings for Wi-Fi calling."}
+    why: {en: "It works anywhere you have Wi-Fi, even where cell signal can't reach."}
+  - id: s3
+    label: {en: "tried near a window"}
+    say: {en: "For now, try calling from near a window or on the top floor."}
+    why: {en: "Signal comes in best through windows and higher up."}
+  - id: s4
+    label: {en: "checked for a spot with better signal"}
+    say: {en: "Walk around the house and watch the bars: is there a spot that does better?"}
+    why: {en: "Metal roofs, basements and thick walls block signal, so one spot is often better. Knowing it helps right away and helps Billy later."}
+  - id: s5
+    label: {en: "asked about a signal booster"}
+    say: {en: "Some phone companies offer a signal booster or network extender for homes with weak signal. Ask them about it on their support page."}
+    on: {no: provider}
+    why: {en: "A booster can bring full bars into the house."}
+links: [carrier.coverage, carrier.support]
+sources: [own]
+tip: {en: "Tip: keep Wi-Fi calling on at home; it only kicks in when the cell signal is weak."}
