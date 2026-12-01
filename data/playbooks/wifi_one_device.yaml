@@ -43,6 +43,9 @@ steps:
       android: {en: "Open Settings, tap Network & internet (or Connections), tap Wi-Fi, tap the gear next to your network, and tap Forget. Then tap your network and join it with the password from the sticker."}
       other: {en: "In the Wi-Fi settings, find your network, choose Forget (or Remove), then join it again with the password."}
     why: {en: "The device may be holding on to an old or wrong password. Forgetting the network clears it."}
+    links:
+      - {label: {en: "Apple's guide: forget a Wi-Fi network"}, url: "https://support.apple.com/102480"}
+      - {label: {en: "Google's guide: Wi-Fi on Android"}, url: "https://support.google.com/android/answer/9075847"}
   - id: s4
     label: {en: "set the date and time to automatic"}
     say: {en: "Check that the date and time on {device} are set automatically."}
