@@ -1,5 +1,6 @@
 import pytest
 
+from signal_doctor.buttons import NEAR_BOX
 from signal_doctor.tools.congestion import congestion_check
 from signal_doctor.tools.lights import interpret_lights
 from signal_doctor.tools.pii import scrub_pii
@@ -119,6 +120,20 @@ def test_summary_t02():
     assert s["english_text"].startswith("Signal Doctor summary")
     assert "restarted the internet box" in s["english_text"]
     assert "reinici" not in s["english_text"]
+
+
+def test_summary_cellular_line():
+    works = make_summary(_state(context={"cell_works": True}))
+    assert "Phone on cellular: works" in works["english_text"]
+    assert "funciona" in works["user_lang_text"]
+    down = make_summary(_state(context={"cell_works": False}))
+    assert "Phone on cellular: doesn't" in down["english_text"]
+    assert "cellular" not in make_summary(_state())["english_text"]
+
+
+def test_near_box_accepts_every_button():
+    for button in NEAR_BOX:
+        near_box_check(button)
 
 
 def test_summary_length_cap():

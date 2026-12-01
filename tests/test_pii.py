@@ -37,6 +37,9 @@ SCENARIOS = Path(__file__).resolve().parents[1] / "docs" / "04-test-scenarios.ya
         ("mi direccion es por la escuela", "address", "escuela"),
         ("vivo en Avenida Colorado 450", "address", "Colorado"),
         ("en la Calle Fresno 88 no hay señal", "address", "Fresno 88"),
+        ("the box is at 1234 Oak Way", "address", "Oak Way"),
+        ("55 Maple Court upstairs", "address", "Maple Court"),
+        ("we're at 410 Lake View Dr. now", "address", "Lake View"),
     ],
 )
 def test_redacts(text, flag, secret):
@@ -63,6 +66,8 @@ def test_redacts(text, flag, secret):
         "speed was 1.2 Gbps yesterday",
         "it's 2 houses down the road",
         "iPhone 15 on iOS 18.2",
+        "meet me at the court",
+        "my 2 TB Drive is backing up",
     ],
 )
 def test_leaves_normal_text_alone(text):

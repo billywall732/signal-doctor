@@ -21,6 +21,7 @@ intro: {en: "Slow Wi-Fi is so annoying. Let's figure out what's going on.", es: 
     how: {en: "The Wi-Fi box is usually where the internet cable comes into the house…", es: "..."}   # behind "Show me how"
     why: {en: "This tells us whether the internet itself is slow or the Wi-Fi just isn't reaching where you are.", es: "..."}
   - id: s2
+    label: {en: "restarted the internet box", es: "..."}   # optional; short past-tense line for Billy's summary ("Tried: …")
     say: {en: "Time to give your internet box a fresh start. Unplug its power cord, count to 30, and plug it back in.", es: "..."}
     how: {en: "It's the box where the internet cable comes in… If you have two boxes, plug the modem in first.", es: "..."}
     risk: low
@@ -40,7 +41,7 @@ branches:           # the fixed decision tree: answers and helper verdicts jump 
 sources: [own, fcc:broadband-speed-guide]
 ```
 
-Rules for every playbook: 5–9 steps, each one action, ≤ 2 short sentences, no jargon (say "Wi-Fi box", "internet box", "the light that looks like a globe"). Easiest and safest steps first. Every step that involves finding a setting or a button gets a `how` (per device where it differs: `how: {iphone: {en, es}, android: {en, es}, other: {en, es}}`). Use slots `{device}`, `{carrier}`, `{isp}`, `{thing}` instead of generic wording. Follow the voice rules in 01-pushback-and-spec. **Never make a speed test the first step**: diagnose with what they can see, and offer the guided speed check only near the end, as optional. Never a password, address or account number.
+Rules for every playbook: 5–9 steps, each one action, ≤ 2 short sentences, no jargon (say "Wi-Fi box", "internet box", "the light that looks like a globe"). Easiest and safest steps first. Every step that involves finding a setting or a button gets a `how` (per device where it differs: `how: {iphone: {en, es}, android: {en, es}, other: {en, es}}`). Use slots `{device}`, `{carrier}`, `{isp}`, `{thing}` instead of generic wording. Give action steps an optional `label: {en, es}` (a few words, past tense, e.g. "restarted the internet box"); the summary's "Tried:" line uses it and falls back to the step id. `translate_playbooks.py` drafts `label.es` along with `say`, `why`, `how` and `warning`. Follow the voice rules in 01-pushback-and-spec. **Never make a speed test the first step**: diagnose with what they can see, and offer the guided speed check only near the end, as optional. Never a password, address or account number.
 
 ---
 

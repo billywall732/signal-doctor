@@ -19,6 +19,9 @@ def _render(state: dict, playbook: dict | None, lang: str) -> str:
     if company:
         lines.append(t("summary_company", lang, company=company))
 
+    if ctx.get("cell_works") is not None:
+        lines.append(t("summary_cell_works" if ctx["cell_works"] else "summary_cell_down", lang))
+
     tried = []
     for h in state.get("history", []):
         # Steps may carry a short `label: {en, es}`; fall back to the step id.

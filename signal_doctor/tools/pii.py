@@ -13,8 +13,7 @@ _NOT_A_SECRET = (
     r"incorrecta|correcta|escrita|abajo|atr[aá]s|below|under|behind|there|here|ah[ií])\b"
 )
 
-# shortcut: skips suffixes that are everyday words (way, drive, place, court) to avoid false flags;
-# add them back if real addresses slip through in eval.
+# Suffixes that are everyday words (way, drive, place, court) have their own Capitalized-only rule below.
 _STREET_SUFFIX = r"(?:street|st|avenue|ave|road|rd|boulevard|blvd|lane|ln|terrace|parkway|pkwy|highway|hwy)\.?"
 
 # (flag, pattern, replacement). Order matters: more specific patterns run first.
@@ -43,6 +42,12 @@ _RULES = [
     (
         "address",
         re.compile(rf"\b\d{{1,6}}\s+(?:[NSEW]\.?\s+)?(?:[A-Za-z]+\s+){{1,2}}{_STREET_SUFFIX}(?=\W|$)", _I),
+        "[address]",
+    ),
+    (
+        # Everyday-word suffixes only with Capitalized street names ("1234 Oak Way"), so "my 2 TB drive" passes.
+        "address",
+        re.compile(r"\b\d{2,6}\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?\s+(?:Way|Drive|Dr|Place|Pl|Court|Ct)\b\.?"),
         "[address]",
     ),
     (

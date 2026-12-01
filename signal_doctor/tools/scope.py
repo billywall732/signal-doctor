@@ -1,5 +1,7 @@
 """scope_check and near_box_check: where the problem lives, from plain questions (no scraping)."""
 
+from signal_doctor.buttons import NEAR_BOX
+
 
 def scope_check(area: str, all_devices: bool, wired_too: bool | None = None, neighbors_down: bool | None = None) -> str:
     """Return single_device | home_wifi | home_equipment | isp_outage_likely | cell_network.
@@ -17,11 +19,7 @@ def scope_check(area: str, all_devices: bool, wired_too: bool | None = None, nei
     return "home_equipment"
 
 
-_NEAR_BOX = {
-    "near_better": ("better", "coverage"),
-    "near_same": ("same", "restart"),
-    "near_where": ("unknown", "show_how"),
-}
+_NEAR_BOX = dict(zip(NEAR_BOX, [("better", "coverage"), ("same", "restart"), ("unknown", "show_how")]))
 
 
 def near_box_check(answer: str) -> dict:
