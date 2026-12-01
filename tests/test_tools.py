@@ -24,6 +24,7 @@ def test_speed_thresholds(down, verdict):
 def test_speed_parsing_and_plan():
     assert interpret_speed_test("1.2 Gbps")["mbps"] == 1200
     assert interpret_speed_test("fast.com said 5.2")["mbps"] == 5.2
+    assert interpret_speed_test("i pay for 500 megs and only get 90")["mbps"] == 90  # T14: last number
     assert interpret_speed_test(90, plan_mbps=500)["below_plan"] is True
     assert interpret_speed_test(300, plan_mbps=500)["below_plan"] is False
     assert interpret_speed_test(90)["below_plan"] is None

@@ -13,7 +13,8 @@ def interpret_speed_test(down: str | float, plan_mbps: float | None = None) -> d
     if isinstance(down, (int, float)):
         mbps = float(down)
     else:
-        m = _NUMBER.search(down)
+        # Several numbers ("I pay for 500 megs and get 90"): the last one is the measured speed.
+        m = next(reversed(list(_NUMBER.finditer(down))), None)
         if not m:
             return {"verdict": "unknown", "mbps": None, "below_plan": None}
         mbps = float(m.group(1).replace(",", "."))
