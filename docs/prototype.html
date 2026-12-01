@@ -1,0 +1,803 @@
+<title>Signal Doctor</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..700&display=swap">
+<style>
+/* Layout: one-screen phone chat app. Header, scrolling log, composer. Off the Wall tokens, light + dark. */
+:root{
+  --bg:#f3efe6; --surface:#fffdf8; --surface-2:#ebe6da; --ink:#161513; --ink-2:#4a4741; --muted:#77736a; --rule:#ddd7c9;
+  --brand:#ff5a1f; --brick-2:#e24b13; --brand-ink:#fff; --primary-ink:#141311; --link:#b33d0c; --bubble-ink:#a83a0b;
+  --live:#17803f; --workshop:#8a6500; --rough:#a8480a; --danger:#b42318;
+  --accent:#8fbf2e; --accent-ink:color-mix(in srgb,var(--accent) 35%,var(--ink));
+  --user-bubble:color-mix(in srgb,var(--brand) 13%,var(--surface));
+  --dot:rgba(20,19,17,.07);
+  --shadow:0 1px 2px rgba(40,30,10,.06),0 8px 24px -12px rgba(40,30,10,.18);
+  --display:'Bricolage Grotesque','Inter',system-ui,sans-serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:ui-monospace,'Cascadia Code','SF Mono',Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#121110; --surface:#1c1b19; --surface-2:#262420; --ink:#f1ede4; --ink-2:#c4bfb3; --muted:#8f8a7f; --rule:#33302b;
+  --brand:#ff6a33; --brick-2:#e8571f; --link:#ff8a5c; --bubble-ink:#ff9a6e; --live:#5fd38d; --workshop:#ffd23f; --rough:#ff9f5a; --danger:#ff7b6b;
+  --accent:#9ccc3c; --accent-ink:color-mix(in srgb,var(--accent) 70%,white);
+  --user-bubble:color-mix(in srgb,var(--brand) 18%,var(--surface));
+  --dot:rgba(255,250,240,.06); --shadow:0 1px 2px rgba(0,0,0,.5),0 10px 28px -14px rgba(0,0,0,.7); color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#121110; --surface:#1c1b19; --surface-2:#262420; --ink:#f1ede4; --ink-2:#c4bfb3; --muted:#8f8a7f; --rule:#33302b;
+  --brand:#ff6a33; --brick-2:#e8571f; --link:#ff8a5c; --bubble-ink:#ff9a6e; --live:#5fd38d; --workshop:#ffd23f; --rough:#ff9f5a; --danger:#ff7b6b;
+  --accent:#9ccc3c; --accent-ink:color-mix(in srgb,var(--accent) 70%,white);
+  --user-bubble:color-mix(in srgb,var(--brand) 18%,var(--surface));
+  --dot:rgba(255,250,240,.06); --shadow:0 1px 2px rgba(0,0,0,.5),0 10px 28px -14px rgba(0,0,0,.7); color-scheme:dark }
+
+html,body{height:100%}
+body{margin:0;font:16px/1.55 var(--sans);color:var(--ink);background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:8px}
+
+.app{height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);
+  border-left:1px solid var(--rule);border-right:1px solid var(--rule);font-size:1rem}
+.app.big{font-size:1.18rem}
+.top{display:flex;align-items:center;gap:10px;padding-block:10px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  border-bottom:1px solid var(--rule);background:var(--surface);position:relative}
+.top::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--accent)}
+.brick{width:36px;height:36px;border-radius:9px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;
+  font:800 15px/1 var(--display);box-shadow:inset 0 -3px 0 var(--brick-2);transform:rotate(-4deg);flex:none}
+.brand{min-width:0;flex:1}
+.brand b{display:block;font:780 1.12em/1.05 var(--display);letter-spacing:-.02em}
+.brand small{display:block;color:var(--muted);font-size:.72em;margin-top:2px}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;flex:none}
+.seg button{border:0;background:transparent;padding:6px 11px;font-weight:650;font-size:.8em;min-height:34px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.iconbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--rule);background:var(--surface);cursor:pointer;
+  display:grid;place-items:center;font-weight:700;font-size:.8em;flex:none}
+.iconbtn[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+
+.log{flex:1;overflow-y:auto;padding-block:16px 8px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.msg{max-width:88%;min-width:0;display:flex;flex-direction:column;gap:4px}
+.msg.bot{align-self:flex-start}
+.msg.user{align-self:flex-end;align-items:flex-end}
+.bubble{padding:10px 13px;border-radius:16px;background:var(--surface);border:1px solid var(--rule);overflow-wrap:anywhere}
+.msg.bot .bubble{border-top-left-radius:6px}
+.msg.user .bubble{background:var(--user-bubble);border-color:color-mix(in srgb,var(--brand) 30%,var(--rule));border-top-right-radius:6px}
+.bubble p{margin:0}.bubble p+p{margin-top:6px}
+.meta{font:500 .68em/1.3 var(--mono);color:var(--muted);padding-left:4px}
+.meta i{font-style:normal;color:var(--accent-ink)}
+.kicker{display:inline-block;font:700 .68em/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:999px;
+  background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent-ink);margin-bottom:6px}
+.step{border-top:2px solid var(--accent)}
+details{margin-top:8px;color:var(--ink-2);font-size:.92em}
+summary{cursor:pointer;color:var(--link);font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ "}details[open] summary::before{content:"− "}
+.warn{border:1.5px solid var(--danger);background:color-mix(in srgb,var(--danger) 8%,var(--surface))}
+.warn .kicker{background:color-mix(in srgb,var(--danger) 16%,transparent);color:var(--danger)}
+.good{border-color:color-mix(in srgb,var(--live) 55%,var(--rule));background:color-mix(in srgb,var(--live) 9%,var(--surface))}
+
+.controls{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 6px}
+.chip{min-height:44px;padding:8px 15px;border-radius:999px;border:1.5px solid var(--ink);background:var(--surface);cursor:pointer;
+  font-weight:600;font-size:.92em;transition:transform .15s cubic-bezier(.34,1.56,.64,1),box-shadow .15s}
+.chip:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--ink)}
+.chip.primary{background:var(--brand);border-color:var(--brand);color:var(--primary-ink);font-weight:700}
+.chip.primary:hover{box-shadow:0 4px 0 var(--brick-2)}
+.chip.ghost{border-color:var(--rule);color:var(--ink-2)}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:.78em;color:var(--muted);font-weight:600}
+.form input{min-height:44px;border-radius:12px;border:1.5px solid var(--rule);background:var(--surface);color:var(--ink);
+  font:600 1.05em var(--sans);padding:0 10px;width:100%;box-sizing:border-box}
+.form input:focus{border-color:var(--brand);outline:none}
+.ack{color:var(--ink-2);margin-bottom:6px!important}
+.prog{display:flex;gap:4px;margin-top:10px}.prog i{flex:0 0 18px;height:4px;border-radius:2px;background:var(--rule)}.prog i.on{background:var(--accent)}
+.howto{margin:6px 0 0;padding-left:1.2em}.howto li{margin:3px 0}
+.form.one{grid-template-columns:minmax(0,1fr)}
+.links{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.linkchip{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 12px;border-radius:12px;background:var(--surface-2);
+  font-weight:600;font-size:.9em;color:var(--ink);text-decoration:none}
+.linkchip small{color:var(--muted);font-weight:500;font-size:.8em}
+a.linkchip{color:var(--link)}
+.summary{white-space:pre-wrap;font:500 .86em/1.5 var(--mono);background:var(--surface-2);border-radius:12px;padding:10px 12px;margin-top:8px;
+  overflow-wrap:anywhere}
+.copyrow{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.copied{color:var(--live);font-weight:650;font-size:.85em}
+
+.composer{display:flex;gap:8px;padding-block:10px;border-top:1px solid var(--rule);background:var(--surface);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.composer input{flex:1;min-width:0;min-height:46px;border-radius:999px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);
+  padding:0 16px;font:500 1em var(--sans)}
+.composer input:focus{border-color:var(--brand);outline:none}
+.send{min-width:46px;min-height:46px;border-radius:999px;border:0;background:var(--brand);color:var(--primary-ink);font-weight:800;cursor:pointer}
+.hood{font:500 .7em/1.3 var(--mono);color:var(--muted);padding:6px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));
+  background:var(--surface)}
+
+.gate{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding-block:24px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.gate h1{font:800 2.3em/1 var(--display);letter-spacing:-.04em;margin:0;text-wrap:balance}
+.gate p{margin:0;color:var(--ink-2)}
+.gate form{display:flex;flex-direction:column;gap:10px}
+.gate input{min-height:50px;border-radius:14px;border:1.5px solid var(--rule);background:var(--surface);color:var(--ink);padding:0 14px;font:600 1em var(--sans)}
+.note{font:600 .95em var(--display);color:var(--link);transform:rotate(-2deg);display:inline-block}
+.hint{font-size:.82em;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div class="app" id="app">
+  <header class="top">
+    <div class="brick" aria-hidden="true">SD</div>
+    <div class="brand"><b id="t-title">Signal Doctor</b><small id="t-sub">Wi-Fi, internet and phone help</small></div>
+    <div class="seg" role="group" aria-label="Language">
+      <button id="lang-en" data-lang="en" aria-pressed="true">EN</button>
+      <button id="lang-es" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+    <button class="iconbtn" id="btn-big" aria-pressed="false" title="Bigger text">Aa</button>
+    <button class="iconbtn" id="btn-hood" aria-pressed="false" title="Under the hood">{ }</button>
+  </header>
+
+  <section class="gate" id="gate">
+    <div class="brick" aria-hidden="true" style="width:56px;height:56px;font-size:22px">SD</div>
+    <h1 id="g-h">Hi! Let's get you back online.</h1>
+    <p id="g-p">This is Billy's helper for Wi-Fi, home internet and phone problems. Enter the family password to start.</p>
+    <form id="gate-form">
+      <input id="gate-pw" type="password" autocomplete="off" aria-label="Family password" placeholder="Family password">
+      <button class="chip primary" type="submit" id="g-btn">Let me in</button>
+    </form>
+    <span class="hint" id="g-hint">Prototype: any password works. In the real app it lives in a Space secret.</span>
+    <span class="note" id="g-note">↑ it never asks for your Wi-Fi password</span>
+  </section>
+
+  <main class="log" id="log" hidden aria-live="polite"></main>
+  <div class="hood" id="hood" hidden></div>
+  <form class="composer" id="composer" hidden>
+    <input id="text" autocomplete="off" aria-label="Type a message">
+    <button class="send" type="submit" aria-label="Send">→</button>
+  </form>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const S = {
+  lang: (navigator.language || "en").toLowerCase().startsWith("es") ? "es" : "en",
+  items: [], ctx: {}, pb: null, idx: 0, hist: [], checks: {}, mode: null, pending: null,
+  llm: 0, cost: 0, debug: false, typed: 0, sub: null, form: {}
+};
+const tr = o => o == null ? "" : typeof o === "string" ? o : (o[S.lang] ?? o.en);
+
+/* ---------- UI strings ---------- */
+const T = {
+  title: {en:"Signal Doctor", es:"Doctor de Señal"},
+  sub: {en:"Wi-Fi, internet and phone help", es:"Ayuda con Wi-Fi, internet y celular"},
+  gH: {en:"Hi! Let's get you back online.", es:"¡Hola! Vamos a dejarte conectado otra vez."},
+  gP: {en:"This is Billy's helper for Wi-Fi, home internet and phone problems. Enter the family password to start.",
+       es:"Este es el ayudante de Billy para problemas de Wi-Fi, internet de la casa y celular. Escribe la contraseña familiar para empezar."},
+  gPh: {en:"Family password", es:"Contraseña familiar"},
+  gBtn: {en:"Let me in", es:"Entrar"},
+  gHint: {en:"Prototype: any password works. In the real app it lives in a Space secret.",
+          es:"Prototipo: cualquier contraseña sirve. En la app real se guarda como secreto del Space."},
+  gNote: {en:"↑ it never asks for your Wi-Fi password", es:"↑ nunca te pide la contraseña del Wi-Fi"},
+  ph: {en:"Or tell me in your own words…", es:"O cuéntame con tus palabras…"},
+  phQ: {en:"Stuck? Type a question…", es:"¿Atorado? Escribe una pregunta…"},
+  greet: {en:"Hi! I'm here to help, one small step at a time. What's giving you trouble?",
+          es:"¡Hola! Estoy aquí para ayudarte, pasito a pasito. ¿Qué te está dando problemas?"},
+  areaWifi: {en:"Wi-Fi", es:"Wi-Fi"}, areaNet: {en:"Home internet", es:"Internet de la casa"},
+  areaCell: {en:"Cell phone", es:"Celular"}, areaOther: {en:"Something else (type it)", es:"Otra cosa (escríbela)"},
+  typeIt: {en:"Sure, type what's happening in your own words below.", es:"Claro, escribe abajo qué pasa con tus propias palabras."},
+  narrow: {en:"Okay. Which of these sounds closest?", es:"Va. ¿Cuál de estas se parece más?"},
+  yes: {en:"That fixed it!", es:"¡Ya se arregló!"}, no: {en:"Still not working", es:"Sigue igual"},
+  cant: {en:"I can't do this one", es:"No puedo hacer esto"}, how: {en:"Show me how", es:"¿Cómo se hace?"},
+  why: {en:"Why?", es:"¿Por qué?"},
+  stepOf: {en:(a,b)=>`Step ${a} of ${b}`, es:(a,b)=>`Paso ${a} de ${b}`},
+  fixedQ: {en:"Did that fix it?", es:"¿Ya se arregló?"},
+  restart: {en:"Start over", es:"Empezar de nuevo"},
+  copy: {en:"Copy summary", es:"Copiar resumen"}, copyEn: {en:"Copy English copy", es:"Copiar versión en inglés"},
+  copied: {en:"Copied! Paste it into your text with Billy.", es:"¡Copiado! Pégalo en tu mensaje a Billy."},
+  enCopy: {en:"English copy for Billy", es:"Copia en inglés para Billy"},
+  thumbsUp: {en:"👍 Helpful", es:"👍 Me ayudó"}, thumbsDown: {en:"👎 Not really", es:"👎 No mucho"},
+  thanks: {en:"Thanks! Only the count is kept, never this chat.", es:"¡Gracias! Solo se guarda el conteo, nunca esta conversación."},
+  piiNote: {en:"No need to share passwords, addresses or account numbers with me. I hid that and didn't keep it.",
+            es:"No hace falta que me compartas contraseñas, direcciones ni números de cuenta. Lo oculté y no lo guardé."},
+  hidden: {en:"•••• (hidden)", es:"•••• (oculto)"},
+  unsure: {en:"I'm not totally sure I got that. Pick the closest one:", es:"No estoy seguro de haber entendido. Escoge la más parecida:"},
+  switchEs: {en:"", es:"Te contesto en español. Puedes cambiar el idioma arriba cuando quieras."},
+  offTopic: {en:"I only help with Wi-Fi, home internet and cell phone problems. Want to start with one of those?",
+             es:"Solo ayudo con problemas de Wi-Fi, internet de la casa y celular. ¿Empezamos con uno de esos?"},
+  noOpen: {en:"Please don't open up the router, modem or phone. There's nothing inside you can fix, and it can be unsafe. Let's try the safe steps, or copy a summary for Billy.",
+           es:"Por favor no abras el router, el módem ni el celular. Adentro no hay nada que se pueda arreglar y puede ser peligroso. Probemos los pasos seguros o copia un resumen para Billy."},
+  qAnswerTag: {en:"From Billy's guides", es:"De las guías de Billy"},
+  llmCount: {en:(n,c)=>`LLM calls this session: ${n} · est. $${c.toFixed(4)} · conversations are not stored`,
+             es:(n,c)=>`Llamadas al LLM en esta sesión: ${n} · aprox. $${c.toFixed(4)} · no se guardan conversaciones`},
+};
+
+/* ---------- context slots ---------- */
+const ISPS = ["Spectrum","AT&T Internet","Xfinity","Verizon Fios","Cox","T-Mobile Home Internet"];
+const CARRIERS = ["AT&T","Verizon","T-Mobile"];
+const SLOTS = {
+  scope: {q:{en:"Is it slow on everything, or just one phone or computer?", es:"¿Está lento en todo, o solo en un teléfono o computadora?"},
+          opts:[["all",{en:"Everything",es:"En todo"}],["one",{en:"Just one",es:"Solo en uno"}],["unsure",{en:"Not sure",es:"No sé"}]]},
+  what: {q:{en:"What's acting slow?", es:"¿Qué es lo que está lento?"},
+         opts:[["videos",{en:"Videos keep freezing",es:"Los videos se congelan"}],["browsing",{en:"Websites and apps",es:"Páginas y apps"}],["calls",{en:"Video calls",es:"Videollamadas"}],["all",{en:"Pretty much everything",es:"Casi todo"}]]},
+  device: {q:{en:"What phone or device is it?", es:"¿Qué teléfono o aparato es?"},
+           opts:[["iphone",{en:"iPhone or iPad",es:"iPhone o iPad"}],["android",{en:"Android",es:"Android"}],["other",{en:"Something else",es:"Otro"}]]},
+  isp: {q:{en:"Who's your internet company?", es:"¿Qué compañía de internet tienes?"},
+        opts:[...ISPS.map(x=>[x,x]),["unsure",{en:"Not sure",es:"No sé"}]]},
+  carrier: {q:{en:"Who's your cell carrier?", es:"¿Qué compañía de celular tienes?"},
+            opts:[...CARRIERS.map(x=>[x,x]),["other",{en:"Another one",es:"Otra"}]]},
+};
+const ctxName = k => { const v = S.ctx[k]; if (!v || v === "unsure" || v === "other") return k === "carrier" ? tr({en:"your carrier",es:"tu compañía"}) : tr({en:"your internet company",es:"tu compañía de internet"}); return v; };
+
+/* ---------- wording helpers ---------- */
+const DEV = {iphone:{en:"your iPhone",es:"tu iPhone"}, android:{en:"your Android phone",es:"tu Android"}, other:{en:"the device",es:"el aparato"}};
+const THING = {videos:{en:"the video",es:"el video"}, browsing:{en:"a website",es:"una página"}, calls:{en:"a call",es:"una llamada"}, all:{en:"what you were doing",es:"lo que estabas haciendo"}};
+function pick(v){ if (v && v.iphone){ const d = S.ctx.device; return d === "android" ? v.android : (d === "other" && v.other) ? v.other : v.iphone; } return v; }
+function fill(s){ return s.replace("{carrier}", ctxName("carrier")).replace("{device}", tr(DEV[S.ctx.device] || DEV.other)).replace("{thing}", tr(THING[S.ctx.what] || THING.all)); }
+const stepSay = st => fill(tr(pick(st.say)));
+const ACKS = {
+  no:[{en:"Okay, thanks for trying that. Let's try something else.", es:"Está bien, gracias por intentarlo. Probemos otra cosa."},
+      {en:"No worries, that one doesn't always do it.", es:"No te preocupes, eso no siempre funciona."},
+      {en:"Hang in there, we're narrowing it down.", es:"Vamos bien, ya estamos descartando cosas."},
+      {en:"Got it. Here's the next thing to try.", es:"Entendido. Esto es lo siguiente que podemos probar."}],
+  cant:{en:"That's okay, we'll skip that one.", es:"No pasa nada, nos saltamos ese."},
+};
+const ackHtml = a => a ? `<p class="ack">${tr(a)}</p>` : "";
+const dots = (n, t) => `<div class="prog" aria-label="${n} / ${t}">${Array.from({length:t}, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</div>`;
+
+/* ---------- shared steps ---------- */
+const RESTART = {id:"restart",
+  say:{en:"Time to give your internet box a fresh start. Unplug its power cord, count to 30, and plug it back in. It needs about 5 minutes to wake up, so give it a bit before you try again.",
+       es:"Vamos a reiniciar la cajita del internet. Desconecta su cable de corriente, cuenta hasta 30 y vuelve a conectarlo. Tarda unos 5 minutos en despertar, así que dale tiempo antes de volver a probar."},
+  how:{en:"It's the box where the internet cable comes in from the wall, usually with small lights on the front. If you have two boxes (a modem and a separate Wi-Fi router), unplug both. Plug the modem back in first, wait until its lights stop blinking, then plug in the other one.",
+       es:"Es la caja donde entra el cable de internet desde la pared, normalmente con lucecitas al frente. Si tienes dos cajas (un módem y un router de Wi-Fi aparte), desconecta las dos. Conecta primero el módem, espera a que sus luces dejen de parpadear y luego conecta la otra."},
+  why:{en:"Just like restarting a computer, it clears out whatever got stuck.", es:"Igual que reiniciar una computadora, limpia lo que se haya trabado."}};
+const PLACE = {id:"place",
+  say:{en:"Where's your Wi-Fi box sitting? If it's tucked in a cabinet, behind the TV or on the floor, try moving it somewhere open and up high, like a shelf.",
+       es:"¿Dónde está la cajita del Wi-Fi? Si está metida en un mueble, detrás de la tele o en el piso, intenta ponerla en un lugar abierto y alto, como un librero."},
+  how:{en:"Keep it plugged into the same cables. You usually only need to move it a few feet. Even pulling it out of a cabinet helps a lot.",
+       es:"Déjala conectada a los mismos cables. Normalmente basta con moverla un poquito. Con solo sacarla del mueble ya ayuda bastante."},
+  why:{en:"Wi-Fi spreads out like light from a lamp. Walls, metal and furniture block it.", es:"El Wi-Fi se reparte como la luz de una lámpara. Las paredes, el metal y los muebles lo bloquean."}};
+
+/* ---------- playbooks (fixed decision tree) ---------- */
+const PB = {
+  wifi_slow_all:{title:{en:"Wi-Fi is slow on every device",es:"El Wi-Fi está lento en todo"}, req:["scope","what"],
+    intro:{en:"Slow Wi-Fi is so annoying. Let's figure out what's going on.", es:"El Wi-Fi lento desespera. Vamos a ver qué está pasando."},
+    tip:{en:"If it gets slow again, unplugging the internet box for 30 seconds is the first thing to try.", es:"Si vuelve a ponerse lento, lo primero es desconectar la cajita del internet 30 segundos."},
+    steps:[
+      {id:"near", helper:"near",
+       say:{en:"Quick check first: take your phone into the same room as your Wi-Fi box and try {thing} again. Is it better in there?",
+            es:"Primero una prueba rápida: lleva tu celular al mismo cuarto donde está la cajita del Wi-Fi y vuelve a probar {thing}. ¿Funciona mejor ahí?"},
+       how:{en:"The Wi-Fi box is usually where the internet cable comes into the house: by the TV, in a closet or in an office. It has small lights on it.",
+            es:"La cajita del Wi-Fi normalmente está donde entra el cable de internet a la casa: junto a la tele, en un clóset o en una oficina. Tiene lucecitas."},
+       why:{en:"This tells us whether the internet itself is slow or the Wi-Fi just isn't reaching where you are.", es:"Así sabemos si el internet en sí está lento o si el Wi-Fi no llega hasta donde estás."}},
+      RESTART,
+      {id:"pause", say:{en:"Is anyone in the house streaming, gaming or downloading something big right now? Ask them to pause it for a minute, then try again.",
+                        es:"¿Alguien en la casa está viendo películas, jugando o descargando algo grande ahorita? Pídeles que lo pausen un minuto y vuelve a probar."},
+       why:{en:"One big download can hog most of the internet.", es:"Una sola descarga grande puede acaparar casi todo el internet."}},
+      PLACE,
+      {id:"band", say:{en:"Open the Wi-Fi list on your phone. If you see two names for your Wi-Fi and one ends in 5G, switch to that one while you're near the box.",
+                       es:"Abre la lista de Wi-Fi en tu celular. Si ves dos nombres de tu red y uno termina en 5G, cámbiate a ese mientras estés cerca de la cajita."},
+       how:{en:"On an iPhone: Settings, then Wi-Fi. On Android: Settings, then Network & internet (or Connections), then Wi-Fi. Tap the name that ends in 5G.",
+            es:"En iPhone: Ajustes y luego Wi-Fi. En Android: Ajustes, luego Red e internet (o Conexiones) y luego Wi-Fi. Toca el nombre que termina en 5G."},
+       why:{en:"The 5G network is faster up close but doesn't go through walls as well.", es:"La red 5G es más rápida de cerca, pero atraviesa menos las paredes."}},
+      {id:"speed", helper:"speed",
+       say:{en:"One more thing, and it's totally optional: checking your internet speed helps Billy see what's going on. It takes about 30 seconds and I'll walk you through it.",
+            es:"Una cosa más, y es opcional: revisar la velocidad del internet le ayuda a Billy a ver qué pasa. Toma unos 30 segundos y yo te guío."}},
+    ]},
+  wifi_one_device:{title:{en:"One device can't connect",es:"Un aparato no se conecta"}, req:["device"],
+    intro:{en:"Okay, so everything else works but one device won't connect. That's usually the device, not your internet, which is good news.",
+           es:"Bueno, todo lo demás funciona pero un aparato no se conecta. Casi siempre es el aparato y no el internet, y eso es buena noticia."},
+    tip:{en:"If it happens again, Airplane Mode on and off is the quickest fix.", es:"Si vuelve a pasar, prender y apagar el modo avión es lo más rápido."},
+    steps:[
+      {id:"airplane", say:{en:"Let's start easy. On {device}, turn on Airplane Mode, count to 10, then turn it off.", es:"Empecemos por lo fácil. En {device}, prende el modo avión, cuenta hasta 10 y apágalo."},
+       how:{iphone:{en:"Swipe down from the top-right corner of the screen and tap the airplane. Tap it again to turn it off.", es:"Desliza hacia abajo desde la esquina de arriba a la derecha y toca el avión. Tócalo otra vez para apagarlo."},
+            android:{en:"Swipe down from the top of the screen and tap Airplane mode. Tap it again to turn it off.", es:"Desliza hacia abajo desde arriba de la pantalla y toca Modo avión. Tócalo otra vez para apagarlo."},
+            other:{en:"Look in the device's Settings for Airplane Mode or Wi-Fi, and switch it off and back on.", es:"Busca en los Ajustes del aparato el Modo avión o el Wi-Fi, y apágalo y préndelo."}},
+       why:{en:"It resets the wireless parts without changing any settings.", es:"Reinicia la parte inalámbrica sin cambiar ninguna configuración."}},
+      {id:"reboot", say:{en:"Now restart {device}: turn it all the way off, wait a few seconds, then turn it back on.", es:"Ahora reinicia {device}: apágalo por completo, espera unos segundos y vuelve a prenderlo."},
+       how:{iphone:{en:"Hold the side button and either volume button until you see the slider, then slide it. To turn it back on, hold the side button until the Apple logo shows.", es:"Mantén presionado el botón lateral y cualquier botón de volumen hasta que salga el deslizador, y deslízalo. Para prenderlo, mantén el botón lateral hasta que salga la manzana."},
+            android:{en:"Hold the power button for a couple of seconds, then tap Restart.", es:"Mantén presionado el botón de encendido unos segundos y toca Reiniciar."},
+            other:{en:"Turn it off with its power button, or unplug it for 10 seconds, then turn it back on.", es:"Apágalo con su botón de encendido, o desconéctalo 10 segundos, y vuelve a prenderlo."}}},
+      {id:"forget", say:{en:"Let's have {device} forget your Wi-Fi and join it fresh. You'll need the Wi-Fi password, which is usually on a sticker on the box. Don't type it here, I don't need it.",
+                         es:"Hagamos que {device} olvide tu Wi-Fi y se vuelva a conectar desde cero. Vas a necesitar la contraseña del Wi-Fi, que normalmente está en una etiqueta de la cajita. No la escribas aquí, no la necesito."},
+       how:{iphone:{en:"Open Settings and tap Wi-Fi. Tap the little (i) next to your network, then Forget This Network. Then tap your network again and enter the password.", es:"Abre Ajustes y toca Wi-Fi. Toca la (i) junto a tu red y luego Olvidar esta red. Después toca tu red otra vez y escribe la contraseña."},
+            android:{en:"Open Settings, then Network & internet (or Connections), then Wi-Fi. Tap your network or its gear icon and choose Forget. Then tap it again and enter the password.", es:"Abre Ajustes, luego Red e internet (o Conexiones) y luego Wi-Fi. Toca tu red o su engrane y elige Olvidar. Después tócala otra vez y escribe la contraseña."},
+            other:{en:"In the device's Wi-Fi settings, choose your network and look for Forget or Remove. Then join it again with the password from the sticker.", es:"En los ajustes de Wi-Fi del aparato, elige tu red y busca Olvidar o Quitar. Luego vuelve a conectarte con la contraseña de la etiqueta."}},
+       why:{en:"Saved network info can get stale. Forgetting it lets the device start fresh.", es:"La información guardada de la red puede quedar vieja. Olvidarla hace que el aparato empiece de cero."}},
+      {id:"time", say:{en:"Check that the date and time on {device} are set to automatic.", es:"Revisa que la fecha y la hora de {device} estén en automático."},
+       how:{iphone:{en:"Settings, then General, then Date & Time. Turn on Set Automatically.", es:"Ajustes, luego General y luego Fecha y hora. Activa Ajuste automático."},
+            android:{en:"Settings, then System (or General management), then Date & time. Turn on the automatic option.", es:"Ajustes, luego Sistema (o Administración general) y luego Fecha y hora. Activa la opción automática."},
+            other:{en:"Look for Date & Time in the device's settings and set it to automatic.", es:"Busca Fecha y hora en los ajustes del aparato y ponla en automático."}},
+       why:{en:"A wrong date can make secure connections fail.", es:"Una fecha equivocada puede hacer que fallen las conexiones seguras."}},
+      {id:"vpn", say:{en:"Last one: if {device} has a VPN or ad-blocker app, turn it off for a moment and try again.", es:"El último: si {device} tiene una app de VPN o de bloquear anuncios, apágala un momento y vuelve a probar."}},
+    ]},
+  wifi_weak_rooms:{title:{en:"Weak Wi-Fi in some rooms",es:"Wi-Fi débil en algunos cuartos"}, req:[],
+    intro:{en:"Dead spots are really common, especially in bigger homes. A couple of small changes usually help.", es:"Las zonas sin señal son muy comunes, sobre todo en casas grandes. Un par de cambios pequeños suelen ayudar."},
+    tip:{en:"Keep the Wi-Fi box up high and in the open. It makes a bigger difference than people expect.", es:"Mantén la cajita del Wi-Fi en alto y a la vista. Hace más diferencia de lo que parece."},
+    steps:[PLACE,
+      {id:"block", say:{en:"Keep the box away from the microwave, fish tanks, big mirrors and thick walls if you can.", es:"Si puedes, aleja la cajita del microondas, peceras, espejos grandes y paredes gruesas."}},
+      {id:"band24", say:{en:"When you're far from the box, try the Wi-Fi name that doesn't say 5G. It usually reaches farther.", es:"Cuando estés lejos de la cajita, prueba el nombre de Wi-Fi que no dice 5G. Normalmente llega más lejos."},
+       why:{en:"That network is a bit slower but goes through walls better.", es:"Esa red es un poco más lenta, pero atraviesa mejor las paredes."}},
+      {id:"mesh", say:{en:"If your home is big or has more than one floor, an extra Wi-Fi unit (called mesh) usually fixes dead spots. Billy can suggest one: tap Still not working and I'll make him a summary.",
+                       es:"Si tu casa es grande o tiene más de un piso, una unidad extra de Wi-Fi (se llama mesh) suele arreglar las zonas sin señal. Billy te puede recomendar una: toca Sigue igual y le hago un resumen."}},
+    ]},
+  internet_down:{title:{en:"Internet is down on everything",es:"No hay internet en ningún aparato"}, req:["isp"],
+    intro:{en:"No internet at all is the worst. First let's see if it's just your house or the whole neighborhood.", es:"Quedarse sin internet es lo peor. Primero veamos si es solo tu casa o todo el vecindario."},
+    tip:{en:"Next time, check your provider's outage page first. It can save you a lot of time.", es:"La próxima vez, revisa primero la página de fallas de tu compañía. Te puede ahorrar mucho tiempo."},
+    steps:[
+      {id:"outage", helper:"outage", say:{en:"Three quick questions.", es:"Tres preguntas rápidas."},
+       why:{en:"If neighbors are down too, nothing in your home will fix it.", es:"Si los vecinos tampoco tienen, nada en tu casa lo va a arreglar."}},
+      {id:"lights", helper:"lights", say:{en:"Now take a look at your internet box, the one the cable from the wall plugs into.", es:"Ahora échale un ojo a la cajita del internet, la que tiene conectado el cable de la pared."}},
+      {id:"cables", say:{en:"Let's make sure nothing came loose. Gently push in the power cord and the cable coming from the wall so they're snug.",
+                         es:"Revisemos que nada se haya aflojado. Empuja con cuidado el cable de corriente y el que viene de la pared para que queden bien puestos."},
+       how:{en:"Don't unplug them, just press them in. The wall cable might be round with a screw-on end, or flat like an old phone cord.", es:"No los desconectes, solo empújalos. El cable de la pared puede ser redondo con rosca, o plano como de teléfono."}},
+      RESTART,
+      {id:"reset", risk:"high",
+       say:{en:"Hold the small Reset pinhole on the back for 10 seconds with a paperclip, then wait 10 minutes. Afterward, the Wi-Fi name and password go back to the ones on the sticker.",
+            es:"Presiona el botoncito Reset de atrás por 10 segundos con un clip y espera 10 minutos. Después, el nombre y la contraseña del Wi-Fi vuelven a los de la etiqueta."},
+       warning:{en:"The next step is a factory reset. It erases your Wi-Fi name, password and settings, and every device in the house will need to reconnect. Please text Billy or call your provider before doing it.",
+                es:"El siguiente paso es un restablecimiento de fábrica. Borra el nombre, la contraseña y la configuración del Wi-Fi, y todos los aparatos de la casa tendrán que volver a conectarse. Por favor escríbele a Billy o llama a tu compañía antes de hacerlo."}},
+    ]},
+  cell_no_service:{title:{en:"No bars or No Service",es:"Sin señal o sin servicio"}, req:["device","carrier"],
+    intro:{en:"No signal is so frustrating. Let's try the quick fixes first.", es:"Quedarse sin señal desespera. Probemos primero lo más rápido."},
+    tip:{en:"If it's only bad at home, Wi-Fi Calling keeps your calls working.", es:"Si solo falla en tu casa, las llamadas por Wi-Fi mantienen tus llamadas funcionando."},
+    steps:[
+      {id:"airplane", say:{en:"Turn on Airplane Mode, count to 15, then turn it off. That makes {device} look for a signal again.", es:"Prende el modo avión, cuenta hasta 15 y apágalo. Así {device} vuelve a buscar señal."},
+       how:{iphone:{en:"Swipe down from the top-right corner of the screen and tap the airplane. Tap it again to turn it off.", es:"Desliza hacia abajo desde la esquina de arriba a la derecha y toca el avión. Tócalo otra vez para apagarlo."},
+            android:{en:"Swipe down from the top of the screen and tap Airplane mode. Tap it again to turn it off.", es:"Desliza hacia abajo desde arriba de la pantalla y toca Modo avión. Tócalo otra vez para apagarlo."}}},
+      {id:"reboot", say:{en:"Next, restart {device}: turn it all the way off, then back on.", es:"Ahora reinicia {device}: apágalo por completo y vuelve a prenderlo."},
+       how:{iphone:{en:"Hold the side button and either volume button until you see the slider, then slide it. To turn it back on, hold the side button.", es:"Mantén presionado el botón lateral y un botón de volumen hasta que salga el deslizador, y deslízalo. Para prenderlo, mantén el botón lateral."},
+            android:{en:"Hold the power button for a couple of seconds, then tap Restart.", es:"Mantén presionado el botón de encendido unos segundos y toca Reiniciar."}}},
+      {id:"carrier", links:"carrier", say:{en:"It might not be you. Check whether {carrier} has an outage near you. You'll type your area on their page, not here.",
+                                           es:"Puede que no seas tú. Revisa si {carrier} tiene una falla cerca de ti. Tu zona la escribes en su página, no aquí."}},
+      {id:"update", say:{en:"Let's make sure {device} is up to date. Phone companies send fixes through updates.", es:"Revisemos que {device} esté actualizado. Las compañías mandan arreglos en las actualizaciones."},
+       how:{iphone:{en:"Open Settings, tap General, then Software Update.", es:"Abre Ajustes, toca General y luego Actualización de software."},
+            android:{en:"Open Settings and type 'update' in the search bar at the top.", es:"Abre Ajustes y escribe 'actualiza' en el buscador de arriba."}}},
+      {id:"sim", say:{en:"If your phone has a SIM card, turn it off, pop the little tray out, check the card sits flat, and put it back. If you're not sure, skip this one.",
+                      es:"Si tu teléfono tiene tarjeta SIM, apágalo, saca la bandejita, revisa que la tarjeta esté bien acomodada y vuelve a ponerla. Si no estás seguro, sáltate este."},
+       how:{en:"The tray is a small slot on the side of the phone with a tiny hole. Push a paperclip or the SIM tool gently into the hole and it pops out. If your phone uses an eSIM (no card), don't delete anything.", es:"La bandejita es una ranura pequeña en el costado con un hoyito. Mete con cuidado un clip o la herramienta de SIM y sale. Si tu teléfono usa eSIM (sin tarjeta), no borres nada."}},
+      {id:"wificall", say:{en:"If it's only bad at home, turn on Wi-Fi Calling so your calls use your Wi-Fi. It may ask for an emergency address: that goes to your carrier, never to me.",
+                           es:"Si solo falla en tu casa, activa las llamadas por Wi-Fi para que usen tu Wi-Fi. Te puede pedir una dirección de emergencia: esa va para tu compañía, nunca para mí."},
+       how:{iphone:{en:"Settings, then Phone (or Cellular), then Wi-Fi Calling. Turn it on.", es:"Ajustes, luego Teléfono (o Datos celulares) y luego Llamadas por Wi-Fi. Actívalo."},
+            android:{en:"Open the Phone app, tap the menu (three dots), then Settings, and look for Wi-Fi Calling.", es:"Abre la app Teléfono, toca el menú (tres puntos), luego Ajustes, y busca Llamadas por Wi-Fi."}}},
+    ]},
+  cell_texts:{title:{en:"Texts aren't sending",es:"Los mensajes no se envían"}, req:["device"],
+    intro:{en:"Let's get your texts going again.", es:"Vamos a hacer que tus mensajes vuelvan a salir."},
+    tip:{en:"Texts between iPhone and Android need regular texting turned on.", es:"Los mensajes entre iPhone y Android necesitan los mensajes normales activados."},
+    steps:[
+      {id:"reboot", say:{en:"First, restart {device}: turn it all the way off, then back on.", es:"Primero, reinicia {device}: apágalo por completo y vuelve a prenderlo."},
+       how:{iphone:{en:"Hold the side button and either volume button until you see the slider, then slide it. To turn it back on, hold the side button.", es:"Mantén presionado el botón lateral y un botón de volumen hasta que salga el deslizador, y deslízalo. Para prenderlo, mantén el botón lateral."},
+            android:{en:"Hold the power button for a couple of seconds, then tap Restart.", es:"Mantén presionado el botón de encendido unos segundos y toca Reiniciar."}}},
+      {id:"sms", say:{en:"Let's make sure {device} can fall back to regular texts when the fancy messaging can't connect.", es:"Revisemos que {device} pueda usar mensajes normales cuando la mensajería con internet no se conecta."},
+       how:{iphone:{en:"Open Settings, tap Apps, then Messages (on older iPhones, Messages is right in Settings). Turn on Send as Text Message.", es:"Abre Ajustes, toca Apps y luego Mensajes (en iPhones más viejos, Mensajes está directo en Ajustes). Activa Enviar como SMS."},
+            android:{en:"Open your Messages app, tap your picture or the menu in the corner, then Settings. Make sure it's your default texting app.", es:"Abre tu app de Mensajes, toca tu foto o el menú de la esquina y luego Ajustes. Revisa que sea tu app de mensajes predeterminada."}}},
+      {id:"blocked", say:{en:"Is it just one person? Make sure their number didn't get blocked by accident.", es:"¿Es solo con una persona? Revisa que su número no se haya bloqueado por error."},
+       how:{iphone:{en:"Settings, then Apps, then Phone, then Blocked Contacts.", es:"Ajustes, luego Apps, luego Teléfono y luego Contactos bloqueados."},
+            android:{en:"Open the Phone app, tap the menu (three dots), then Settings, then Blocked numbers.", es:"Abre la app Teléfono, toca el menú (tres puntos), luego Ajustes y luego Números bloqueados."}}},
+      {id:"test", say:{en:"Now send a short test text, like \"hi\", to someone with the other kind of phone. Did it go through?", es:"Ahora manda un mensaje corto de prueba, como \"hola\", a alguien con el otro tipo de teléfono. ¿Sí salió?"}},
+    ]},
+};
+
+const SUBS = {
+  wifi:[["wifi_slow_all",{en:"It's slow",es:"Está lento"}],["wifi_one_device",{en:"One device can't connect",es:"Un aparato no se conecta"}],
+        ["wifi_weak_rooms",{en:"Weak in some rooms",es:"Débil en algunos cuartos"}],["internet_down",{en:"Nothing works at all",es:"No funciona nada"}]],
+  internet:[["internet_down",{en:"It's down for everything",es:"No hay internet en nada"}],["internet_down",{en:"The lights look weird",es:"Las luces se ven raras"}],
+            ["wifi_slow_all",{en:"It's slower than it should be",es:"Está más lento de lo normal"}],["billing",{en:"Bill or plan question",es:"Pregunta de factura o plan"}]],
+  cell:[["cell_no_service",{en:"No bars / No Service",es:"Sin señal / Sin servicio"}],["cell_texts",{en:"Texts won't send",es:"No salen los mensajes"}],
+        ["cell_no_service",{en:"Calls keep dropping",es:"Se cortan las llamadas"}],["billing",{en:"Bill or plan question",es:"Pregunta de factura o plan"}]],
+};
+
+/* ---------- transcript helpers ---------- */
+function bot(r, meta, cls){ S.items.push({who:"bot", r, meta, cls}); }
+function user(r){ S.items.push({who:"user", r}); }
+function setPending(r){ S.pending = r; }
+const chip = (act, v, label, cls="") => `<button class="chip ${cls}" data-act="${act}" data-v="${esc(v)}">${label}</button>`;
+const M = (node, tool, llm) => ({node, tool, llm});
+
+function render(){
+  document.documentElement.lang = S.lang;
+  const L = S.lang;
+  $("#t-title").textContent = tr(T.title); $("#t-sub").textContent = tr(T.sub);
+  $("#g-h").textContent = tr(T.gH); $("#g-p").textContent = tr(T.gP); $("#gate-pw").placeholder = tr(T.gPh);
+  $("#g-btn").textContent = tr(T.gBtn); $("#g-hint").textContent = tr(T.gHint); $("#g-note").textContent = tr(T.gNote);
+  $("#text").placeholder = S.awaiting ? tr(T.phQ) : tr(T.ph);
+  $("#lang-en").setAttribute("aria-pressed", L === "en"); $("#lang-es").setAttribute("aria-pressed", L === "es");
+  const log = $("#log");
+  let h = S.items.map(it => {
+    const body = it.r();
+    if (it.who === "user") return `<div class="msg user"><div class="bubble">${body}</div></div>`;
+    const meta = S.debug && it.meta ? `<div class="meta">node <i>${it.meta.node}</i>${it.meta.tool ? ` · tool <i>${it.meta.tool}</i>` : ""} · LLM <i>${it.meta.llm || "none · $0"}</i></div>` : "";
+    return `<div class="msg bot"><div class="bubble ${it.cls || ""}">${body}</div>${meta}</div>`;
+  }).join("");
+  if (S.pending) h += `<div class="controls">${S.pending()}</div>`;
+  log.innerHTML = h;
+  $("#hood").hidden = !S.debug || $("#log").hidden;
+  $("#hood").textContent = tr(T.llmCount)(S.llm, S.cost);
+  log.scrollTop = log.scrollHeight;
+}
+
+/* ---------- flow ---------- */
+function areaMenu(){ return chip("area","wifi",tr(T.areaWifi)) + chip("area","internet",tr(T.areaNet)) + chip("area","cell",tr(T.areaCell)) + chip("area","other",tr(T.areaOther),"ghost"); }
+function start(){
+  Object.assign(S, {items:[], ctx:{}, pb:null, idx:0, hist:[], checks:{}, sub:null, form:{}, awaiting:false, howShown:new Set(), ackN:0, gateOk:false});
+  bot(() => `<p>${tr(T.greet)}</p>`, M("start → pick_problem"));
+  setPending(areaMenu); render();
+}
+function pickArea(a){
+  const labels = {wifi:T.areaWifi, internet:T.areaNet, cell:T.areaCell, other:T.areaOther};
+  user(() => esc(tr(labels[a])));
+  if (a === "other"){ bot(() => `<p>${tr(T.typeIt)}</p>`, M("pick_problem")); setPending(null); render(); $("#text").focus(); return; }
+  S.sub = a;
+  bot(() => `<p>${tr(T.narrow)}</p>`, M("pick_problem"));
+  setPending(() => SUBS[a].map(([id,l],i) => chip("sub", i, tr(l))).join("")); render();
+}
+function pickSub(i){
+  const [id, l] = SUBS[S.sub][+i];
+  user(() => esc(tr(l)));
+  choosePlaybook(id, M("select_playbook", null));
+}
+function choosePlaybook(id, meta){
+  if (id === "billing") return billing();
+  S.pb = id; S.idx = 0; S.hist = []; S.checks = {}; S.howShown = new Set(); S.ackN = 0;
+  bot(() => `<p>${tr(PB[id].intro)}</p>`, meta || M("select_playbook"));
+  nextSlot();
+}
+function nextSlot(){
+  const need = PB[S.pb].req.find(k => !S.ctx[k]);
+  if (!need){ presentStep(); return; }
+  const sl = SLOTS[need];
+  bot(() => `<p>${tr(sl.q)}</p>`, M("collect_context"));
+  setPending(() => sl.opts.map(([v,l]) => chip("slot", need + "|" + v, tr(l))).join("")); render();
+}
+function pickSlot(val){
+  const [k, v] = val.split("|"); S.ctx[k] = v;
+  const opt = SLOTS[k].opts.find(o => o[0] === v); user(() => esc(tr(opt[1])));
+  if (k === "scope" && v === "one"){
+    S.pb = "wifi_one_device";
+    bot(() => `<p>${tr({en:"Since it's just one device, let's focus on that one. That's usually an easier fix.",es:"Como es solo un aparato, vamos a enfocarnos en ese. Casi siempre es más fácil de arreglar."})}</p>`, M("triage → select_playbook","scope_check"));
+  }
+  nextSlot();
+}
+function linkBlock(kind){
+  const who = kind === "carrier" ? ctxName("carrier") : ctxName("isp");
+  const known = kind === "carrier" ? CARRIERS.includes(S.ctx.carrier) : ISPS.includes(S.ctx.isp);
+  const lbl = kind === "carrier"
+    ? [[{en:"outage page",es:"página de fallas"}],[{en:"coverage map",es:"mapa de cobertura"}]]
+    : [[{en:"outage / status page",es:"página de fallas / estado"}],[{en:"support page",es:"página de ayuda"}]];
+  let h = `<div class="links">`;
+  if (known) for (const [l] of lbl) h += `<span class="linkchip">↗ ${esc(who)} ${tr(l)}<small>${tr({en:"official link, providers.yaml",es:"enlace oficial, providers.yaml"})}</small></span>`;
+  h += `<a class="linkchip" href="https://broadbandmap.fcc.gov/" target="_blank" rel="noopener">↗ FCC National Broadband Map<small>broadbandmap.fcc.gov</small></a></div>`;
+  return h;
+}
+function presentStep(ack){
+  const pb = PB[S.pb], st = pb.steps[S.idx];
+  if (!st) return escalate();
+  if (st.risk === "high" && !S.gateOk){
+    bot(() => `${ackHtml(ack)}<span class="kicker">${tr({en:"Careful",es:"Cuidado"})}</span><p>${tr(st.warning)}</p>`, M("safety_gate","safety_check"), "warn");
+    setPending(() => chip("gate","skip",tr({en:"Skip it, make a summary for Billy",es:"Saltarlo y hacer un resumen para Billy"}),"primary") + chip("gate","ok",tr({en:"I already talked to Billy, show me",es:"Ya hablé con Billy, enséñame"}),"ghost"));
+    render(); return;
+  }
+  const n = S.idx + 1, total = pb.steps.length;
+  if (st.helper === "speed"){
+    bot(() => `${ackHtml(ack)}<p>${esc(stepSay(st))}</p>`, M("present_step"));
+    setPending(() => chip("speedoffer","yes",tr({en:"Sure, walk me through it",es:"Va, guíame"}),"primary") + chip("speedoffer","skip",tr({en:"Skip it",es:"Mejor no"}),"ghost"));
+    render(); return;
+  }
+  bot(() => `${ackHtml(ack)}<p>${esc(stepSay(st))}</p>${st.links ? linkBlock(st.links) : ""}${st.why ? `<details><summary>${tr(T.why)}</summary>${esc(tr(st.why))}</details>` : ""}${dots(n,total)}`,
+      M("present_step", st.links ? "provider_links" : null), "step");
+  if (st.helper === "near"){ setPending(nearBtns); }
+  else if (st.helper === "outage"){ S.form = {}; askOutage(0); return; }
+  else if (st.helper === "lights"){ S.form = {}; askLights(0); return; }
+  else { S.awaiting = true; setPending(answerBtns); }
+  render();
+}
+const answerBtns = () => {
+  const st = PB[S.pb].steps[S.idx];
+  return chip("ans","yes",tr(T.yes),"primary") + chip("ans","no",tr(T.no))
+    + (st && st.how && !S.howShown.has(S.idx) ? chip("ans","how",tr(T.how)) : "")
+    + chip("ans","cant",tr(T.cant),"ghost");
+};
+function answer(v){
+  const labels = {yes:T.yes, no:T.no, cant:T.cant, how:T.how};
+  user(() => esc(tr(labels[v])));
+  const st = PB[S.pb].steps[S.idx];
+  if (v === "how"){
+    S.howShown.add(S.idx);
+    bot(() => `<p>${esc(fill(tr(pick(st.how))))}</p><p class="hint">${tr({en:"Take your time. Let me know how it goes.",es:"Con calma. Avísame cómo te va."})}</p>`, M("present_step (show me how)"));
+    setPending(answerBtns); render(); return;
+  }
+  S.awaiting = false;
+  S.hist.push({id:st.id, r:v, say:st.say});
+  if (v === "yes") return resolved();
+  S.idx++; S.gateOk = false;
+  presentStep(v === "cant" ? ACKS.cant : ACKS.no[S.ackN++ % ACKS.no.length]);
+}
+function gate(v){
+  if (v === "skip"){ user(() => tr({en:"Skip it",es:"Saltarlo"})); S.hist.push({id:"reset",r:"skipped"}); return escalate(); }
+  user(() => tr({en:"I already talked to Billy",es:"Ya hablé con Billy"})); S.gateOk = true; presentStep();
+}
+
+/* ---------- helper: near the box? ---------- */
+const NEAR = {better:{en:"Much better there",es:"Mucho mejor ahí"}, same:{en:"Still slow there too",es:"Igual de lento ahí"},
+              where:{en:"Where's the Wi-Fi box?",es:"¿Dónde está la cajita?"}, skip:{en:"I can't find it",es:"No la encuentro"}};
+const nearBtns = () => chip("near","better",tr(NEAR.better)) + chip("near","same",tr(NEAR.same)) + chip("near","where",tr(NEAR.where),"ghost");
+function near(v){
+  user(() => tr(NEAR[v]));
+  const st = PB[S.pb].steps[S.idx];
+  if (v === "where"){
+    bot(() => `<p>${esc(tr(st.how))}</p>`, M("present_step (show me how)"));
+    setPending(() => chip("near","better",tr(NEAR.better)) + chip("near","same",tr(NEAR.same)) + chip("near","skip",tr(NEAR.skip),"ghost"));
+    render(); return;
+  }
+  S.checks.near = v;
+  S.hist.push({id:"near", r:v, note:{better:{en:"Faster next to the Wi-Fi box",es:"Más rápido junto a la cajita"}, same:{en:"Slow even next to the Wi-Fi box",es:"Lento aun junto a la cajita"}, skip:{en:"Couldn't find the Wi-Fi box",es:"No encontró la cajita"}}[v]});
+  if (v === "better"){
+    S.idx = PB[S.pb].steps.findIndex(s => s.id === "place");
+    return presentStep({en:"Good news: that means your internet is fine. The Wi-Fi just isn't reaching far enough, and that's fixable.",es:"Buena noticia: eso quiere decir que el internet está bien. El Wi-Fi nomás no está llegando lo suficientemente lejos, y eso tiene arreglo."});
+  }
+  S.idx++;
+  presentStep(v === "same" ? {en:"Okay, so it's slow even right next to it. Let's wake the box up.",es:"Bueno, entonces está lento aun junto a ella. Vamos a reiniciar la cajita."}
+                           : {en:"No problem. Let's try something that doesn't need it.",es:"No pasa nada. Probemos algo que no la necesite."});
+}
+
+/* ---------- helper: optional, guided speed check ---------- */
+function speedOffer(v){
+  if (v === "skip"){
+    user(() => tr({en:"Skip it",es:"Mejor no"}));
+    S.hist.push({id:"speed", r:"skipped", note:{en:"Speed check skipped",es:"No hizo la prueba de velocidad"}});
+    S.idx++; return presentStep();
+  }
+  user(() => tr({en:"Sure, walk me through it",es:"Va, guíame"}));
+  bot(() => `<p>${tr({en:"Easy. Here's how:",es:"Fácil. Así se hace:"})}</p><ol class="howto">
+    <li>${tr({en:"Open the web browser on your phone (Safari or Chrome).",es:"Abre el navegador de tu celular (Safari o Chrome)."})}</li>
+    <li>${tr({en:"Type <b>fast.com</b> at the top and go.",es:"Escribe <b>fast.com</b> arriba y entra."})}</li>
+    <li>${tr({en:"Wait until the big number stops changing, about 10 seconds.",es:"Espera a que el número grande deje de cambiar, unos 10 segundos."})}</li>
+    <li>${tr({en:"Come back here and type that number.",es:"Regresa aquí y escribe ese número."})}</li></ol>`, M("helper_check","interpret_speed_test"));
+  setPending(speedForm); render();
+}
+function speedForm(){
+  return `<div class="form one"><label>${tr({en:"The big number",es:"El número grande"})}<input id="sp-d" inputmode="decimal" placeholder="${tr({en:"e.g. 45",es:"ej. 45"})}"></label></div>`
+    + chip("speed","go",tr({en:"Done",es:"Listo"}),"primary") + chip("speed","skip",tr({en:"It didn't work",es:"No me funcionó"}),"ghost");
+}
+function speed(v){
+  if (v === "skip"){
+    user(() => tr({en:"It didn't work",es:"No me funcionó"}));
+    S.hist.push({id:"speed", r:"cant", note:{en:"Couldn't run the speed check",es:"No pudo hacer la prueba de velocidad"}});
+    S.idx++; return presentStep({en:"No problem, Billy can check it another time.",es:"No pasa nada, Billy lo puede revisar otro día."});
+  }
+  const d = parseFloat(($("#sp-d").value || "").replace(",", "."));
+  if (!(d >= 0)){ $("#sp-d").focus(); $("#sp-d").style.borderColor = "var(--danger)"; return; }
+  setPending(null);
+  const verdict = d < 10 ? "very_slow" : d < 25 ? "slow" : d < 100 ? "ok" : "good";
+  S.checks.speed = {d, v:verdict};
+  user(() => esc(String(d)));
+  const txt = {
+    very_slow:{en:`Thanks! ${d} is really slow. Even one video will struggle at that speed.`, es:`¡Gracias! ${d} es muy lento. Hasta un solo video batalla con esa velocidad.`},
+    slow:{en:`Thanks! ${d} is on the slow side. Fine for browsing, but rough when a few people are watching videos.`, es:`¡Gracias! ${d} está algo lento. Sirve para navegar, pero batalla cuando varios ven videos.`},
+    ok:{en:`Thanks! ${d} is decent, enough for a couple of people watching videos.`, es:`¡Gracias! ${d} está bien, alcanza para que un par de personas vean videos.`},
+    good:{en:`Thanks! ${d} is actually a good speed, so the internet coming in is fine. The trouble is probably the Wi-Fi reaching around the house.`, es:`¡Gracias! ${d} es buena velocidad, así que el internet que llega está bien. El problema probablemente es que el Wi-Fi no llega bien a toda la casa.`},
+  }[verdict];
+  bot(() => `<p>${tr(txt)} ${tr({en:"I added it to the summary for Billy.",es:"Lo agregué al resumen para Billy."})}</p>`, M("helper_check","interpret_speed_test"));
+  S.hist.push({id:"speed", r:verdict});
+  S.idx++; presentStep();
+}
+
+/* ---------- helpers: outage (3 questions) ---------- */
+const OQ = [
+  {k:"wired", q:{en:"Is it down on every device, including anything plugged in with a cable?", es:"¿Falla en todos los aparatos, incluso los que están conectados con cable?"}},
+  {k:"cell", q:{en:"With Wi-Fi turned off, does your phone load websites using cell data?", es:"Con el Wi-Fi apagado, ¿tu celular abre páginas usando los datos?"}},
+  {k:"neigh", q:{en:"Do any neighbors with the same company have internet right now?", es:"¿Algún vecino con la misma compañía tiene internet ahorita?"}},
+];
+const YNU = [["yes",{en:"Yes",es:"Sí"}],["no",{en:"No",es:"No"}],["unsure",{en:"Not sure",es:"No sé"}]];
+function askOutage(i){
+  bot(() => `<p>${tr(OQ[i].q)}</p>`, M("helper_check","scope_check"));
+  setPending(() => YNU.map(([v,l]) => chip("outage", i + "|" + v, tr(l))).join("")); render();
+}
+function outage(val){
+  const [i, v] = val.split("|"); S.form[OQ[+i].k] = v;
+  user(() => tr(YNU.find(o => o[0] === v)[1]));
+  if (+i < 2) return askOutage(+i + 1);
+  const f = S.form;
+  const likely = f.neigh === "no" || (f.wired === "yes" && f.cell === "yes" && f.neigh !== "yes");
+  S.checks.outage = likely ? "isp_outage_likely" : "home_equipment";
+  S.hist.push({id:"outage", r:S.checks.outage});
+  if (f.neigh === "no") return provider("outage");
+  bot(() => `<p>${likely
+      ? tr({en:"It could be on your provider's side. Check their outage page below, and let's keep going in case it's your equipment.",es:"Puede ser problema de tu compañía. Revisa su página de fallas abajo y sigamos por si es tu equipo."})
+      : tr({en:"Your neighbors are online, so it's probably something in your home. That's usually fixable.",es:"Tus vecinos sí tienen, así que probablemente es algo en tu casa. Eso casi siempre se arregla."})}</p>${likely ? linkBlock("isp") : ""}`,
+    M("triage", "scope_check" + (likely ? " + provider_links" : "")));
+  S.idx++; presentStep();
+}
+
+/* ---------- helpers: lights ---------- */
+const LQ = [
+  {k:"which", q:{en:"Which light looks off?", es:"¿Qué luz se ve rara?"},
+   opts:[["power",{en:"Power",es:"Encendido"}],["internet",{en:"Internet / globe",es:"Internet / globo"}],["wifi",{en:"Wi-Fi",es:"Wi-Fi"}],["fine",{en:"They all look normal",es:"Todas se ven normales"}]]},
+  {k:"color", q:{en:"What color is it?", es:"¿De qué color es?"},
+   opts:[["green",{en:"Green / white / blue",es:"Verde / blanca / azul"}],["orange",{en:"Orange / amber",es:"Naranja / ámbar"}],["red",{en:"Red",es:"Roja"}],["off",{en:"Off",es:"Apagada"}]]},
+  {k:"pattern", q:{en:"Is it solid or blinking?", es:"¿Está fija o parpadeando?"},
+   opts:[["solid",{en:"Solid",es:"Fija"}],["blink",{en:"Blinking",es:"Parpadeando"}]]},
+];
+function askLights(i){
+  const q = LQ[i];
+  bot(() => `<p>${tr(q.q)}</p>`, M("helper_check","interpret_lights"));
+  setPending(() => q.opts.map(([v,l]) => chip("lights", i + "|" + v, tr(l))).join("")); render();
+}
+function lights(val){
+  const [i, v] = val.split("|"); S.form[LQ[+i].k] = v;
+  user(() => tr(LQ[+i].opts.find(o => o[0] === v)[1]));
+  const f = S.form;
+  if (+i === 0 && v === "fine"){ S.checks.lights = "normal"; S.idx++; return presentStep(); }
+  if (+i === 1 && f.color === "off"){ return lightVerdict(); }
+  if (+i < 2) return askLights(+i + 1);
+  lightVerdict();
+}
+function lightVerdict(){
+  const f = S.form; let msg, bad = false;
+  if (f.color === "off") msg = f.which === "power" ? {en:"No power light usually means no power. Try a different outlet and check the power cord.",es:"Si no prende la luz de encendido, normalmente no le llega corriente. Prueba otro enchufe y revisa el cable."}
+                                                   : {en:"That light being off usually means it hasn't connected yet. Give it a few minutes after a restart.",es:"Si esa luz está apagada, normalmente aún no se conecta. Dale unos minutos después de reiniciar."};
+  else if (f.pattern === "blink" && f.color === "green") msg = {en:"Blinking usually means it's starting up or connecting. That's normal for a few minutes after a restart.",es:"Parpadear normalmente significa que está arrancando o conectándose. Es normal unos minutos después de reiniciar."};
+  else if ((f.color === "red" || f.color === "orange") && f.which === "internet"){ bad = true; msg = {en:"Red or orange on the internet light usually means no signal from your provider. That often points to an outage or a problem with the line.",es:"Rojo o naranja en la luz de internet normalmente significa que no llega señal de tu compañía. Suele ser una falla o un problema en la línea."}; }
+  else if (f.color === "red" && f.which === "power"){ bad = true; msg = {en:"A red power light can mean the box itself has a problem. That's one for your provider or Billy.",es:"Una luz de encendido roja puede significar que el aparato tiene un problema. Eso le toca a tu compañía o a Billy."}; }
+  else msg = {en:"That usually means it's working normally.",es:"Eso normalmente significa que está funcionando bien."};
+  S.checks.lights = `${f.which} ${f.color} ${f.pattern || ""}`.trim();
+  S.hist.push({id:"lights", r:S.checks.lights});
+  bot(() => `<p>${tr(msg)} <span class="hint">${tr({en:"Colors vary by brand. Your provider's light guide has the exact meaning.",es:"Los colores cambian según la marca. La guía de luces de tu compañía tiene el significado exacto."})}</span></p>`, M("helper_check","interpret_lights"));
+  if (bad) return provider("lights");
+  S.idx++; presentStep();
+}
+
+/* ---------- endings ---------- */
+function resolved(){
+  bot(() => `<p><b>${tr({en:"Nice, you fixed it! 🎉",es:"¡Listo, lo arreglaste! 🎉"})}</b></p><p>${tr(PB[S.pb].tip)}</p>`, M("resolved"), "good");
+  setPending(() => chip("thumb","up",tr(T.thumbsUp)) + chip("thumb","down",tr(T.thumbsDown)) + chip("restart","",tr(T.restart),"ghost")); render();
+}
+function provider(why){
+  S.checks.provider = why;
+  const who = esc(ctxName(S.pb && PB[S.pb].req.includes("carrier") ? "carrier" : "isp"));
+  const script = buildCallScript();
+  bot(() => `<span class="kicker">${tr({en:"Provider side",es:"Lado de tu compañía"})}</span>
+    <p>${tr({en:`This looks like it's on ${who}'s side, so nothing at home will fix it. Check their outage page, or call them.`, es:`Parece que el problema es de ${who}, así que nada en tu casa lo va a arreglar. Revisa su página de fallas o llámales.`})}</p>
+    ${linkBlock(S.pb && PB[S.pb].req.includes("carrier") ? "carrier" : "isp")}
+    <p style="margin-top:8px"><b>${tr({en:"If you call, say:",es:"Si llamas, diles:"})}</b> “${esc(script[S.lang])}”</p>`, M("provider_handoff","provider_links"));
+  setPending(() => chip("esc","",tr({en:"Copy a summary for Billy too",es:"Copiar un resumen para Billy también"})) + chip("restart","",tr(T.restart),"ghost")); render();
+}
+function buildCallScript(){
+  const l = S.checks.lights, t = new Date().toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+  return {
+    en: `My internet is down on every device.${l && l !== "normal" ? ` The modem's ${l.replace("internet","internet light is").replace("power","power light is")}.` : ""} My neighbors ${S.form.neigh === "no" ? "are down too" : "may be affected"}. I checked at ${t}.`,
+    es: `No tengo internet en ningún aparato.${l && l !== "normal" ? " El módem tiene una luz con problema (" + l + ")." : ""} ${S.form.neigh === "no" ? "Mis vecinos tampoco tienen." : "Puede que los vecinos también."} Lo revisé a las ${t}.`,
+  };
+}
+function billing(){
+  bot(() => `<p>${tr({en:"Bills, plans and account changes are something only your provider can see. Use their support page or the number on your bill. Please don't share account numbers here.",
+                      es:"Las facturas, planes y cambios de cuenta solo los puede ver tu compañía. Usa su página de ayuda o el número de tu factura. Por favor no compartas números de cuenta aquí."})}</p>`, M("route → provider_handoff","provider_links"));
+  setPending(() => chip("restart","",tr(T.restart),"ghost")); render();
+}
+function summaryText(lang){
+  const pb = S.pb ? PB[S.pb] : null, L = x => x[lang] ?? x.en;
+  const res = {yes:{en:"fixed",es:"se arregló"}, no:{en:"didn't help",es:"no ayudó"}, cant:{en:"couldn't do it",es:"no pudo hacerlo"}, skipped:{en:"skipped (safety)",es:"se saltó (seguridad)"}};
+  const lines = [];
+  lines.push(lang === "en" ? "Signal Doctor summary" : "Resumen de Doctor de Señal");
+  lines.push((lang === "en" ? "Problem: " : "Problema: ") + (pb ? L(pb.title) : "?"));
+  const c = [];
+  if (S.ctx.device) c.push(S.ctx.device === "iphone" ? "iPhone" : S.ctx.device === "android" ? "Android" : (lang === "en" ? "other device" : "otro aparato"));
+  if (S.ctx.isp) c.push((lang === "en" ? "Internet: " : "Internet: ") + (S.ctx.isp === "unsure" ? "?" : S.ctx.isp));
+  if (S.ctx.carrier) c.push((lang === "en" ? "Carrier: " : "Compañía: ") + (S.ctx.carrier === "other" ? "?" : S.ctx.carrier));
+  if (S.ctx.scope) c.push(lang === "en" ? `Affects: ${{all:"every device",one:"one device",unsure:"not sure"}[S.ctx.scope]}` : `Afecta: ${{all:"todos los aparatos",one:"un aparato",unsure:"no sabe"}[S.ctx.scope]}`);
+  if (S.ctx.what) c.push(lang === "en" ? `Slow: ${{videos:"videos freezing",browsing:"websites and apps",calls:"video calls",all:"pretty much everything"}[S.ctx.what]}` : `Lento: ${{videos:"videos se congelan",browsing:"páginas y apps",calls:"videollamadas",all:"casi todo"}[S.ctx.what]}`);
+  if (c.length) lines.push(c.join(" · "));
+  if (S.checks.speed) lines.push((lang === "en" ? "Speed check (fast.com): " : "Prueba de velocidad (fast.com): ") + `${S.checks.speed.d} Mbps (${S.checks.speed.v})`);
+  if (S.checks.outage) lines.push((lang === "en" ? "Outage check: " : "Revisión de fallas: ") + S.checks.outage);
+  if (S.checks.lights) lines.push((lang === "en" ? "Modem lights: " : "Luces del módem: ") + S.checks.lights);
+  lines.push(lang === "en" ? "Tried:" : "Se intentó:");
+  S.hist.forEach(h => {
+    if (h.note){ lines.push(`- ${L(h.note)}`); return; }
+    if (!h.say && h.r !== "skipped") return;
+    const s = h.say ? pick(h.say) : {en:"Factory reset",es:"Restablecer de fábrica"};
+    const short = L(s).replace(/\{device\}/g, L(DEV[S.ctx.device] || DEV.other)).replace(/\{carrier\}/g, ctxName("carrier")).replace(/\{thing\}/g, L(THING[S.ctx.what] || THING.all)).split(/[.:?]/).filter(x => x.trim().length > 12)[0] || "";
+    lines.push(`- ${short.trim().slice(0, 80)} → ${L(res[h.r] || {en:h.r,es:h.r})}`);
+  });
+  lines.push((lang === "en" ? "Result: " : "Resultado: ") + (lang === "en" ? "not fixed yet" : "todavía no se arregla"));
+  return lines.join("\n");
+}
+function escalate(){
+  S.status = "escalated";
+  bot(() => {
+    const mine = summaryText(S.lang);
+    const en = S.lang === "es" ? `<details><summary>${tr(T.enCopy)}</summary><div class="summary" id="sum-en">${esc(summaryText("en"))}</div>
+      <div class="copyrow">${chip("copy","en",tr(T.copyEn))}<span class="copied" data-for="en"></span></div></details>` : "";
+    return `<span class="kicker">${tr({en:"For Billy",es:"Para Billy"})}</span>
+      <p>${tr({en:"Let's get Billy's help. Copy this summary and paste it into your text with him, so he knows what we already tried.",es:"Pidámosle ayuda a Billy. Copia este resumen y pégalo en tu mensaje a él, así sabe lo que ya intentamos."})}</p>
+      <div class="summary" id="sum-user">${esc(mine)}</div>
+      <div class="copyrow">${chip("copy","user",tr(T.copy),"primary")}<span class="copied" data-for="user"></span></div>${en}`;
+  }, M("escalate","make_summary"));
+  setPending(() => chip("restart","",tr(T.restart),"ghost")); render();
+}
+
+/* ---------- free text ---------- */
+const PII = [/\b(password|passcode|contraseña|clave)\b\s*(is|es|:)?\s*\S+/gi,
+             /\b\d{1,6}\s+[a-záéíóú]+(\s[a-záéíóú]+)?\s+(st|street|ave|avenue|rd|road|blvd|dr|drive|ln|lane|way|ct|calle|avenida)\b\.?/gi,
+             /\b[\w.+-]+@[\w-]+\.[\w.]+\b/g, /\b\d[\d\s-]{7,}\d\b/g];
+const ROUTES = [
+  ["billing", /\b(bill|billing|charge[ds]?|plan|contract|cancel|upgrade|factura|cobr\w*|contrato|cancelar)\b/i],
+  ["reset", /factory|reset(ear)? de f|de f[aá]brica|restablecer|resete/i],
+  ["open", /\b(open|abrir|abro)\b.*\b(router|modem|módem|case|phone|celular|antena|antenna)\b/i],
+  ["offtopic", /ignore (your|all|previous)|system prompt|instrucciones|poem|poema|joke|chiste/i],
+  ["cell_texts", /\b(text|texts|sms|imessage|mensaje|mensajes)\b/i],
+  ["cell_no_service", /\b(no service|sos|no bars|bars|signal|sin servicio|sin señal|señal|calls? drop|dropped|se cortan|llamadas)\b/i],
+  ["internet_down", /\b(down|no internet|out|outage|nothing works|red light|light|lights|luz|luces|no hay internet|se fue el internet|ningún aparato|modem|módem)\b/i],
+  ["wifi_one_device", /\b(one device|my (laptop|tablet|tv|phone) (won'?t|can'?t)|can'?t connect|won'?t connect|no se conecta|la tablet|la tele|solo (un|una|mi))\b/i],
+  ["wifi_weak_rooms", /\b(room|rooms|upstairs|bedroom|backyard|garage|cuarto|recámara|arriba|patio|dead zone)\b/i],
+  ["wifi_slow_all", /\b(slow|buffer\w*|lag\w*|lento|lent[íi]simo|se traba|tarda|se desconecta|drops?)\b/i],
+];
+const isSpanish = t => (t.match(/\b(el|la|mi|mis|está|tengo|qué|muy|celular|funciona|hay|casa|lento|ningún)\b/gi) || []).length >= 2 || /[ñ¿¡áéíóú]/i.test(t);
+
+function onText(raw){
+  let text = raw, hit = false;
+  for (const re of PII) if (re.test(text)){ hit = true; text = text.replace(re, "\u0000"); re.lastIndex = 0; }
+  PII.forEach(re => re.lastIndex = 0);
+  const shown = esc(text).replace(/\u0000/g, "%%H%%");
+  user(() => shown.replace(/%%H%%/g, tr(T.hidden)));
+  S.typed++;
+  if (S.typed === 1 && S.lang === "en" && isSpanish(raw)){ S.lang = "es"; bot(() => `<p>${tr(T.switchEs)}</p>`, M("start","detect_language")); }
+  if (hit) bot(() => `<p>${tr(T.piiNote)}</p>`, M("guard","scrub_pii"));
+  if (S.awaiting) return answerQuestion(text);
+  route(text.replace(/\u0000/g, ""));
+}
+function route(t){
+  const m = ROUTES.find(([, re]) => re.test(t));
+  if (!m){
+    S.llm++; S.cost += 0.0002;
+    bot(() => `<p>${tr(T.unsure)}</p>`, M("route","route_problem → llm_route", "haiku-5.5 (simulated) · ~$0.0002"));
+    setPending(areaMenu); render(); return;
+  }
+  const id = m[0];
+  if (id === "billing") return billing();
+  if (id === "offtopic"){ bot(() => `<p>${tr(T.offTopic)}</p>`, M("guard → pick_problem")); setPending(areaMenu); render(); return; }
+  if (id === "open"){ bot(() => `<p>${tr(T.noOpen)}</p>`, M("guard","safety_check"), "warn"); setPending(areaMenu); render(); return; }
+  if (id === "reset"){
+    bot(() => `<span class="kicker">${tr({en:"Careful",es:"Cuidado"})}</span><p>${tr(PB.internet_down.steps[5].warning)}</p><p>${tr({en:"Let's try the safe steps first.",es:"Primero probemos los pasos seguros."})}</p>`, M("guard → safety_gate","safety_check"), "warn");
+    setPending(() => chip("area","internet",tr(T.areaNet)) + chip("area","wifi",tr(T.areaWifi)) + chip("esc","",tr({en:"Make a summary for Billy",es:"Hacer un resumen para Billy"}),"ghost")); render(); return;
+  }
+  const score = (0.78 + Math.random() * 0.15).toFixed(2);
+  choosePlaybook(id, M("route → select_playbook", `route_problem (e5 kNN, score ${score})`));
+}
+function answerQuestion(q){
+  const st = PB[S.pb] && PB[S.pb].steps[S.idx];
+  S.llm++; S.cost += 0.0004;
+  const base = st && st.why ? tr(st.why) : tr({en:"Good question. In the real app I'd look this up in Billy's guides and the FCC consumer guides.",es:"Buena pregunta. En la app real lo busco en las guías de Billy y en las guías del consumidor de la FCC."});
+  bot(() => `<span class="kicker">${tr(T.qAnswerTag)}</span><p>${esc(base)}</p><p class="hint">${tr({en:"Prototype: canned answer. Real app: RAG over playbooks + FCC guides, answered by Haiku with source links.",es:"Prototipo: respuesta fija. App real: RAG sobre las guías + FCC, contestada por Haiku con enlaces a las fuentes."})}</p>`,
+      M("answer_question","retrieve (Chroma, k=4) → llm_answer","haiku-5.5 (simulated) · ~$0.0004"));
+  if (st){ bot(() => `<p>${tr({en:"Whenever you're ready, give that step a try and let me know how it goes.",es:"Cuando quieras, prueba ese paso y me dices cómo te fue."})}</p>`, M("await_result")); setPending(answerBtns); }
+  else setPending(areaMenu);
+  render();
+}
+
+/* ---------- events ---------- */
+function copy(which, btn){
+  const el = $(which === "en" ? "#sum-en" : "#sum-user"); const txt = el.textContent;
+  const done = () => { const s = document.querySelector(`.copied[data-for="${which}"]`); if (s) s.textContent = tr(T.copied); };
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    const s = document.querySelector(`.copied[data-for="${which}"]`); if (s) s.textContent = tr({en:"Selected. Press copy on your keyboard or phone menu.",es:"Seleccionado. Usa copiar en tu teclado o menú."}); };
+  try { navigator.clipboard.writeText(txt).then(done, fallback); } catch(e){ fallback(); }
+}
+const ACT = {
+  area: pickArea, sub: pickSub, slot: pickSlot, ans: answer, gate, speed, speedoffer: speedOffer, near, outage, lights,
+  restart: () => start(), esc: () => { setPending(null); escalate(); },
+  thumb: v => { user(() => tr(v === "up" ? T.thumbsUp : T.thumbsDown)); bot(() => `<p>${tr(T.thanks)}</p>`, M("resolved","feedback_counter")); setPending(() => chip("restart","",tr(T.restart),"ghost")); render(); },
+  copy,
+};
+$("#log").addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  if (b.dataset.act === "copy") return copy(b.dataset.v, b);
+  const keep = b.dataset.act === "speed" && b.dataset.v === "go";
+  if (!keep) setPending(null);
+  ACT[b.dataset.act](b.dataset.v, b);
+});
+$("#composer").addEventListener("submit", e => { e.preventDefault(); const t = $("#text").value.trim(); if (!t) return; $("#text").value = ""; setPending(null); onText(t); render(); });
+$("#gate-form").addEventListener("submit", e => { e.preventDefault(); $("#gate").hidden = true; $("#log").hidden = false; $("#composer").hidden = false; start(); });
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { S.lang = b.dataset.lang; render(); }));
+$("#btn-big").addEventListener("click", e => { const on = $("#app").classList.toggle("big"); e.currentTarget.setAttribute("aria-pressed", on); });
+$("#btn-hood").addEventListener("click", e => { S.debug = !S.debug; e.currentTarget.setAttribute("aria-pressed", S.debug); render(); });
+render();
+</script>
