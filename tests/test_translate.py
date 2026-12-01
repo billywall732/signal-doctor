@@ -56,3 +56,52 @@ def test_check_rejects_bad_translations():
     assert tp.check("Hi", "Hi") == "empty or unchanged"
     assert tp.check("Hi", " ") == "empty or unchanged"
     assert tp.check("Restart {device}.", "Reinicia {device}.") is None
+
+
+_spec2 = importlib.util.spec_from_file_location(
+    "apply_spanish_review", Path(__file__).resolve().parents[1] / "scripts" / "apply_spanish_review.py"
+)
+ar = importlib.util.module_from_spec(_spec2)
+_spec2.loader.exec_module(ar)
+
+
+def test_apply_fix_yaml_flow_and_block():
+    text = 'a: {en: "Hi", es: "Hola"}\nb:\n  en: "Hi"\n  es: "Hola"\nc: {en: "Bye", es: "Hola"}\n'
+    out, n = ar.fix_yaml(text, "Hi", "Hola", "¡Qué onda!")
+    assert n == 2
+    data = yaml.safe_load(out)
+    assert data["a"]["es"] == data["b"]["es"] == "¡Qué onda!"
+    assert data["c"]["es"] == "Hola"  # different English, untouched
+
+
+def test_apply_fix_i18n_button_and_string():
+    text = (
+        'STRINGS = {\n    "en": {\n        "x": "Same",\n    },\n    "es": {\n        "x": "Same",\n    },\n}\n'
+        '_BUTTONS = {\n    "wifi": ("Wi-Fi", "Wi-Fi"),\n    "cell": ("Cell phone", "Celular"),\n}\n'
+    )
+    out, n = ar.fix_i18n(text, "btn_cell", "Celular", "Cel")
+    assert n == 1 and '"cell": ("Cell phone", "Cel"),' in out
+    out, n = ar.fix_i18n(out, "x", "Same", "Igual")
+    assert n == 1 and '"en": {\n        "x": "Same"' in out and '"x": "Igual"' in out
+
+
+def test_review_csv_covers_every_translated_text():
+    import csv
+
+    with ar.CSV.open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert sum(r["file"].startswith("--- END OF PRIORITY 1") for r in rows) == 1
+    in_csv = {r["en"] for r in rows}
+    texts = []
+    for p in ar.YAML_FILES:
+        data = yaml.safe_load(p.read_text(encoding="utf-8"))
+        stack = [data]
+        while stack:
+            node = stack.pop()
+            if isinstance(node, dict):
+                if isinstance(node.get("en"), str):
+                    texts.append(node["en"])
+                stack.extend(v for k, v in node.items() if k != "intents")
+            elif isinstance(node, list):
+                stack.extend(node)
+    assert set(texts) - in_csv == set()

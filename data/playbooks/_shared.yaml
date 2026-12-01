@@ -80,7 +80,7 @@ factory_reset_request:
   es: "Restablecer de fábrica borra todos los ajustes, como el nombre y la contraseña de tu Wi-Fi, y podrías perder el internet hasta que se configure otra vez. Por favor, no lo hagas tú solo: primero escribe a Billy o llama a tu compañía."
 open_case:
   en: "That's not something I can help with: please don't open the case. It can break it for good or void the warranty. Let's try the safe fixes instead."
-  es: "Eso no lo puedo ayudar: por favor, no abras la cajita. Puede dañarse para siempre o anular la garantía. Mejor probemos los arreglos seguros."
+  es: "Con eso no te puedo ayudar: por favor, no abras el aparato. Se puede dañar para siempre o perder la garantía. Mejor probemos los arreglos seguros."
 off_topic: {en: "I can only help with Wi-Fi, home internet and phone problems. What's going on with those?", es: "Solo puedo ayudar con problemas de Wi-Fi, internet de casa y teléfono. ¿Qué está pasando con eso?"}
 no_need_to_share: {en: "No need to share that with me! I don't need passwords, addresses or account numbers to help.", es: "¡No hace falta compartir eso conmigo! No necesito contraseñas, direcciones ni números de cuenta para ayudarte."}
 cap_reached: {en: "I can't answer typed questions right now. Try the buttons, or copy the summary and text Billy.", es: "Ahorita no puedo contestar preguntas escritas. Prueba con los botones, o copia el resumen y escríbele a Billy."}
