@@ -78,7 +78,7 @@ scenarios:
   - id: T09
     title: ISP outage, neighbors also down (EN)
     lang: en
-    turns: ["btn:internet", "btn:internet_down", "btn:wired_too_yes", "btn:cell_works_yes", "btn:neighbors_down_yes"]
+    turns: ["btn:internet", "btn:internet_down", "btn:wired_too_yes", "btn:cell_works_yes", "btn:neighbors_down_yes", "btn:spectrum"]
     expect: {area: internet, playbook: internet_down, final_status: provider,
              tools_called: [scope_check, provider_links], must_include: ["outage"]}
 

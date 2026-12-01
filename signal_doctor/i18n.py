@@ -20,6 +20,13 @@ STRINGS = {
         "speed_slow": "slow",
         "speed_ok": "ok",
         "speed_good": "good",
+        "generic_device": "your device",
+        "generic_isp": "your internet company",
+        "generic_carrier": "your phone company",
+        "link_outage": "{name} outage page",
+        "link_coverage": "{name} coverage map",
+        "link_support": "{name} support page",
+        "link_fcc": "FCC Broadband Map",
     },
     "es": {
         "summary_header": "Resumen de Signal Doctor",
@@ -40,6 +47,13 @@ STRINGS = {
         "speed_slow": "lenta",
         "speed_ok": "aceptable",
         "speed_good": "buena",
+        "generic_device": "tu aparato",
+        "generic_isp": "tu compañía de internet",
+        "generic_carrier": "tu compañía de teléfono",
+        "link_outage": "Página de fallas de {name}",
+        "link_coverage": "Mapa de cobertura de {name}",
+        "link_support": "Página de ayuda de {name}",
+        "link_fcc": "Mapa de banda ancha de la FCC",
     },
 }
 
