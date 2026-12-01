@@ -151,7 +151,7 @@ def main() -> int:
 
     es_for: dict[str, str] = {}
     problems: list[str] = []
-    used_in = used_out = 0
+    used_in = used_out = used_think = 0
     for chunk, payload in batches(texts):
         response = client.messages.parse(
             model=MODEL,
@@ -163,6 +163,8 @@ def main() -> int:
         )
         used_in += response.usage.input_tokens
         used_out += response.usage.output_tokens
+        if response.usage.output_tokens_details:
+            used_think += response.usage.output_tokens_details.thinking_tokens
         if response.stop_reason != "end_turn" or response.parsed_output is None:
             problems.append(f"batch stopped with {response.stop_reason}; rerun to retry it")
             continue
@@ -183,7 +185,7 @@ def main() -> int:
             path.write_text(new, encoding="utf-8")
 
     print(f"wrote {len(es_for)} translations; used {used_in:,} input + {used_out:,} output tokens "
-          f"= ${used_in * PRICE_IN + used_out * PRICE_OUT:.4f}")
+          f"({used_think:,} of them thinking) = ${used_in * PRICE_IN + used_out * PRICE_OUT:.4f}")
     for p in problems:
         print("skipped:", p)
     print(f"{len(pending_texts())} texts still without es (rerun to retry)")
