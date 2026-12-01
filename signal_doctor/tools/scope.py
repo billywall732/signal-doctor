@@ -1,20 +1,21 @@
-"""scope_check and near_box_check: where the problem lives, from plain questions (no scraping)."""
+"""scope_check and near_box_check: where the problem lives, from plain questions (no scraping).
+
+Inputs are button ids from buttons.SLOTS / buttons.NEAR_BOX; None means the question wasn't asked.
+"""
 
 from signal_doctor.buttons import NEAR_BOX
 
 
-def scope_check(area: str, all_devices: bool, wired_too: bool | None = None, neighbors_down: bool | None = None) -> str:
-    """Return single_device | home_wifi | home_equipment | isp_outage_likely | cell_network.
-
-    wired_too / neighbors_down: None means "don't know" or "no wired device".
-    """
+def scope_check(area: str, scope: str | None = None, wired_too: str | None = None,
+                neighbors_down: str | None = None) -> str:
+    """Return single_device | home_wifi | home_equipment | isp_outage_likely | cell_network."""
     if area == "cell":
         return "cell_network"
-    if not all_devices:
+    if scope == "one_device":
         return "single_device"
-    if wired_too is False:
+    if wired_too == "wired_too_no":
         return "home_wifi"
-    if neighbors_down:
+    if neighbors_down == "neighbors_down_yes":
         return "isp_outage_likely"
     return "home_equipment"
 

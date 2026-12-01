@@ -42,36 +42,39 @@ def test_near_box(answer, near_box, branch):
 
 
 def test_scope_eval_paths():
-    # T09: wired too, neighbors down -> outage
-    assert scope_check("internet", all_devices=True, wired_too=True, neighbors_down=True) == "isp_outage_likely"
+    # T09: internet_down never asks scope; wired too + neighbors down -> outage
+    assert scope_check("internet", wired_too="wired_too_yes", neighbors_down="neighbors_down_yes") == "isp_outage_likely"
     # T10: neighbors unknown -> home equipment (then the lights check decides)
-    assert scope_check("internet", all_devices=True, wired_too=True, neighbors_down=None) == "home_equipment"
-    assert scope_check("wifi", all_devices=True, wired_too=False) == "home_wifi"
-    assert scope_check("wifi", all_devices=False) == "single_device"
-    assert scope_check("cell", all_devices=True) == "cell_network"
+    assert scope_check("internet", wired_too="wired_too_yes", neighbors_down="neighbors_unknown") == "home_equipment"
+    assert scope_check("internet", wired_too="wired_too_unknown") == "home_equipment"
+    assert scope_check("wifi", scope="all_devices", wired_too="wired_too_no") == "home_wifi"
+    assert scope_check("wifi", scope="one_device") == "single_device"
+    assert scope_check("cell", scope="all_devices") == "cell_network"
 
 
 @pytest.mark.parametrize(
     "which, color, pattern, restarted, next_",
     [
-        ("light_internet", "red", "solid", False, "provider"),  # T10
-        ("light_power", "green", "blinking", True, "wait"),  # T11
-        ("light_power", "off", "off", False, "check_power"),
-        ("light_power", "green", "solid", False, "continue"),
-        ("light_wifi", "white", "blinking", False, "wait"),
-        ("light_power", "red", "solid", False, "light_guide"),
-        ("light_internet", "purple", "solid", False, "light_guide"),
+        ("light_internet", "red", "solid", None, "provider"),  # T10
+        ("light_power", "green", "blinking", "just_restarted", "wait"),  # T11
+        ("light_power", "off", "off", None, "check_power"),
+        ("light_power", "green", "solid", None, "continue"),
+        ("light_wifi", "white", "blinking", "not_restarted", "wait"),
+        ("light_power", "red", "solid", None, "light_guide"),
+        ("light_internet", "purple", "solid", None, "light_guide"),
     ],
 )
 def test_lights(which, color, pattern, restarted, next_):
-    assert interpret_lights(which, color, pattern, just_restarted=restarted)["next"] == next_
+    assert interpret_lights(which, color, pattern, restarted=restarted)["next"] == next_
 
 
 def test_congestion():
-    # T08: apartment, many networks, evenings
-    assert congestion_check({"apartment": True, "many_networks": True, "evenings": True})["verdict"] == "likely"
-    assert congestion_check({"apartment": True, "many_networks": False, "evenings": True})["verdict"] == "likely"
-    assert congestion_check({"apartment": True})["verdict"] == "unlikely"
+    # T08: apartment_yes, many_networks_yes, evenings_yes
+    t08 = {"apartment": "apartment_yes", "many_networks": "many_networks_yes", "evenings": "evenings_yes"}
+    assert congestion_check(t08)["verdict"] == "likely"
+    two = {"apartment": "apartment_yes", "many_networks": "many_networks_no", "evenings": "evenings_yes"}
+    assert congestion_check(two)["verdict"] == "likely"
+    assert congestion_check({"apartment": "apartment_yes"})["verdict"] == "unlikely"
     assert congestion_check({})["verdict"] == "unlikely"
 
 

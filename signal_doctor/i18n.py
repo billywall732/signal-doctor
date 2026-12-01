@@ -110,7 +110,7 @@ _BUTTONS = {
     "router_closet": ("In a closet or cabinet", "En un clóset o mueble"),
     "router_floor": ("On the floor", "En el piso"),
     "router_tv": ("Behind the TV", "Detrás de la tele"),
-    "router_open": ("Out in the open", "A la vista, al aire libre"),
+    "router_open": ("Out in the open", "A la vista, no tapado"),
     "everywhere": ("Everywhere", "En todos lados"),
     "one_place": ("Just in one place", "Solo en un lugar"),
     "at_home": ("At home", "En la casa"),

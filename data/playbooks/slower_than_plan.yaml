@@ -20,7 +20,7 @@ intents:
 requires: [wired_device]
 steps:
   - id: s1
-    say: {en: "First, take your phone next to your Wi-Fi box. Is it still slow right there?"}
+    say: {en: "First, take your phone next to your Wi-Fi box and try again. Is it better right there?"}
     helper: near_box
     why: {en: "Wi-Fi always loses speed through walls, so we want to test close to the box."}
   - id: s2

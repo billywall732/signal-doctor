@@ -75,7 +75,6 @@ LIGHT_WHICH = ("light_power", "light_internet", "light_wifi")
 LIGHT_COLOR = ("green", "white", "blue", "red", "orange", "amber", "off")
 LIGHT_PATTERN = ("solid", "blinking", "off")
 LIGHT_RESTARTED = ("just_restarted", "not_restarted")
-JUST_RESTARTED = "just_restarted"
 
 TOOL_BUTTONS = {*NEAR_BOX, *LIGHT_WHICH, *LIGHT_COLOR, *LIGHT_PATTERN, *LIGHT_RESTARTED}
 

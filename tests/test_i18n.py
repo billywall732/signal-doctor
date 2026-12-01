@@ -152,12 +152,26 @@ def test_playbook_buttons_are_tool_inputs():
                     used |= set(value if isinstance(value, list) else [value])
         assert used - buttons.ALL - verdicts == set(), pid
 
+    from signal_doctor.tools.congestion import QUESTIONS, congestion_check
+    from signal_doctor.tools.scope import scope_check
+
     for b in buttons.NEAR_BOX:
         near_box_check(b)
     for which, color, pattern, restarted in itertools.product(
-        buttons.LIGHT_WHICH, buttons.LIGHT_COLOR, buttons.LIGHT_PATTERN, (True, False)
+        buttons.LIGHT_WHICH, buttons.LIGHT_COLOR, buttons.LIGHT_PATTERN, (*buttons.LIGHT_RESTARTED, None)
     ):
-        interpret_lights(which, color, pattern, just_restarted=restarted)
+        interpret_lights(which, color, pattern, restarted=restarted)
+    verdicts_seen = set()
+    for scope, wired, neighbors in itertools.product(
+        (*buttons.SLOTS["scope"], None), (*buttons.SLOTS["wired_too"], None), (*buttons.SLOTS["neighbors_down"], None)
+    ):
+        verdicts_seen.add(scope_check("internet", scope, wired, neighbors))
+    assert verdicts_seen == {"single_device", "home_wifi", "home_equipment", "isp_outage_likely"}
+    for q in QUESTIONS:  # each yes button counts, each no button doesn't
+        yes, no = buttons.SLOTS[q]
+        others = {o: f"{o}_yes" for o in QUESTIONS if o != q}
+        assert congestion_check({**others, q: no})["verdict"] == "likely"
+        assert congestion_check({q: yes})["verdict"] == "unlikely"
 
 
 # --- shared text -----------------------------------------------------------
@@ -189,9 +203,9 @@ def test_shared_text_for_eval(key, pattern):
 def test_lights_generic_covers_every_meaning():
     meanings = yaml.safe_load((ROOT / "data" / "lights_generic.yaml").read_text(encoding="utf-8"))["meanings"]
     returned = {
-        interpret_lights(w, c, p, just_restarted=r)["meaning"]
+        interpret_lights(w, c, p, restarted=r)["meaning"]
         for w, c, p, r in itertools.product(
-            buttons.LIGHT_WHICH, buttons.LIGHT_COLOR, buttons.LIGHT_PATTERN, (True, False)
+            buttons.LIGHT_WHICH, buttons.LIGHT_COLOR, buttons.LIGHT_PATTERN, (*buttons.LIGHT_RESTARTED, None)
         )
     }
     assert returned <= set(meanings)

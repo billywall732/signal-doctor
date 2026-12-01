@@ -1,7 +1,7 @@
 id: cell_wifi_calling
 area: cell
 title: {en: "Wi-Fi calling"}
-intro: {en: "Wi-Fi calling is great for spots with bad signal. Let's get it set up."}
+intro: {en: "Wi-Fi calling is great for spots with bad signal. Let's get it set up. Heads up: your phone may ask for an emergency address. That's so 911 can find you, and it goes to your phone company, never to me."}
 intents:
   en:
     - "how do i set up wifi calling"
