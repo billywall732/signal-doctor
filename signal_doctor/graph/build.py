@@ -37,6 +37,7 @@ class Session:
     def send(self, value: str) -> dict:
         return self._run(Command(resume=value))
 
+    # shortcut: a thread lives until close(); Phase 7 must also drop sessions idle for 30 minutes.
     def close(self) -> None:
         """Forget this conversation (call when the chat ends or the tab closes)."""
         self.graph.checkpointer.delete_thread(self.config["configurable"]["thread_id"])

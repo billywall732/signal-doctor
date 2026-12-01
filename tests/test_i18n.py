@@ -233,3 +233,11 @@ def test_lights_generic_covers_every_meaning():
     assert returned <= set(meanings)
     for text in meanings.values():
         assert "usually" in text["en"].lower()
+
+
+def test_on_maps_load_as_strings():
+    """`on:` and `no:` must not turn into booleans (YAML 1.1)."""
+    step = next(s for s in PLAYBOOKS["internet_down"]["steps"] if s["id"] == "s1")
+    assert step["on"] == {"provider": "provider"}
+    assert all(isinstance(k, str) for _, s in _all_steps() for k in (s.get("on") or {}))
+    assert sum(1 for _, s in _all_steps() if "on" in s) >= 10

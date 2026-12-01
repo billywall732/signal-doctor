@@ -50,7 +50,7 @@ steps:
     how: {en: "A network cable has a plug like a wide phone plug. Push one end into a yellow or numbered port on the box and the other into the laptop's matching port. Many newer laptops don't have that port, and that's okay: skip this one.", es: "Un cable de red tiene un conector parecido a un teléfono, pero más ancho. Mete un extremo en un puerto amarillo o numerado de la cajita y el otro en el puerto correspondiente de la laptop. Muchas laptops nuevas no tienen ese puerto, y no pasa nada: sáltate este paso."}
     why: {en: "If the cable works, the internet is fine and only the Wi-Fi part is stuck.", es: "Si el cable funciona, el internet está bien y solo falla la parte del Wi-Fi."}
   - id: s7
-    label: {en: "talked about a factory reset", es: "hablamos de restablecer de fábrica"}
+    label: {en: "talked about a factory reset", es: "hablé de restablecer de fábrica"}
     say: {en: "The last thing would be a factory reset, which puts the box back the way it came from the store. Only do this with Billy's OK.", es: "Lo último sería restablecer de fábrica, que regresa la cajita a como salió de la tienda. Solo hazlo si Billy te dice que sí."}
     risk: high
     warning: {en: "A factory reset erases your Wi-Fi name and password, and every device will need to reconnect. Text Billy before doing this.", es: "Restablecer de fábrica borra el nombre y la contraseña de tu Wi-Fi, y cada aparato tendrá que volver a conectarse. Escríbele a Billy antes de hacerlo."}

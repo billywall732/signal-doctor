@@ -22,12 +22,12 @@ triage:
   - {when: {scope: all_devices}, goto: "playbook:internet_down"}
 steps:
   - id: s1
-    label: {en: "looked for a sign-in page in the browser", es: "buscaron una página de inicio de sesión en el navegador"}
+    label: {en: "looked for a sign-in page in the browser", es: "busqué una página de inicio de sesión en el navegador"}
     say: {en: "Open your web browser (not an app) and go to any website: hotels, airports and some apartment buildings show a sign-in page first. Do you see one?", es: "Abre tu navegador de internet (no una app) y entra a cualquier sitio: hoteles, aeropuertos y algunos edificios de apartamentos muestran primero una página para iniciar sesión. ¿Ves una?"}
     how: {en: "Open Safari or Chrome and type example.com in the bar at the top. If a page asks you to accept terms or enter a room number, do that, then try your apps again.", es: "Abre Safari o Chrome y escribe example.com en la barra de arriba. Si una página te pide aceptar términos o poner un número de cuarto, hazlo y luego prueba tus apps otra vez."}
     why: {en: "Places with shared Wi-Fi often block the internet until you accept their page.", es: "Los lugares con Wi-Fi compartido muchas veces bloquean el internet hasta que aceptas su página."}
   - id: s2
-    label: {en: "turned Wi-Fi off and on", es: "apagaron y prendieron el Wi-Fi"}
+    label: {en: "turned Wi-Fi off and on", es: "apagué y prendí el Wi-Fi"}
     say: {en: "Turn Wi-Fi off, wait 10 seconds, and turn it back on.", es: "Apaga el Wi-Fi, espera 10 segundos y préndelo otra vez."}
     how:
       iphone: {en: "Open Settings, tap Wi-Fi, switch it off, wait 10 seconds, and switch it on.", es: "Abre Ajustes, toca Wi-Fi, apágalo, espera 10 segundos y préndelo."}
@@ -40,7 +40,7 @@ steps:
     how: {en: "Pull the plug at the wall or power strip. If you have two boxes, unplug both, then plug the one the internet cable goes into back in first.", es: "Desconecta el cable de la pared o de la regleta. Si tienes dos cajitas, desconéctalas las dos y luego conecta primero la que tiene el cable de internet."}
     why: {en: "The box may have lost its connection to the internet even though Wi-Fi still shows up.", es: "Puede que la cajita perdiera la conexión con el internet, aunque el Wi-Fi todavía aparezca."}
   - id: s4
-    label: {en: "forgot the Wi-Fi network and joined again", es: "olvidaron la red Wi-Fi y se volvieron a conectar"}
+    label: {en: "forgot the Wi-Fi network and joined again", es: "olvidé la red Wi-Fi y me volví a conectar"}
     say: {en: "Let's make your device forget this Wi-Fi and join it again fresh. You'll need the Wi-Fi password (no need to share it with me).", es: "Vamos a hacer que tu aparato olvide este Wi-Fi y se conecte otra vez desde cero. Vas a necesitar la contraseña del Wi-Fi (no hace falta que me la compartas)."}
     how:
       iphone: {en: "Open Settings, tap Wi-Fi, tap the (i) next to the network, and tap Forget This Network. Then join it again.", es: "Abre Ajustes, toca Wi-Fi, toca la (i) al lado de la red y toca Olvidar esta red. Luego conéctate otra vez."}
@@ -48,11 +48,11 @@ steps:
       other: {en: "In the Wi-Fi settings, choose Forget (or Remove) on the network, then join it again.", es: "En los ajustes de Wi-Fi, elige Olvidar (o Quitar) en la red y luego conéctate otra vez."}
     why: {en: "This clears out an old connection that might be stuck.", es: "Esto borra una conexión vieja que tal vez se quedó atorada."}
   - id: s5
-    label: {en: "turned off VPN and ad blockers for a test", es: "apagaron la VPN y los bloqueadores de anuncios para una prueba"}
+    label: {en: "turned off VPN and ad blockers for a test", es: "apagué la VPN y los bloqueadores de anuncios para una prueba"}
     say: {en: "If you have a VPN, ad blocker or security app, turn it off for a minute and try again.", es: "Si tienes una VPN, un bloqueador de anuncios o una app de seguridad, apágala un minuto y vuelve a intentar."}
     why: {en: "These apps can block the internet when they glitch.", es: "Estas apps pueden bloquear el internet cuando se traban."}
   - id: s6
-    label: {en: "restarted the device", es: "reinició el dispositivo"}
+    label: {en: "restarted the device", es: "reinicié el aparato"}
     say: {en: "Last one: restart your phone or computer all the way, then try again.", es: "Última: reinicia tu teléfono o computadora por completo y luego intenta otra vez."}
     how:
       iphone: {en: "Hold the side button and either volume button, slide to turn off, then hold the side button to turn it on.", es: "Mantén presionado el botón lateral y cualquiera de los botones de volumen, desliza para apagar y luego mantén presionado el botón lateral para encenderlo."}

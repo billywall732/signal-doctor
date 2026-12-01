@@ -42,6 +42,12 @@ DAILY_LLM_CAP = int(os.environ.get("SD_DAILY_LLM_CALLS", "300"))
 MAX_SPEED_TRIES = 2
 DEVICE_HOW = {"iphone": "iphone", "android": "android", "other_device": "other"}
 STEP_RESULTS = {"yes": "fixed", "no": "not_fixed", "cant": "skipped"}
+# Step labels that count as things to tell the provider (call script).
+DID = {
+    "restart": re.compile(r"restarted the (modem|router|internet box|wi-fi box|whole system)|unplugged the internet box", re.I),
+    "cables": re.compile(r"cables were pushed in|power cord", re.I),
+    "outage": re.compile(r"outage page", re.I),
+}
 TERMINAL_NODES = {"resolved": "resolved", "provider": "provider_handoff", "escalate": "escalate"}
 
 # Typed requests we answer from canned safety text, before any router or LLM.
@@ -164,6 +170,20 @@ def summary_view(state: dict) -> dict:
     if "cell_works" in ctx:
         view["cell_works"] = ctx["cell_works"] == "cell_works_yes"
     return {**state, "context": view}
+
+
+def call_script(state: dict) -> str:
+    """What to say on the phone: only the things this user actually did (skipped steps don't count)."""
+    lang, parts = state["lang"], SHARED["provider_call_script"]
+    labels = {s["id"]: s["label"]["en"] for s in playbook(state)["steps"] if "label" in s}
+    tried = [labels.get(h["step_id"], "") for h in state["history"] if h["result"] != "skipped"]
+    done = [tx(parts[key], lang) for key, pattern in DID.items() if any(pattern.search(label) for label in tried)]
+    said = [tx(parts["problem"], lang)]
+    if done:
+        joined = done[0] if len(done) == 1 else f"{', '.join(done[:-1])} {tx(parts['and'], lang)} {done[-1]}"
+        said.append(tx(parts["done"], lang).replace("{done}", joined))
+    said.append(tx(parts["ask"], lang))
+    return f'{tx(parts["intro"], lang)} "{" ".join(said)}"'
 
 
 def wait_for(pending: dict, **update) -> Command:
@@ -496,7 +516,14 @@ def make_nodes(router: Callable | None = None, llm: Callable | None = None) -> d
 
     def provider_handoff(state):
         pb, ctx, lang = playbook(state), state["context"], state["lang"]
-        who = "carrier" if pb["area"] == "cell" or "carrier" in ctx else "isp"
+        if pb["area"] == "other" and not {"carrier", "provider_isp", "bill_type"} & ctx.keys():
+            return slot_question("bill_type", state, after="provider")  # billing: phone or internet bill?
+        if pb["area"] == "cell" or ctx.get("bill_type") == "bill_phone":
+            who = "carrier"
+        elif ctx.get("bill_type") == "bill_internet":
+            who = "isp"
+        else:
+            who = "carrier" if "carrier" in ctx else "isp"
         slot = "carrier" if who == "carrier" else "provider_isp"
         if slot not in ctx:
             return slot_question(slot, state, after="provider")
@@ -514,7 +541,7 @@ def make_nodes(router: Callable | None = None, llm: Callable | None = None) -> d
             links = [{"label": t("link_" + k, lang, name=name), "url": provider_links(pid, k)} for k in kinds]
             out.append({"type": "links", "links": links})
             if who == "isp" and "outage" in kinds:
-                out.append(msg(tx(SHARED["provider_call_script"], lang)))
+                out.append(msg(call_script(state)))
         return Command(update={"outbox": out, "status": "provider", "tools_called": ["provider_links"]}, goto=END)
 
     def escalate(state):

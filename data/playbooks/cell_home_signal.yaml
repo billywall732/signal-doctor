@@ -20,7 +20,7 @@ intents:
 requires: []
 steps:
   - id: s1
-    label: {en: "checked the coverage map for home", es: "revisaste el mapa de cobertura de tu casa"}
+    label: {en: "checked the coverage map for home", es: "revisé el mapa de cobertura de mi casa"}
     say: {en: "Let's check your phone company's coverage map for your home. You put your address in on their site, not here.", es: "Revisemos el mapa de cobertura de tu compañía de teléfono para tu casa. Pon tu dirección en su sitio, no aquí."}
     why: {en: "The map shows whether your home is in a weak spot.", es: "El mapa muestra si tu casa está en una zona con señal débil."}
   - id: s2
@@ -32,15 +32,15 @@ steps:
       other: {en: "Look in your phone's call settings for Wi-Fi calling.", es: "Busca las llamadas por Wi-Fi en los ajustes de llamadas de tu teléfono."}
     why: {en: "It works anywhere you have Wi-Fi, even where cell signal can't reach.", es: "Funciona en cualquier lugar donde haya Wi-Fi, incluso donde la señal del celular no llega."}
   - id: s3
-    label: {en: "tried near a window", es: "probaste cerca de una ventana"}
+    label: {en: "tried near a window", es: "probé cerca de una ventana"}
     say: {en: "For now, try calling from near a window or on the top floor.", es: "Por ahora, intenta llamar cerca de una ventana o en el piso de arriba."}
     why: {en: "Signal comes in best through windows and higher up.", es: "La señal entra mejor por las ventanas y en los pisos más altos."}
   - id: s4
-    label: {en: "checked for a spot with better signal", es: "revisaste si hay un lugar con mejor señal"}
+    label: {en: "checked for a spot with better signal", es: "busqué un lugar con mejor señal"}
     say: {en: "Walk around the house and watch the bars: is there a spot that does better?", es: "Camina por la casa y fíjate en las barritas: ¿hay algún lugar donde se vean mejor?"}
     why: {en: "Metal roofs, basements and thick walls block signal, so one spot is often better. Knowing it helps right away and helps Billy later.", es: "Los techos de metal, los sótanos y las paredes gruesas bloquean la señal, así que un lugar suele ser mejor. Saberlo te ayuda al momento y le ayuda a Billy después."}
   - id: s5
-    label: {en: "asked about a signal booster", es: "preguntaste por un amplificador de señal"}
+    label: {en: "asked about a signal booster", es: "pregunté por un amplificador de señal"}
     say: {en: "Some phone companies offer a signal booster or network extender for homes with weak signal. Ask them about it on their support page.", es: "Algunas compañías de teléfono ofrecen un amplificador de señal o un extensor de red para casas con señal débil. Pregúntales sobre eso en su página de soporte."}
     on: {no: provider}
     why: {en: "A booster can bring full bars into the house.", es: "Un amplificador puede traer barras completas a la casa."}

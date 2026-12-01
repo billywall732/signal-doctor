@@ -46,6 +46,7 @@ slot_questions:
   signal_where: {en: "Is it like this everywhere you go, or just in one place?", es: "¿Pasa lo mismo en todos lados, o solo en un lugar?"}
   drop_where: {en: "Where do the calls drop the most?", es: "¿Dónde se caen más las llamadas?"}
   text_who: {en: "Is it texts to everyone, or just to one person?", es: "¿Son los mensajes a todos, o solo a una persona?"}
+  bill_type: {en: "Is it a phone bill or an internet bill?", es: "¿Es la factura del teléfono o la del internet?"}
   wired_device: {en: "Do you have a computer that can plug into the internet box with a cable?", es: "¿Tienes una computadora que se pueda conectar a la cajita del internet con cable?"}
 
 # The lights picker (helper: lights). "restarted" is only asked when the light is blinking.
@@ -89,7 +90,14 @@ resolved: {en: "Nice, you fixed it! 🎉", es: "¡Qué bien, lo arreglaste! 🎉
 feedback: {en: "Was this helpful?", es: "¿Te ayudó esto?"}
 provider_intro: {en: "This looks like something on your company's side, not anything in your home.", es: "Esto parece algo de tu compañía de internet, no algo de tu casa."}
 provider_fallback: {en: "I don't have a page for that company, but this FCC map shows who serves your area:", es: "No tengo una página para esa compañía, pero este mapa de la FCC muestra quién da servicio en tu zona:"}
+# Built from what the user actually did (nodes.call_script); with nothing done it claims nothing.
 provider_call_script:
-  en: "If you call them, you can say: \"My internet is out on all my devices. I already restarted the box and checked the cables.\""
-  es: "Si les llamas, puedes decir: \"Mi internet no sirve en ninguno de mis aparatos. Ya reinicié la cajita y revisé los cables.\""
+  intro: {en: "If you call them, you can say:", es: "Si les llamas, puedes decir:"}
+  problem: {en: "My internet isn't working.", es: "Mi internet no está funcionando."}
+  done: {en: "I already {done}.", es: "Ya {done}."}
+  restart: {en: "restarted the internet box", es: "reinicié la cajita del internet"}
+  cables: {en: "checked the cables", es: "revisé los cables"}
+  outage: {en: "checked your outage page", es: "revisé su página de fallas"}
+  and: {en: "and", es: "y"}
+  ask: {en: "Can you check if there's a problem on your side?", es: "¿Pueden revisar si hay un problema de su lado?"}
 escalate: {en: "Okay, let's get Billy in on this. Here's a summary: tap Copy and paste it into your text with Billy.", es: "Bueno, vamos a meter a Billy en esto. Aquí está el resumen: toca Copiar y pégalo en tu mensaje para Billy."}

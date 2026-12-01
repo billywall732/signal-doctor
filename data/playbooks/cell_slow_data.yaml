@@ -20,7 +20,7 @@ intents:
 requires: [device_os]
 steps:
   - id: s1
-    label: {en: "turned airplane mode on and off", es: "encendiste y apagaste el modo avión"}
+    label: {en: "turned airplane mode on and off", es: "prendí y apagué el modo avión"}
     say: {en: "Let's start easy: turn on airplane mode, wait 15 seconds, then turn it off.", es: "Empecemos fácil: activa el modo avión, espera 15 segundos y luego desactívalo."}
     how:
       iphone: {en: "Swipe down from the top right corner and tap the airplane. Wait 15 seconds and tap it again.", es: "Desliza hacia abajo desde la esquina superior derecha y toca el avión. Espera 15 segundos y tócalo otra vez."}
@@ -40,7 +40,7 @@ steps:
     say: {en: "Some plans slow your data down after you use a certain amount each month. Your phone company's app shows how much you've used and what your plan includes.", es: "Algunos planes hacen más lentos los datos después de que usas cierta cantidad cada mes. La app de tu compañía de teléfono muestra cuánto has usado y qué incluye tu plan."}
     why: {en: "If you've hit the limit, it's not something your phone can fix.", es: "Si ya llegaste al límite, tu teléfono no lo puede arreglar."}
   - id: s4
-    label: {en: "restarted the phone", es: "reiniciaste el teléfono"}
+    label: {en: "restarted the phone", es: "reinicié el teléfono"}
     say: {en: "Now restart {device}: turn it all the way off, wait 10 seconds, and turn it back on.", es: "Ahora reinicia {device}: apágalo por completo, espera 10 segundos y vuelve a encenderlo."}
     how:
       iphone: {en: "Hold the side button and either volume button, slide to turn off, then hold the side button to turn it on.", es: "Mantén presionado el botón lateral y cualquiera de los botones de volumen, desliza para apagar y luego mantén presionado el botón lateral para encenderlo."}

@@ -42,8 +42,19 @@ def _device_maker_url(url) -> bool:
     )
 
 
+class _Loader(yaml.SafeLoader):
+    """YAML 1.1 reads on/off/yes/no as booleans; here they are button ids and the step `on:` key."""
+
+
+_Loader.yaml_implicit_resolvers = {
+    ch: [r for r in resolvers if r[0] != "tag:yaml.org,2002:bool"]
+    for ch, resolvers in yaml.SafeLoader.yaml_implicit_resolvers.items()
+}
+_Loader.add_implicit_resolver("tag:yaml.org,2002:bool", re.compile(r"^(?:true|false)$"), list("tf"))
+
+
 def load_yaml(path: Path) -> dict:
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
+    return yaml.load(path.read_text(encoding="utf-8"), Loader=_Loader)
 
 
 def load_playbooks(folder: Path = PLAYBOOK_DIR) -> dict[str, dict]:

@@ -58,7 +58,7 @@ steps:
       other: {en: "Open the Wi-Fi settings and look for a second network name with 5G or 5GHz in it.", es: "Abre los ajustes de Wi-Fi y busca un segundo nombre de red con 5G o 5GHz."}
     why: {en: "The 5 GHz one is faster up close but doesn't reach as far through walls.", es: "La de 5 GHz es más rápida de cerca, pero no llega tan lejos a través de las paredes."}
   - id: s6
-    label: {en: "turned off Wi-Fi on devices not in use", es: "apagaron el Wi-Fi de los aparatos que no se usan"}
+    label: {en: "turned off Wi-Fi on devices not in use", es: "apagué el Wi-Fi de los aparatos que no se usan"}
     say: {en: "Let's lighten the load: turn off Wi-Fi on tablets, old phones and TVs nobody's using right now, then try {thing} again.", es: "Vamos a aligerar la carga: apaga el Wi-Fi en tabletas, teléfonos viejos y televisiones que nadie esté usando ahorita, y luego vuelve a intentar {thing}."}
     why: {en: "Every connected device takes a little of the Wi-Fi's attention, even when it's just sitting there.", es: "Cada dispositivo conectado le quita un poquito de atención al Wi-Fi, aunque solo esté ahí sentado."}
   - id: s7

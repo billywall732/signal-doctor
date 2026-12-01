@@ -65,6 +65,7 @@ SLOTS = {
     "drop_where": ("at_home", "in_car", "one_spot", "everywhere"),
     "text_who": ("everyone", "one_person", "group_texts"),
     "wired_device": ("has_wired", "no_wired"),
+    "bill_type": ("bill_phone", "bill_internet"),  # billing only, asked at the provider handoff
 }
 
 # near_box_check

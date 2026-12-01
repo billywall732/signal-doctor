@@ -32,7 +32,7 @@ steps:
     say: {en: "Check that you have at least a couple of bars, or that you're on working Wi-Fi.", es: "Revisa que tengas por lo menos un par de barritas, o que estés en un Wi-Fi que sí funcione."}
     why: {en: "Texts need some signal to go out.", es: "Los mensajes necesitan algo de señal para salir."}
   - id: s3
-    label: {en: "restarted the phone", es: "reiniciaste el teléfono"}
+    label: {en: "restarted the phone", es: "reinicié el teléfono"}
     say: {en: "Now restart your phone: turn it all the way off, wait 10 seconds, and turn it back on.", es: "Ahora reinicia tu teléfono: apágalo por completo, espera 10 segundos, y préndelo otra vez."}
     how:
       iphone: {en: "Hold the side button and either volume button, slide to turn off, then hold the side button to turn it on.", es: "Mantén presionado el botón lateral y cualquiera de los botones de volumen, desliza para apagar y luego mantén presionado el botón lateral para encenderlo."}

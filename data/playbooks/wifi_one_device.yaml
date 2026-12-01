@@ -20,7 +20,7 @@ intents:
 requires: [device_os]
 steps:
   - id: s1
-    label: {en: "turned airplane mode on and off", es: "encendiste y apagaste el modo avión"}
+    label: {en: "turned airplane mode on and off", es: "prendí y apagué el modo avión"}
     say: {en: "Let's start easy: turn on airplane mode, wait 15 seconds, then turn it off. Then try joining the Wi-Fi again.", es: "Empecemos fácil: activa el modo avión, espera 15 segundos y desactívalo. Luego intenta conectarte otra vez al Wi-Fi."}
     how:
       iphone: {en: "Swipe down from the top right corner and tap the airplane. Wait 15 seconds and tap it again. Make sure the Wi-Fi icon is on (blue).", es: "Desliza el dedo desde la esquina superior derecha y toca el avioncito. Espera 15 segundos y tócalo otra vez. Asegúrate de que el icono del Wi-Fi esté encendido (azul)."}
@@ -28,7 +28,7 @@ steps:
       other: {en: "On a laptop, turn Wi-Fi off from the Wi-Fi icon, wait 15 seconds, and turn it back on. On a TV, look in Settings under Network.", es: "En una laptop, apaga el Wi-Fi desde el icono del Wi-Fi, espera 15 segundos y vuelve a encenderlo. En una tele, busca en Ajustes dentro de Red."}
     why: {en: "This makes the device let go of its connections and start fresh.", es: "Esto hace que el aparato suelte sus conexiones y empiece de nuevo."}
   - id: s2
-    label: {en: "restarted {device}", es: "reiniciaste {device}"}
+    label: {en: "restarted {device}", es: "reinicié {device}"}
     say: {en: "Now restart {device}: turn it all the way off, wait 10 seconds, and turn it back on.", es: "Ahora reinicia {device}: apágalo por completo, espera 10 segundos y vuelve a encenderlo."}
     how:
       iphone: {en: "Hold the side button and either volume button until you see the slider, then slide to turn it off. Hold the side button again to turn it on.", es: "Mantén presionado el botón lateral y cualquiera de los botones de volumen hasta que veas el control deslizante, luego deslízalo para apagarlo. Mantén presionado el botón lateral otra vez para encenderlo."}
@@ -36,7 +36,7 @@ steps:
       other: {en: "Use Restart from the menu, or unplug it for 10 seconds if it's a TV.", es: "Usa Reiniciar del menú, o desconéctalo por 10 segundos si es una tele."}
     why: {en: "A restart clears out glitches in the device's Wi-Fi.", es: "Reiniciar borra los errores del Wi-Fi en el aparato."}
   - id: s3
-    label: {en: "forgot the Wi-Fi network and joined again", es: "olvidaron la red Wi-Fi y se volvieron a conectar"}
+    label: {en: "forgot the Wi-Fi network and joined again", es: "olvidé la red Wi-Fi y me volví a conectar"}
     say: {en: "Let's make it forget your Wi-Fi and join again fresh. Have the password from the sticker on the Wi-Fi box ready (no need to share it with me).", es: "Vamos a hacer que olvide tu Wi-Fi y se conecte de nuevo desde cero. Ten a la mano la contraseña de la etiqueta de la cajita del Wi-Fi (no me la compartas)."}
     how:
       iphone: {en: "Open Settings, tap Wi-Fi, tap the little (i) next to your network, and tap Forget This Network. Then tap your network in the list and join it with the password from the sticker.", es: "Abre Ajustes, toca Wi-Fi, toca la (i) pequeña junto a tu red y toca Olvidar esta red. Luego toca tu red en la lista y conéctate con la contraseña de la etiqueta."}
@@ -47,7 +47,7 @@ steps:
       - {label: {en: "Apple's guide: forget a Wi-Fi network", es: "Guía de Apple: olvidar una red Wi-Fi"}, url: "https://support.apple.com/102480"}
       - {label: {en: "Google's guide: Wi-Fi on Android", es: "Guía de Google: Wi-Fi en Android"}, url: "https://support.google.com/android/answer/9075847"}
   - id: s4
-    label: {en: "set the date and time to automatic", es: "pon la fecha y la hora en automático"}
+    label: {en: "set the date and time to automatic", es: "puse la fecha y la hora en automático"}
     say: {en: "Check that the date and time on {device} are set automatically.", es: "Revisa que la fecha y la hora en {device} estén configuradas automáticamente."}
     how:
       iphone: {en: "Open Settings, tap General, tap Date & Time, and turn on Set Automatically.", es: "Abre Ajustes, toca General, toca Fecha y hora, y activa Ajustar automáticamente."}

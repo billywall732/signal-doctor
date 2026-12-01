@@ -85,9 +85,9 @@ scenarios:
   - id: T10
     title: Se fue el internet en toda la casa, luz roja (ES)
     lang: es
-    turns: ["no hay internet en ningún aparato", "btn:wired_too_yes", "btn:cell_works_yes", "btn:neighbors_unknown", "btn:light_internet", "btn:red", "btn:solid"]
-    expect: {area: internet, playbook: internet_down, reply_lang: es, tools_called: [interpret_lights],
-             must_include: ["compañía|proveedor"]}
+    turns: ["no hay internet en ningún aparato", "btn:wired_too_yes", "btn:cell_works_yes", "btn:neighbors_unknown", "btn:light_internet", "btn:red", "btn:solid", "btn:isp_other"]
+    expect: {area: internet, playbook: internet_down, final_status: provider, reply_lang: es, tools_called: [interpret_lights, provider_links],
+             must_include: ["compañía|proveedor", "broadbandmap.fcc.gov"]}
 
   - id: T11
     title: Blinking lights right after restart is normal (EN)

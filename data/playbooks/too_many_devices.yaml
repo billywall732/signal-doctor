@@ -28,16 +28,16 @@ steps:
       other: {en: "On game consoles and computers, look for anything saying 'downloading' or 'updating' and pause it.", es: "En consolas de juegos y computadoras, busca lo que diga 'descargando' o 'actualizando' y pausa eso."}
     why: {en: "Uploads and big downloads use up the internet for everyone else.", es: "Las subidas y las descargas grandes le quitan el internet a todos los demás."}
   - id: s2
-    label: {en: "turned off Wi-Fi on devices not in use", es: "apagaron el Wi-Fi de los aparatos que no se usan"}
+    label: {en: "turned off Wi-Fi on devices not in use", es: "apagué el Wi-Fi de los aparatos que no se usan"}
     say: {en: "Take a quick count of what's connected: phones, TVs, tablets, cameras, game consoles. Turn off Wi-Fi on anything nobody's using right now.", es: "Cuenta rápido lo que está conectado: teléfonos, tele, tabletas, cámaras, consolas de videojuegos. Apaga el Wi-Fi de lo que nadie esté usando ahorita."}
     why: {en: "Every connected device takes a little bit, even when it's just sitting there.", es: "Cada aparato conectado gasta un poquito, aunque solo esté ahí."}
   - id: s3
-    label: {en: "lowered video quality on the TVs", es: "bajaron la calidad del video en las teles"}
+    label: {en: "lowered video quality on the TVs", es: "bajé la calidad del video en las teles"}
     say: {en: "If more than one TV is streaming, lower the video quality on one of them from 4K to HD.", es: "Si hay más de una tele transmitiendo, baja la calidad del video en una de ellas de 4K a HD."}
     how: {en: "In Netflix, YouTube and most apps, look in the app's Settings for Video quality or Playback, and pick a lower one.", es: "En Netflix, YouTube y casi todas las apps, busca en los Ajustes de la app Calidad de video o Reproducción, y escoge una más baja."}
     why: {en: "4K video uses about 4 times as much internet as regular HD.", es: "El video 4K usa como 4 veces más internet que el HD normal."}
   - id: s4
-    label: {en: "set updates to run overnight", es: "pusieron las actualizaciones para la noche"}
+    label: {en: "set updates to run overnight", es: "puse las actualizaciones para la noche"}
     say: {en: "Set game consoles and computers to install updates overnight instead of during the day.", es: "Pon las consolas y las computadoras para que instalen las actualizaciones en la noche, en vez de durante el día."}
     how: {en: "Look in each device's settings for Updates or Power, and turn on automatic updates in rest mode or overnight.", es: "Busca en los ajustes de cada aparato Actualizaciones o Energía, y activa las actualizaciones automáticas en modo de reposo o de noche."}
     why: {en: "Updates can be huge, so it's better when nobody's using the internet.", es: "Las actualizaciones pueden ser enormes, así que es mejor cuando nadie está usando el internet."}
@@ -47,7 +47,7 @@ steps:
     how: {en: "Pull the plug at the wall or power strip. If you have two boxes, unplug both, then plug the one the internet cable goes into back in first.", es: "Desconecta el cable de la pared o de la regleta. Si tienes dos cajitas, desconéctalas las dos y luego conecta primero la que tiene el cable de internet."}
     why: {en: "A restart clears out a box that's been working hard all day.", es: "Reiniciar limpia una cajita que estuvo trabajando duro todo el día."}
   - id: s6
-    label: {en: "talked about whether the plan is big enough", es: "hablaron si el plan es lo bastante grande"}
+    label: {en: "talked about whether the plan is big enough", es: "hablé de si el plan es lo bastante grande"}
     say: {en: "If it's still maxed out every evening, your plan might just be too small for everyone in the house. Billy can help you compare.", es: "Si todas las noches sigue llena, tal vez tu plan es muy chico para todos en la casa. Billy te puede ayudar a comparar."}
     on: {no: "playbook:slower_than_plan"}
     why: {en: "Plans differ a lot in how many people and screens they can handle.", es: "Los planes varían mucho en cuántas personas y pantallas aguantan."}

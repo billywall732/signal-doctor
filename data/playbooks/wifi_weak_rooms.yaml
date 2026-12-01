@@ -26,11 +26,11 @@ steps:
     how: {en: "Keep it plugged into the same cables; you only need a little slack. Even a couple of feet higher can make a big difference.", es: "Déjala conectada con los mismos cables; solo necesitas un poquito de holgura. Aunque sea un par de pies más arriba puede hacer una gran diferencia."}
     why: {en: "Wi-Fi spreads out and down from the box, and cabinets, TVs and floors block a lot of it.", es: "El Wi-Fi se extiende hacia afuera y hacia abajo desde la cajita, y los gabinetes, las teles y los pisos bloquean mucho de la señal."}
   - id: s2
-    label: {en: "moved the box away from the microwave, mirrors and fish tanks", es: "moviste la cajita lejos del microondas, los espejos y las peceras"}
+    label: {en: "moved the box away from the microwave, mirrors and fish tanks", es: "moví la cajita lejos del microondas, los espejos y las peceras"}
     say: {en: "Next, keep the box away from microwaves, fish tanks, big mirrors and thick walls.", es: "Luego, mantén la cajita lejos de los microondas, las peceras, los espejos grandes y las paredes gruesas."}
     why: {en: "Water, metal and glass soak up Wi-Fi signals.", es: "El agua, el metal y el vidrio absorben las señales del Wi-Fi."}
   - id: s3
-    label: {en: "used the right Wi-Fi network for each room", es: "usaste la red de Wi-Fi correcta para cada cuarto"}
+    label: {en: "used the right Wi-Fi network for each room", es: "usé la red de Wi-Fi correcta para cada cuarto"}
     say: {en: "If you see two Wi-Fi names, like one ending in 5G or 5GHz, use the 5G one near the box and the other one in the far rooms.", es: "Si ves dos nombres de Wi-Fi, como uno que termina en 5G o 5GHz, usa el de 5G cerca de la cajita y el otro en los cuartos más lejanos."}
     how:
       iphone: {en: "Open Settings, tap Wi-Fi, and look for a second name with 5G or 5GHz in it. The password is usually the same.", es: "Abre Ajustes, toca Wi-Fi y busca un segundo nombre con 5G o 5GHz. La contraseña normalmente es la misma."}
@@ -43,11 +43,11 @@ steps:
     how: {en: "Pull the plug at the wall or power strip, count to 30, and plug it back in. Give it a few minutes to come back.", es: "Desconéctala de la pared o de la regleta, cuenta hasta 30 y conéctala otra vez. Espera unos minutos a que vuelva a funcionar."}
     why: {en: "A restart can help it pick a clearer Wi-Fi channel.", es: "Reiniciar puede ayudar a que escoja un canal de Wi-Fi más claro."}
   - id: s5
-    label: {en: "talked about a mesh system or extender", es: "hablaron de un sistema mesh o de un extensor"}
+    label: {en: "talked about a mesh system or extender", es: "hablé de un sistema mesh o de un extensor"}
     say: {en: "If your home is big or has two floors, a mesh system or an extender adds a second Wi-Fi spot. Billy can help pick one.", es: "Si tu casa es grande o tiene dos pisos, un sistema mesh o un extensor agrega un segundo punto de Wi-Fi. Billy te puede ayudar a escoger uno."}
     why: {en: "Mesh systems spread Wi-Fi across the whole house instead of from one corner.", es: "Los sistemas mesh reparten el Wi-Fi por toda la casa en vez de salir de una sola esquina."}
   - id: s6
-    label: {en: "turned on Wi-Fi calling for dead spots", es: "activaste las llamadas por Wi-Fi para los puntos muertos"}
+    label: {en: "turned on Wi-Fi calling for dead spots", es: "activé las llamadas por Wi-Fi para los puntos muertos"}
     say: {en: "For phone calls in those rooms, turning on Wi-Fi calling can help when cell signal is weak too.", es: "Para llamadas en esos cuartos, activar las llamadas por Wi-Fi puede ayudar también cuando la señal del celular está débil."}
     how:
       iphone: {en: "Open Settings, tap Phone (or Cellular), tap Wi-Fi Calling, and turn it on.", es: "Abre Ajustes, toca Teléfono (o Celular), toca Llamadas por Wi-Fi y actívalo."}

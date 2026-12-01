@@ -42,7 +42,7 @@ steps:
       other: {en: "Look in Settings for Update or Software update.", es: "Busca en Ajustes Actualización o Actualización de software."}
     why: {en: "Updates often fix call problems.", es: "Las actualizaciones muchas veces arreglan problemas de llamadas."}
   - id: s4
-    label: {en: "restarted the phone", es: "reiniciaste el teléfono"}
+    label: {en: "restarted the phone", es: "reinicié el teléfono"}
     say: {en: "Now restart {device}: turn it all the way off, wait 10 seconds, and turn it back on.", es: "Ahora reinicia {device}: apágalo por completo, espera 10 segundos y vuelve a encenderlo."}
     how:
       iphone: {en: "Hold the side button and either volume button, slide to turn off, then hold the side button to turn it on.", es: "Mantén presionado el botón lateral y cualquiera de los botones de volumen, desliza para apagar y luego mantén presionado el botón lateral para encenderlo."}
@@ -50,11 +50,11 @@ steps:
       other: {en: "Hold the power button and choose Restart.", es: "Mantén presionado el botón de encendido y elige Reiniciar."}
     why: {en: "A restart clears out glitches in the phone's connection.", es: "Reiniciar borra los errores de la conexión del teléfono."}
   - id: s5
-    label: {en: "tried without the phone case", es: "probaste sin la funda del teléfono"}
+    label: {en: "tried without the phone case", es: "probé sin la funda del teléfono"}
     say: {en: "If your phone case is thick or has metal in it, take it off for a day and see if calls do better.", es: "Si tu funda del teléfono es gruesa o tiene metal, quítala por un día y mira si las llamadas funcionan mejor."}
     why: {en: "Metal and thick cases can block a bit of the signal.", es: "Las fundas de metal o gruesas pueden bloquear un poco la señal."}
   - id: s6
-    label: {en: "checked the phone's network mode", es: "revisaste el modo de red del teléfono"}
+    label: {en: "checked the phone's network mode", es: "revisé el modo de red del teléfono"}
     say: {en: "Check that your phone is set to use the newest network (5G or LTE), not an older one.", es: "Revisa que tu teléfono esté configurado para usar la red más nueva (5G o LTE), no una más vieja."}
     how:
       iphone: {en: "Open Settings, tap Cellular, tap Cellular Data Options, tap Voice & Data, and pick 5G Auto or LTE.", es: "Abre Ajustes, toca Celular, toca Opciones de datos celulares, toca Voz y datos, y elige 5G Auto o LTE."}

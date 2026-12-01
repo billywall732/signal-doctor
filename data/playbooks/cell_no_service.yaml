@@ -20,7 +20,7 @@ intents:
 requires: [signal_where, device_os]
 steps:
   - id: s1
-    label: {en: "turned airplane mode on and off", es: "encendiste y apagaste el modo avión"}
+    label: {en: "turned airplane mode on and off", es: "prendí y apagué el modo avión"}
     say: {en: "Let's start easy: turn on airplane mode, wait 15 seconds, then turn it off.", es: "Empecemos fácil: activa el modo avión, espera 15 segundos y luego desactívalo."}
     how:
       iphone: {en: "Swipe down from the top right corner and tap the airplane. Wait 15 seconds and tap it again.", es: "Desliza hacia abajo desde la esquina superior derecha y toca el avión. Espera 15 segundos y tócalo otra vez."}
@@ -28,7 +28,7 @@ steps:
       other: {en: "Look in Settings for Airplane mode, turn it on, wait 15 seconds, and turn it off.", es: "Busca en Ajustes el modo avión, actívalo, espera 15 segundos y desactívalo."}
     why: {en: "This makes the phone search for the nearest cell tower again.", es: "Esto hace que el teléfono vuelva a buscar la torre de celular más cercana."}
   - id: s2
-    label: {en: "restarted the phone", es: "reiniciaste el teléfono"}
+    label: {en: "restarted the phone", es: "reinicié el teléfono"}
     say: {en: "Now restart {device}: turn it all the way off, wait 10 seconds, and turn it back on.", es: "Ahora reinicia {device}: apágalo por completo, espera 10 segundos y vuelve a encenderlo."}
     how:
       iphone: {en: "Hold the side button and either volume button until you see the slider, then slide to turn it off. Hold the side button again to turn it on.", es: "Mantén presionado el botón lateral y cualquiera de los botones de volumen hasta que veas el control deslizante, luego deslízalo para apagarlo. Mantén presionado el botón lateral otra vez para encenderlo."}
@@ -62,7 +62,7 @@ steps:
       other: {en: "Look in your phone's call settings for Wi-Fi calling.", es: "Busca las llamadas por Wi-Fi en los ajustes de llamadas de tu teléfono."}
     why: {en: "Wi-Fi calling uses your internet when the cell signal can't reach you.", es: "Las llamadas por Wi-Fi usan tu internet cuando la señal del celular no te alcanza."}
   - id: s7
-    label: {en: "talked about resetting network settings", es: "hablamos de restablecer la configuración de red"}
+    label: {en: "talked about resetting network settings", es: "hablé de restablecer la configuración de red"}
     say: {en: "The last step would be 'Reset network settings'. Only do this with Billy's OK.", es: "El último paso sería 'Restablecer configuración de red'. Solo hazlo si Billy está de acuerdo."}
     risk: high
     warning: {en: "Resetting network settings erases all your saved Wi-Fi passwords and Bluetooth connections. Text Billy or call your phone company first.", es: "Restablecer la configuración de red borra todas tus contraseñas de Wi-Fi guardadas y las conexiones de Bluetooth. Primero escribe a Billy o llama a tu compañía de teléfono."}

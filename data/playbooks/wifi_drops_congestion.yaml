@@ -28,11 +28,11 @@ steps:
     why: {en: "A restart lets the box pick a less crowded Wi-Fi channel.", es: "Reiniciar deja que la cajita escoja un canal de Wi-Fi menos lleno."}
   - id: s2
     only_if: {congestion: likely}
-    label: {en: "moved the box away from walls shared with neighbors", es: "moviste la cajita del Wi-Fi lejos de las paredes que comparte con los vecinos"}
+    label: {en: "moved the box away from walls shared with neighbors", es: "moví la cajita del Wi-Fi lejos de las paredes que comparto con los vecinos"}
     say: {en: "Sounds like your neighbors' Wi-Fi may be crowding yours. Move the box away from walls you share with neighbors, toward the middle of your place.", es: "Parece que el Wi-Fi de tus vecinos puede estar saturando el tuyo. Mueve la cajita lejos de las paredes que compartes con los vecinos, hacia el centro de tu casa."}
     why: {en: "Lots of Wi-Fi boxes close together talk over each other, especially in the evenings.", es: "Muchas cajitas de Wi-Fi juntas se estorban entre sí, sobre todo en las noches."}
   - id: s3
-    label: {en: "used the 5 GHz network near the box", es: "usaste la red de 5 GHz cerca de la cajita del Wi-Fi"}
+    label: {en: "used the 5 GHz network near the box", es: "usé la red de 5 GHz cerca de la cajita del Wi-Fi"}
     say: {en: "If you see a second Wi-Fi name ending in 5G or 5GHz, use that one when you're near the box.", es: "Si ves un segundo nombre de Wi-Fi que termina en 5G o 5GHz, usa ese cuando estés cerca de la cajita."}
     how:
       iphone: {en: "Open Settings, tap Wi-Fi, and look for a second name with 5G or 5GHz in it. The password is usually the same.", es: "Abre Ajustes, toca Wi-Fi y busca un segundo nombre con 5G o 5GHz. La contraseña normalmente es la misma."}
@@ -40,20 +40,20 @@ steps:
       other: {en: "Open the Wi-Fi settings and look for a second network name with 5G or 5GHz in it.", es: "Abre los ajustes de Wi-Fi y busca un segundo nombre de red con 5G o 5GHz."}
     why: {en: "5 GHz Wi-Fi has more room and is less crowded by neighbors.", es: "El Wi-Fi de 5 GHz tiene más espacio y los vecinos lo usan menos."}
   - id: s4
-    label: {en: "looked for an optimize button in the router's app", es: "buscó un botón de optimizar en la app del router"}
+    label: {en: "looked for an optimize button in the router's app", es: "busqué un botón de optimizar en la app del router"}
     say: {en: "If your Wi-Fi box has an app, open it and look for a button like Optimize or Auto channel. Tap that if it's there, but don't change anything else you're not sure about.", es: "Si tu cajita del Wi-Fi tiene app, ábrela y busca un botón como Optimizar o Canal automático. Tócalo si aparece, pero no cambies nada más que no estés segura de qué es."}
     how: {en: "Most internet companies have an app for their box (it might be the same app you pay your bill with). Sign in there yourself; you don't need to share anything with me.", es: "La mayoría de las compañías de internet tienen una app para su cajita (puede ser la misma app con la que pagas tu factura). Inicia sesión tú misma; no necesitas compartirme nada."}
     why: {en: "That button picks the least crowded channel for you.", es: "Ese botón escoge el canal menos lleno por ti."}
   - id: s5
-    label: {en: "paused devices not in use", es: "pausó los dispositivos que no se usan"}
+    label: {en: "paused devices not in use", es: "pausé los aparatos que no se usan"}
     say: {en: "Turn off Wi-Fi on tablets, old phones and TVs nobody's using, and pause big downloads for now.", es: "Apaga el Wi-Fi en las tabletas, teléfonos viejos y televisiones que nadie usa, y pausa las descargas grandes por ahora."}
     why: {en: "Fewer devices means less fighting for the same Wi-Fi.", es: "Menos dispositivos significa menos pelea por el mismo Wi-Fi."}
   - id: s6
-    label: {en: "noted when it drops", es: "anotó cuándo se cae"}
+    label: {en: "noted when it drops", es: "anoté cuándo se cae"}
     say: {en: "If it keeps happening, make a note of the times it drops, like 'around 8pm'. That helps Billy a lot.", es: "Si sigue pasando, anota las horas en que se cae, como 'como a las 8 de la noche'. Eso le ayuda mucho a Billy."}
     why: {en: "A pattern tells Billy whether it's neighbors, devices or the company.", es: "Un patrón le dice a Billy si es por los vecinos, los dispositivos o la compañía."}
   - id: s7
-    label: {en: "talked about changing the router's channel by hand", es: "habló de cambiar el canal del router a mano"}
+    label: {en: "talked about changing the router's channel by hand", es: "hablé de cambiar el canal del router a mano"}
     say: {en: "The last step would be changing the Wi-Fi channel by hand in the box's settings. Only do this with Billy's help.", es: "El último paso sería cambiar el canal de Wi-Fi a mano en los ajustes de la cajita. Solo hazlo con la ayuda de Billy."}
     risk: high
     warning: {en: "Changing router settings by hand can knock every device offline if something goes wrong. Text Billy before doing this.", es: "Cambiar los ajustes del router a mano puede dejar sin conexión a todos los dispositivos si algo sale mal. Escríbele a Billy antes de hacer esto."}

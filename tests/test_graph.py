@@ -248,3 +248,68 @@ def test_congestion_step_only_when_likely(answers, shown):
     turns = ["btn:wifi", "btn:wifi_drops", "btn:all_devices"] + ["btn:" + a for a in answers] + ["btn:no"]
     view, said, _ = play(turns)
     assert (step_say in said) is shown
+
+
+def route_to(playbook_id):
+    return lambda text, lang, allow_llm: {"playbook_id": playbook_id, "method": "knn"}
+
+
+def test_other_company_falls_back_to_fcc_map():
+    """T10: red internet light, company "not sure / other" -> provider status with the FCC map."""
+    sc = SCENARIOS["T10"]
+    view, said, _ = play(sc["turns"], "es", router=route_to("internet_down"))
+    joined = "\n".join(said)
+    assert view["status"] == sc["expect"]["final_status"]
+    assert set(sc["expect"]["tools_called"]) <= set(view["tools_called"])
+    for pattern in sc["expect"]["must_include"]:
+        assert re.search(pattern, joined, re.IGNORECASE), pattern
+
+
+def _script(said: list[str]) -> str:
+    return next(s for s in said if s.startswith("If you call them"))
+
+
+def test_call_script_claims_nothing_on_the_outage_shortcut():
+    _, said, _ = play(SCENARIOS["T09"]["turns"])
+    script = _script(said)
+    assert "restart" not in script.lower() and "cable" not in script.lower() and "already" not in script
+    assert "My internet isn't working." in script
+
+
+def test_call_script_mentions_only_what_was_done():
+    turns = ["btn:internet", "btn:internet_down", "btn:wired_too_yes", "btn:cell_works_yes", "btn:neighbors_unknown",
+             "btn:light_internet", "btn:green", "btn:solid"]
+    session = Session(build_graph(llm=no_llm))
+    session.start()
+    for turn in turns:
+        view = session.send(turn)
+    said = []
+    while not view["done"]:  # "still not working" on every step until the outage step's provider jump
+        view = session.send("btn:no" if "no" in view["buttons"] else "btn:" + view["buttons"][0])
+        said += texts(view)
+    view = session.send("btn:spectrum") if not view["done"] else view
+    script = _script(said + texts(view))
+    assert "restarted the internet box" in script and "checked the cables" in script
+
+
+@pytest.mark.parametrize("bill, link", [("bill_phone", "AT&T support page"), ("bill_internet", "Xfinity support page")])
+def test_billing_asks_which_bill(bill, link):
+    session = Session(build_graph(llm=no_llm))
+    session.start()
+    session.send("btn:other")
+    view = session.send("btn:billing")
+    while view["buttons"] != ["bill_phone", "bill_internet"]:
+        view = session.send("btn:no")
+    view = session.send("btn:" + bill)
+    view = session.send("btn:att_wireless" if bill == "bill_phone" else "btn:xfinity")
+    assert view["status"] == "provider"
+    assert any(link in t for t in texts(view))
+
+
+def test_billing_with_a_known_carrier_skips_the_bill_question():
+    from signal_doctor.graph.state import initial_state
+
+    state = {**initial_state("en"), "playbook_id": "billing_account", "context": {"carrier": "tmobile"}}
+    cmd = nodes.make_nodes()["provider_handoff"](state)
+    links = [link["label"] for m in cmd.update["outbox"] if m["type"] == "links" for link in m["links"]]
+    assert cmd.update["status"] == "provider" and links == ["T-Mobile support page"]

@@ -46,7 +46,7 @@ steps:
     say: {en: "Some apps have a button to reconnect or re-pair a unit. If you see one, follow the app's steps.", es: "Algunas apps tienen un botón para volver a conectar o emparejar una unidad. Si lo ves, sigue los pasos de la app."}
     why: {en: "Re-pairing makes the unit join the main box fresh.", es: "Volver a emparejar hace que la unidad se una otra vez a la cajita principal."}
   - id: s7
-    label: {en: "talked about resetting the extender", es: "hablamos de restablecer el extensor"}
+    label: {en: "talked about resetting the extender", es: "hablé de restablecer el extensor"}
     say: {en: "The last step would be resetting the extender and setting it up again. Only do this with Billy's help.", es: "El último paso sería restablecer el extensor y configurarlo otra vez. Solo hazlo con la ayuda de Billy."}
     risk: high
     warning: {en: "Resetting an extender erases its setup, and it won't work until it's set up again. Text Billy before doing this.", es: "Restablecer un extensor borra su configuración, y no funcionará hasta que lo configures otra vez. Mándale un mensaje a Billy antes de hacer esto."}

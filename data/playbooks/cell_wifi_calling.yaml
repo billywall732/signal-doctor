@@ -32,7 +32,7 @@ steps:
       other: {en: "Look in your phone's call settings for Wi-Fi calling.", es: "Busca las llamadas por Wi-Fi en los ajustes de llamadas de tu teléfono."}
     why: {en: "Your phone company needs the 911 address before Wi-Fi calling works.", es: "Tu compañía de teléfono necesita la dirección del 911 antes de que las llamadas por Wi-Fi funcionen."}
   - id: s3
-    label: {en: "restarted the phone", es: "reiniciaste el teléfono"}
+    label: {en: "restarted the phone", es: "reinicié el teléfono"}
     say: {en: "Now restart {device}: turn it all the way off, wait 10 seconds, and turn it back on.", es: "Ahora reinicia {device}: apágalo por completo, espera 10 segundos y vuelve a encenderlo."}
     how:
       iphone: {en: "Hold the side button and either volume button, slide to turn off, then hold the side button to turn it on.", es: "Mantén presionado el botón lateral y cualquiera de los botones de volumen, desliza para apagar y luego mantén presionado el botón lateral para encenderlo."}
