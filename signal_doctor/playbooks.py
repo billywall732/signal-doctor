@@ -2,6 +2,7 @@
 
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -25,6 +26,20 @@ CHECK_VALUES = {
 CONDITION_VALUES = {**buttons.SLOTS, **CHECK_VALUES}
 SLOT_FOR_PLACEHOLDER = {"device": "device_os", "isp": "provider_isp", "carrier": "carrier", "thing": "thing"}
 LINKS = {f"{who}.{kind}" for who in ("isp", "carrier") for kind in ("outage", "coverage", "support")}
+
+
+# Step links (device-maker help pages): linked only, never fetched into the index.
+DEVICE_MAKER_HOSTS = ("apple.com", "support.google.com", "samsung.com")
+
+
+def _device_maker_url(url) -> bool:
+    if not isinstance(url, str):
+        return False
+    parts = urlsplit(url)
+    host = parts.hostname or ""
+    return parts.scheme == "https" and any(
+        host == h or (h != "support.google.com" and host.endswith("." + h)) for h in DEVICE_MAKER_HOSTS
+    )
 
 
 def load_yaml(path: Path) -> dict:
@@ -59,8 +74,9 @@ def _check_condition(cond, where: str, errors: list[str]) -> None:
 
 
 def step_texts(step: dict) -> list[str]:
-    """Every English string a step can show (say, label, why, warning, how)."""
+    """Every English string a step can show (say, label, why, warning, how, link labels)."""
     texts = [step[f]["en"] for f in TEXT_FIELDS if _text_ok(step.get(f))]
+    texts += [link["label"]["en"] for link in step.get("links") or [] if _text_ok(link.get("label"))]
     how = step.get("how") or {}
     if _text_ok(how):
         texts.append(how["en"])
@@ -117,6 +133,9 @@ def validate(pb: dict, playbook_ids: set[str], file_id: str | None = None) -> li
             errors.append(f"{where}: risk must be low or high")
         if step.get("risk") == "high" and not _text_ok(step.get("warning")):
             errors.append(f"{where}: risk: high needs a warning")
+        for link in step.get("links") or []:
+            if not (isinstance(link, dict) and _text_ok(link.get("label")) and _device_maker_url(link.get("url"))):
+                errors.append(f"{where}: links need a label and an https url on {', '.join(DEVICE_MAKER_HOSTS)}")
         if step.get("helper") not in (None, *HELPERS):
             errors.append(f"{where}: unknown helper {step.get('helper')!r}")
         if "only_if" in step:

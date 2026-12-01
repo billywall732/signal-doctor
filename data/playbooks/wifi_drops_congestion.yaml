@@ -17,7 +17,9 @@ intents:
     - "la conexión va y viene"
     - "en las tardes el wifi se pone malo"
     - "se me cortan las videollamadas"
-requires: [apartment, many_networks, evenings]
+requires: [scope, apartment, many_networks, evenings]
+triage:
+  - {when: {scope: one_device}, goto: "playbook:wifi_one_device"}
 steps:
   - id: s1
     label: {en: "restarted the internet box"}

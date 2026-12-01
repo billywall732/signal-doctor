@@ -1,5 +1,6 @@
-# Monthly check that every provider link still loads. Status codes only; no page content is saved.
+# Monthly check that every provider and device-maker link still loads. Status codes only; no page content is saved.
 # A failed run emails the repo owner (GitHub's default Actions notification).
+# 403 / 429 are warnings (sites often block datacenter IPs); 404, other 4xx/5xx and soft-404 pages fail.
 name: linkcheck
 
 on:
@@ -15,11 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check provider URLs
+      - name: Check provider and device-maker URLs
         run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
           fail=0
-          for url in $(grep -oE 'https://[^" ]+' data/providers.yaml | sort -u); do
+          for url in $(grep -ohE 'https://[^" ,}]+' data/providers.yaml data/playbooks/*.yaml | sort -u); do
             out=$(curl -sI -L -m 30 -A "$UA" -o /dev/null -w '%{http_code} %{url_effective}' "$url")
             code=${out%% *}
             # Some sites reject HEAD; retry with GET (body discarded).
@@ -29,7 +30,12 @@ jobs:
             fi
             final=${out#* }
             # Verizon serves its 404 page with status 200, so also fail on a redirect to a 404 page.
-            if [ "$code" -lt 200 ] || [ "$code" -ge 400 ] || echo "$final" | grep -qi '/404'; then
+            if echo "$final" | grep -qi '/404'; then
+              echo "::error::soft 404 ($code) $url -> $final"
+              fail=1
+            elif [ "$code" = "403" ] || [ "$code" = "429" ]; then
+              echo "::warning::$code (blocked or rate-limited, not a failure) $url"
+            elif [ "$code" -lt 200 ] || [ "$code" -ge 400 ]; then
               echo "::error::$code $url -> $final"
               fail=1
             else

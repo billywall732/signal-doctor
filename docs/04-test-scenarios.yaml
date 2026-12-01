@@ -72,7 +72,7 @@ scenarios:
   - id: T08
     title: Congestion in an apartment (EN)
     lang: en
-    turns: ["btn:wifi", "btn:wifi_drops", "btn:apartment_yes", "btn:many_networks_yes", "btn:evenings_yes"]
+    turns: ["btn:wifi", "btn:wifi_drops", "btn:all_devices", "btn:apartment_yes", "btn:many_networks_yes", "btn:evenings_yes"]
     expect: {playbook: wifi_drops_congestion, tools_called: [congestion_check], must_include: ["neighbor|5 ?GHz"]}
 
   - id: T09

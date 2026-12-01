@@ -116,6 +116,28 @@ def test_validator_catches_mistakes():
         assert expected in errors
 
 
+@pytest.mark.parametrize(
+    "url, ok",
+    [
+        ("https://support.apple.com/102480", True),
+        ("https://apple.com/support", True),
+        ("https://support.google.com/android/answer/9075847", True),
+        ("https://www.samsung.com/us/support/", True),
+        ("http://support.apple.com/102480", False),  # not https
+        ("https://apple.com.evil.example/x", False),
+        ("https://evilapple.com/x", False),
+        ("https://google.com/android", False),  # only support.google.com
+        ("https://xfinity.com/support", False),
+    ],
+)
+def test_step_links_only_device_makers(url, ok):
+    import copy
+
+    pb = copy.deepcopy(PLAYBOOKS["wifi_one_device"])
+    pb["steps"][0]["links"] = [{"label": {"en": "Guide"}, "url": url}]
+    assert (validate(pb, set(PLAYBOOKS)) == []) is ok
+
+
 # --- buttons ---------------------------------------------------------------
 
 

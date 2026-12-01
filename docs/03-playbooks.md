@@ -45,6 +45,8 @@ sources: [own, fcc:broadband-speed-guide]
 
 Conditions are structured, never strings to evaluate. `triage.when` / `only_if` keys are a context slot (`buttons.SLOTS`) or a check verdict (`near_box`, `scope_verdict`, `congestion`, `lights_next`, `speed`); targets are a step id, `playbook:<id>`, `provider`, `escalate` or `resolved`. Escalation is the default when the steps run out. `signal_doctor/playbooks.py` validates all of this.
 
+A step may also carry device-maker help links, shown as buttons and never fetched into the index: `links: [{label: {en, es}, url: "https://support.apple.com/102480"}]`. Only https URLs on apple.com, support.google.com or samsung.com are allowed; `.github/workflows/linkcheck.yml` checks them monthly with the provider links.
+
 Rules for every playbook: 5–9 steps, each one action, ≤ 2 short sentences, no jargon (say "Wi-Fi box", "internet box", "the light that looks like a globe"). Easiest and safest steps first. Every step that involves finding a setting or a button gets a `how` (per device where it differs: `how: {iphone: {en, es}, android: {en, es}, other: {en, es}}`). Use slots `{device}`, `{carrier}`, `{isp}`, `{thing}` instead of generic wording. Give action steps an optional `label: {en, es}` (a few words, past tense, e.g. "restarted the internet box"); the summary's "Tried:" line uses it and falls back to the step id. `translate_playbooks.py` drafts `label.es` along with `say`, `why`, `how` and `warning`. Follow the voice rules in 01-pushback-and-spec. **Never make a speed test the first step**: diagnose with what they can see, and offer the guided speed check only near the end, as optional. Never a password, address or account number.
 
 ---
