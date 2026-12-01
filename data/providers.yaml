@@ -1,0 +1,60 @@
+# Official provider pages: linked only, never fetched or scraped. Checked by hand 2026-12-01.
+# Rechecked monthly by .github/workflows/linkcheck.yml. Missing links fall back to the FCC Broadband Map.
+# kind: carrier (outage, coverage, support) | isp (outage, support)
+
+att_wireless:
+  name: AT&T
+  kind: carrier
+  outage: https://www.att.com/outages/
+  coverage: https://www.att.com/maps/wireless-coverage.html
+  support: https://www.att.com/support/
+
+verizon_wireless:
+  name: Verizon
+  kind: carrier
+  outage: https://www.verizon.com/support/check-network-status/
+  coverage: https://www.verizon.com/coverage-map/
+  support: https://www.verizon.com/support/
+
+tmobile:
+  name: T-Mobile
+  kind: carrier
+  outage: https://www.t-mobile.com/support/coverage/network-outages
+  coverage: https://www.t-mobile.com/coverage/coverage-map
+  support: https://www.t-mobile.com/support
+
+spectrum:
+  name: Spectrum
+  kind: isp
+  outage: https://www.spectrum.net/support/internet/troubleshooting-your-spectrum-services-after-outage
+  support: https://www.spectrum.net/support/category/internet
+
+att_internet:
+  name: AT&T Internet
+  kind: isp
+  outage: https://www.att.com/outages/
+  support: https://www.att.com/support/internet/
+
+xfinity:
+  name: Xfinity
+  kind: isp
+  outage: https://www.xfinity.com/support/statusmap
+  support: https://www.xfinity.com/support/
+
+verizon_fios:
+  name: Verizon Fios
+  kind: isp
+  outage: https://www.verizon.com/support/residential/service-outage
+  support: https://www.verizon.com/support/residential/home
+
+cox:
+  name: Cox (now Spectrum)
+  kind: isp
+  outage: https://www.cox.com/residential/support/outages.html
+  support: https://www.cox.com/residential/support/home.html
+
+tmobile_home:
+  name: T-Mobile Home Internet
+  kind: isp
+  outage: https://www.t-mobile.com/support/coverage/network-outages
+  support: https://www.t-mobile.com/support/home-internet

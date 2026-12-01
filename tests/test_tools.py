@@ -95,6 +95,20 @@ def test_provider_links(tmp_path):
     assert provider_links("Spectrum", "outage", tmp_path / "missing.yaml") == FCC_BROADBAND_MAP
 
 
+def test_real_providers_yaml():
+    import yaml
+
+    from signal_doctor.tools.providers import PROVIDERS_YAML
+
+    providers = yaml.safe_load(PROVIDERS_YAML.read_text(encoding="utf-8"))
+    assert set(providers) == {"att_wireless", "verizon_wireless", "tmobile", "spectrum", "att_internet",
+                              "xfinity", "verizon_fios", "cox", "tmobile_home"}
+    for pid, info in providers.items():
+        kinds = ["outage", "support"] + (["coverage"] if info["kind"] == "carrier" else [])
+        for kind in kinds:
+            assert provider_links(pid, kind) == info[kind] and info[kind].startswith("https://"), (pid, kind)
+
+
 PLAYBOOK = {
     "title": {"en": "Wi-Fi is slow on everything", "es": "El Wi-Fi está lento en todo"},
     "steps": [{"id": "s2", "label": {"en": "restarted the internet box", "es": "reiniciamos la cajita"}}],

@@ -1,0 +1,39 @@
+# Monthly check that every provider link still loads. Status codes only; no page content is saved.
+# A failed run emails the repo owner (GitHub's default Actions notification).
+name: linkcheck
+
+on:
+  schedule:
+    - cron: "0 15 1 * *"   # 1st of each month, 15:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check provider URLs
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          fail=0
+          for url in $(grep -oE 'https://[^" ]+' data/providers.yaml | sort -u); do
+            out=$(curl -sI -L -m 30 -A "$UA" -o /dev/null -w '%{http_code} %{url_effective}' "$url")
+            code=${out%% *}
+            # Some sites reject HEAD; retry with GET (body discarded).
+            if [ "$code" -lt 200 ] || [ "$code" -ge 400 ]; then
+              out=$(curl -s -L -m 30 -A "$UA" -o /dev/null -w '%{http_code} %{url_effective}' "$url")
+              code=${out%% *}
+            fi
+            final=${out#* }
+            # Verizon serves its 404 page with status 200, so also fail on a redirect to a 404 page.
+            if [ "$code" -lt 200 ] || [ "$code" -ge 400 ] || echo "$final" | grep -qi '/404'; then
+              echo "::error::$code $url -> $final"
+              fail=1
+            else
+              echo "ok $code $url"
+            fi
+          done
+          exit $fail
