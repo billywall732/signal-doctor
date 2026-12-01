@@ -37,6 +37,10 @@ class Session:
     def send(self, value: str) -> dict:
         return self._run(Command(resume=value))
 
+    def close(self) -> None:
+        """Forget this conversation (call when the chat ends or the tab closes)."""
+        self.graph.checkpointer.delete_thread(self.config["configurable"]["thread_id"])
+
     def _run(self, graph_input) -> dict:
         self.graph.invoke(graph_input, self.config)
         snapshot = self.graph.get_state(self.config)

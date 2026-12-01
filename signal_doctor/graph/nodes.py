@@ -58,6 +58,13 @@ _daily_lock = threading.Lock()
 _daily = {"day": None, "count": 0}
 
 
+def llm_available(state: dict) -> bool:
+    """Both caps have room (counts nothing)."""
+    with _daily_lock:
+        used_today = _daily["count"] if _daily["day"] == date.today() else 0
+    return state.get("llm_calls", 0) < SESSION_LLM_CAP and used_today < DAILY_LLM_CAP
+
+
 def take_llm_call(state: dict) -> bool:
     """True if one more LLM call fits the session cap (8) and the global daily cap; counts it daily."""
     if state.get("llm_calls", 0) >= SESSION_LLM_CAP:
@@ -210,7 +217,8 @@ def make_nodes(router: Callable | None = None, llm: Callable | None = None) -> d
     def dispatch(state):
         kind = state["pending"].get("kind")
         if state["button"] == buttons.START_OVER:
-            return Command(update=initial_state(state["lang"]), goto="start")
+            # Start over keeps the LLM count, so it can't reset the session cap.
+            return Command(update={**initial_state(state["lang"]), "llm_calls": state["llm_calls"]}, goto="start")
         if state["turns"] > MAX_TURNS:
             return Command(goto="escalate")
         if state["text"] is not None and kind != "speed_number":
@@ -254,8 +262,7 @@ def make_nodes(router: Callable | None = None, llm: Callable | None = None) -> d
             return wait_for(state["pending"], outbox=canned[0], tools_called=canned[1])
         if router is None:
             return wait_for(state["pending"], outbox=[msg(tx(SHARED["cap_reached"], lang))])
-        allow_llm = state["llm_calls"] < SESSION_LLM_CAP
-        result = router(state["text"], lang, allow_llm)
+        result = router(state["text"], lang, llm_available(state))
         update = {"tools_called": ["route_problem"]}
         if result.get("method") == "llm":
             update["llm_calls"] = state["llm_calls"] + 1 if take_llm_call(state) else SESSION_LLM_CAP

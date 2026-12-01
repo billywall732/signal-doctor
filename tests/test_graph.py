@@ -204,3 +204,47 @@ def test_every_playbook_runs_to_an_end(button, lang):
             assert not re.search(r"{\w+}", text), text  # every placeholder filled
     assert view["done"] or view["status"] == "resolved"
     assert view["status"] in ("escalated", "provider", "resolved")
+
+
+def test_start_over_keeps_the_llm_count():
+    session = Session(build_graph(llm=lambda *a: "ok"))
+    session.start()
+    session.send("btn:wifi")
+    session.send("btn:wifi_one_device")
+    for _ in range(nodes.SESSION_LLM_CAP):
+        session.send("what is this?")
+    session.send("btn:start_over")
+    session.send("btn:wifi")
+    session.send("btn:wifi_one_device")
+    assert texts(session.send("and now?")) == [nodes.SHARED["cap_reached"]["en"]]
+
+
+def test_router_is_told_when_no_llm_call_is_left():
+    seen = []
+
+    def router(text, lang, allow_llm):
+        seen.append(allow_llm)
+        return {"playbook_id": None, "method": "knn"}
+
+    nodes._daily.update(day=nodes.date.today(), count=nodes.DAILY_LLM_CAP)
+    play(["something odd"], router=router)
+    assert seen == [False]
+
+
+def test_close_forgets_the_conversation():
+    session = Session(build_graph(llm=no_llm))
+    session.start()
+    session.send("btn:wifi")
+    session.close()
+    assert session.graph.get_state(session.config).values == {}
+
+
+@pytest.mark.parametrize(
+    "answers, shown",
+    [(["apartment_yes", "many_networks_yes", "evenings_yes"], True), (["apartment_yes", "many_networks_no", "evenings_no"], False)],
+)
+def test_congestion_step_only_when_likely(answers, shown):
+    step_say = next(s for s in nodes.PLAYBOOKS["wifi_drops_congestion"]["steps"] if s["id"] == "s2")["say"]["en"]
+    turns = ["btn:wifi", "btn:wifi_drops", "btn:all_devices"] + ["btn:" + a for a in answers] + ["btn:no"]
+    view, said, _ = play(turns)
+    assert (step_say in said) is shown
