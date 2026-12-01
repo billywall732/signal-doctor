@@ -1,7 +1,7 @@
 id: restart
 area: internet
-title: {en: "Restart the internet box the safe way"}
-intro: {en: "Happy to walk you through a safe restart. It fixes a lot."}
+title: {en: "Restart the internet box the safe way", es: "Reinicia la cajita del internet de la manera segura"}
+intro: {en: "Happy to walk you through a safe restart. It fixes a lot.", es: "Con gusto te guío en un reinicio seguro. Arregla muchas cosas."}
 intents:
   en:
     - "how do I restart my router"
@@ -20,27 +20,27 @@ intents:
 requires: []
 steps:
   - id: s1
-    label: {en: "unplugged the internet box"}
-    say: {en: "Unplug the power cord from your internet box (both boxes, if you have two). Don't press the little pinhole button: that's a factory reset, not a restart."}
-    how: {en: "Follow each box's power cord to the wall or power strip and pull it out there."}
-    why: {en: "Pulling the power is the safe way. Never use the pinhole button: it erases your settings."}
+    label: {en: "unplugged the internet box", es: "desconecté la cajita del internet"}
+    say: {en: "Unplug the power cord from your internet box (both boxes, if you have two). Don't press the little pinhole button: that's a factory reset, not a restart.", es: "Desconecta el cable de corriente de tu cajita del internet (de las dos cajitas, si tienes dos). No presiones el botoncito del agujerito: eso es un restablecimiento de fábrica, no un reinicio."}
+    how: {en: "Follow each box's power cord to the wall or power strip and pull it out there.", es: "Sigue el cable de corriente de cada cajita hasta la pared o la regleta y sácalo ahí."}
+    why: {en: "Pulling the power is the safe way. Never use the pinhole button: it erases your settings.", es: "Desconectar la corriente es la forma segura. Nunca uses el botón del agujerito: borra tus ajustes."}
   - id: s2
-    label: {en: "waited 30 seconds"}
-    say: {en: "Now count to 30."}
-    why: {en: "This gives the box time to fully power down and clear its memory."}
+    label: {en: "waited 30 seconds", es: "esperé 30 segundos"}
+    say: {en: "Now count to 30.", es: "Ahora cuenta hasta 30."}
+    why: {en: "This gives the box time to fully power down and clear its memory.", es: "Esto le da tiempo a la cajita para apagarse por completo y limpiar su memoria."}
   - id: s3
-    label: {en: "plugged the modem back in"}
-    say: {en: "Plug the box the internet cable goes into back in first. Wait until its lights settle down, about 2 to 5 minutes."}
-    how: {en: "That's the box with the cable from the wall (round with a screw-on end, thin like a phone cord, or a thin fiber cable). Some lights will blink at first; that's normal."}
-    why: {en: "That box needs to reconnect to your company before the Wi-Fi box can use it."}
+    label: {en: "plugged the modem back in", es: "conecté otra vez el módem"}
+    say: {en: "Plug the box the internet cable goes into back in first. Wait until its lights settle down, about 2 to 5 minutes.", es: "Conecta primero otra vez la cajita a la que va el cable de internet. Espera hasta que sus luces se estabilicen, unos 2 a 5 minutos."}
+    how: {en: "That's the box with the cable from the wall (round with a screw-on end, thin like a phone cord, or a thin fiber cable). Some lights will blink at first; that's normal.", es: "Esa es la cajita con el cable de la pared (redondo con punta de rosca, delgado como cable de teléfono, o un cable delgado de fibra). Algunas luces parpadearán al principio; es normal."}
+    why: {en: "That box needs to reconnect to your company before the Wi-Fi box can use it.", es: "Esa cajita tiene que volver a conectarse con tu compañía de internet antes de que la cajita del Wi-Fi la pueda usar."}
   - id: s4
-    label: {en: "plugged the Wi-Fi box back in"}
-    say: {en: "If you have a second box (the Wi-Fi one), plug it back in now and wait 2 more minutes. If you only have one box, you're already done with this part."}
-    why: {en: "Starting them in order helps them find each other."}
+    label: {en: "plugged the Wi-Fi box back in", es: "conecté otra vez la cajita del Wi-Fi"}
+    say: {en: "If you have a second box (the Wi-Fi one), plug it back in now and wait 2 more minutes. If you only have one box, you're already done with this part.", es: "Si tienes una segunda cajita (la del Wi-Fi), conéctala otra vez ahora y espera 2 minutos más. Si solo tienes una cajita, ya terminaste esta parte."}
+    why: {en: "Starting them in order helps them find each other.", es: "Prenderlas en orden les ayuda a encontrarse entre ellas."}
   - id: s5
-    label: {en: "tested the internet"}
-    say: {en: "Now try a website or video on your phone. Is it working?"}
-    why: {en: "Let's make sure the restart did the trick."}
+    label: {en: "tested the internet", es: "probé el internet"}
+    say: {en: "Now try a website or video on your phone. Is it working?", es: "Ahora prueba una página o un video en tu teléfono. ¿Está funcionando?"}
+    why: {en: "Let's make sure the restart did the trick.", es: "Vamos a ver si el reinicio sí funcionó."}
 links: [isp.support]
 sources: [own]
-tip: {en: "Tip: restarting your internet box once a month keeps things running smoothly."}
+tip: {en: "Tip: restarting your internet box once a month keeps things running smoothly.", es: "Consejo: reiniciar tu cajita del internet una vez al mes ayuda a que todo funcione bien."}

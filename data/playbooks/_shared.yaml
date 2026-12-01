@@ -3,88 +3,93 @@
 
 greeting:
   en: "Hi! I'm Signal Doctor. I'll help you fix your Wi-Fi, internet or phone, one step at a time. What's going on?"
+  es: "¡Hola! Soy Signal Doctor. Te voy a ayudar a arreglar tu Wi-Fi, internet o teléfono, paso a paso. ¿Qué está pasando?"
 
 # Short reactions before the next step. Rotate; never the same one twice in a row.
 acknowledgments:
-  - {en: "Okay, got it."}
-  - {en: "Alright, thanks."}
-  - {en: "Okay, good to know."}
-  - {en: "Got it."}
-  - {en: "Thanks, that helps."}
+  - {en: "Okay, got it.", es: "Okay, entendido."}
+  - {en: "Alright, thanks.", es: "Va, gracias."}
+  - {en: "Okay, good to know.", es: "Okay, qué bueno saberlo."}
+  - {en: "Got it.", es: "Entendido."}
+  - {en: "Thanks, that helps.", es: "Gracias, eso ayuda."}
 
 # After "Still not working".
 not_fixed:
-  - {en: "No worries, that one doesn't always do it."}
-  - {en: "Okay, let's try something else."}
-  - {en: "Hmm, okay. Next idea."}
-  - {en: "That's alright, we've got more to try."}
+  - {en: "No worries, that one doesn't always do it.", es: "No pasa nada, esa no siempre funciona."}
+  - {en: "Okay, let's try something else.", es: "Okay, probemos otra cosa."}
+  - {en: "Hmm, okay. Next idea.", es: "Hmm, okay. Siguiente idea."}
+  - {en: "That's alright, we've got more to try.", es: "Está bien, todavía tenemos más por probar."}
 
 # After "I can't do this one".
 cant_do:
-  - {en: "That's okay, we'll skip it."}
-  - {en: "No problem, let's skip that one."}
-  - {en: "Totally fine, moving on."}
-  - {en: "That's alright, we'll try something else."}
+  - {en: "That's okay, we'll skip it.", es: "Está bien, la saltamos."}
+  - {en: "No problem, let's skip that one.", es: "No hay problema, saltemos esa."}
+  - {en: "Totally fine, moving on.", es: "Todo bien, seguimos."}
+  - {en: "That's alright, we'll try something else.", es: "Está bien, probamos otra cosa."}
 
 # One question per context slot (collect_context).
 slot_questions:
-  scope: {en: "Is it happening on everything, or just one phone or computer?"}
-  thing: {en: "What's acting slow?"}
-  device_os: {en: "What kind of phone or device is it?"}
-  provider_isp: {en: "Who's your internet company?"}
-  carrier: {en: "Who's your phone company?"}
-  wired_too: {en: "If you have a computer or TV plugged in with a cable, is that out too?"}
-  cell_works: {en: "On your phone, turn Wi-Fi off for a second. Does the internet work on cell data?"}
-  neighbors_down: {en: "Do you know if any neighbors with the same company are out too?"}
-  apartment: {en: "Do you live in an apartment, or somewhere with neighbors really close by?"}
-  many_networks: {en: "When you open the Wi-Fi list on your phone, do you see a lot of other networks, like 10 or more?"}
-  evenings: {en: "Is it worse in the evenings?"}
-  network_visible: {en: "When you open the Wi-Fi list on your phone, does your network's name show up?"}
-  router_lights: {en: "Are there any lights on your Wi-Fi box?"}
-  router_location: {en: "Where's your Wi-Fi box right now?"}
-  signal_where: {en: "Is it like this everywhere you go, or just in one place?"}
-  drop_where: {en: "Where do the calls drop the most?"}
-  text_who: {en: "Is it texts to everyone, or just to one person?"}
-  wired_device: {en: "Do you have a computer that can plug into the internet box with a cable?"}
+  scope: {en: "Is it happening on everything, or just one phone or computer?", es: "¿Pasa en todo, o solo en un teléfono o computadora?"}
+  thing: {en: "What's acting slow?", es: "¿Qué está lento?"}
+  device_os: {en: "What kind of phone or device is it?", es: "¿Qué tipo de teléfono o aparato es?"}
+  provider_isp: {en: "Who's your internet company?", es: "¿Quién es tu compañía de internet?"}
+  carrier: {en: "Who's your phone company?", es: "¿Quién es tu compañía de teléfono?"}
+  wired_too: {en: "If you have a computer or TV plugged in with a cable, is that out too?", es: "Si tienes una computadora o tele conectada con cable, ¿también está sin internet?"}
+  cell_works: {en: "On your phone, turn Wi-Fi off for a second. Does the internet work on cell data?", es: "En tu teléfono, apaga el Wi-Fi por un momento. ¿El internet funciona con datos del celular?"}
+  neighbors_down: {en: "Do you know if any neighbors with the same company are out too?", es: "¿Sabes si algunos vecinos con la misma compañía también están sin internet?"}
+  apartment: {en: "Do you live in an apartment, or somewhere with neighbors really close by?", es: "¿Vives en departamento, o en un lugar con vecinos muy cerca?"}
+  many_networks: {en: "When you open the Wi-Fi list on your phone, do you see a lot of other networks, like 10 or more?", es: "Cuando abres la lista de Wi-Fi en tu teléfono, ¿ves muchas otras redes, como 10 o más?"}
+  evenings: {en: "Is it worse in the evenings?", es: "¿Está peor en las noches?"}
+  network_visible: {en: "When you open the Wi-Fi list on your phone, does your network's name show up?", es: "Cuando abres la lista de Wi-Fi en tu teléfono, ¿aparece el nombre de tu red?"}
+  router_lights: {en: "Are there any lights on your Wi-Fi box?", es: "¿Hay alguna luz prendida en tu cajita del Wi-Fi?"}
+  router_location: {en: "Where's your Wi-Fi box right now?", es: "¿Dónde está tu cajita del Wi-Fi ahorita?"}
+  signal_where: {en: "Is it like this everywhere you go, or just in one place?", es: "¿Pasa lo mismo en todos lados, o solo en un lugar?"}
+  drop_where: {en: "Where do the calls drop the most?", es: "¿Dónde se caen más las llamadas?"}
+  text_who: {en: "Is it texts to everyone, or just to one person?", es: "¿Son los mensajes a todos, o solo a una persona?"}
+  wired_device: {en: "Do you have a computer that can plug into the internet box with a cable?", es: "¿Tienes una computadora que se pueda conectar a la cajita del internet con cable?"}
 
 # The lights picker (helper: lights). "restarted" is only asked when the light is blinking.
 lights_questions:
-  which: {en: "Which light looks wrong?"}
-  color: {en: "What color is it?"}
-  pattern: {en: "Is it solid or blinking?"}
-  restarted: {en: "Did you restart the box in the last few minutes?"}
+  which: {en: "Which light looks wrong?", es: "¿Qué luz se ve mal?"}
+  color: {en: "What color is it?", es: "¿De qué color es?"}
+  pattern: {en: "Is it solid or blinking?", es: "¿Está fija o parpadeando?"}
+  restarted: {en: "Did you restart the box in the last few minutes?", es: "¿Reiniciaste la cajita en los últimos minutos?"}
 
 # Where's the Wi-Fi box? (near_where on the near-box check)
 where_is_box:
   en: "The Wi-Fi box is usually where the internet cable comes into the house: in the living room, an office, or a closet. It has a few small lights on the front. Some homes have two boxes; the one with the antennas or the Wi-Fi name sticker is the Wi-Fi one."
+  es: "La cajita del Wi-Fi normalmente es donde entra el cable de internet a la casa: en la sala, una oficina o un clóset. Tiene unas lucecitas en el frente. Algunas casas tienen dos cajitas; la que tiene antenas o la etiqueta con el nombre del Wi-Fi es la del Wi-Fi."
 
 # Guided speed check (helper: speed_check_guided). Optional and last; the number only goes in Billy's summary.
 speed_check:
-  - {en: "Okay! Stand near your Wi-Fi box and open your web browser (Safari, Chrome, whatever you use)."}
-  - {en: "In the bar at the top, type fast.com and go."}
-  - {en: "A big number will start counting up. Wait until it stops moving, about 10 seconds."}
-  - {en: "Now type just that big number here."}
-speed_unclear: {en: "Hmm, I didn't catch a number. Just type the big number, like 45."}
+  - {en: "Okay! Stand near your Wi-Fi box and open your web browser (Safari, Chrome, whatever you use).", es: "¡Okay! Párate cerca de tu cajita del Wi-Fi y abre tu navegador (Safari, Chrome, el que uses)."}
+  - {en: "In the bar at the top, type fast.com and go.", es: "En la barra de arriba, escribe fast.com y dale enter."}
+  - {en: "A big number will start counting up. Wait until it stops moving, about 10 seconds.", es: "Va a empezar a subir un número grande. Espera hasta que deje de moverse, como 10 segundos."}
+  - {en: "Now type just that big number here.", es: "Ahora escribe solo ese número grande aquí."}
+speed_unclear: {en: "Hmm, I didn't catch a number. Just type the big number, like 45.", es: "Hmm, no alcancé a ver un número. Solo escribe el número grande, como 45."}
 speed_result:
-  very_slow: {en: "Thanks! That's very slow. I'll put it in the summary for Billy."}
-  slow: {en: "Thanks! That's on the slow side. I'll put it in the summary for Billy."}
-  ok: {en: "Thanks! That's an okay speed, so the problem may be somewhere else. I'll note it for Billy."}
-  good: {en: "Thanks! That's actually a good speed. I'll note it for Billy."}
+  very_slow: {en: "Thanks! That's very slow. I'll put it in the summary for Billy.", es: "¡Gracias! Está muy lento. Lo pongo en el resumen para Billy."}
+  slow: {en: "Thanks! That's on the slow side. I'll put it in the summary for Billy.", es: "¡Gracias! Está algo lento. Lo pongo en el resumen para Billy."}
+  ok: {en: "Thanks! That's an okay speed, so the problem may be somewhere else. I'll note it for Billy.", es: "¡Gracias! La velocidad está bien, así que el problema puede estar en otro lado. Lo anoto para Billy."}
+  good: {en: "Thanks! That's actually a good speed. I'll note it for Billy.", es: "¡Gracias! La velocidad está muy bien. Lo anoto para Billy."}
 
 # Safety gate for risk: high steps (the step's own warning is shown first).
-safety_gate: {en: "Please text Billy or call your company before you do this one. Want to skip it and make a summary for Billy instead?"}
+safety_gate: {en: "Please text Billy or call your company before you do this one. Want to skip it and make a summary for Billy instead?", es: "Por favor, escribe a Billy o llama a tu compañía antes de hacer esto. ¿Quieres saltarlo y hacer un resumen para Billy?"}
 factory_reset_request:
   en: "A factory reset erases all the settings, like your Wi-Fi name and password, and you could lose your internet until it's set up again. Please don't do it on your own: text Billy or call your company first."
+  es: "Restablecer de fábrica borra todos los ajustes, como el nombre y la contraseña de tu Wi-Fi, y podrías perder el internet hasta que se configure otra vez. Por favor, no lo hagas tú solo: primero escribe a Billy o llama a tu compañía."
 open_case:
   en: "That's not something I can help with: please don't open the case. It can break it for good or void the warranty. Let's try the safe fixes instead."
-off_topic: {en: "I can only help with Wi-Fi, home internet and phone problems. What's going on with those?"}
-no_need_to_share: {en: "No need to share that with me! I don't need passwords, addresses or account numbers to help."}
-cap_reached: {en: "I can't answer typed questions right now. Try the buttons, or copy the summary and text Billy."}
+  es: "Eso no lo puedo ayudar: por favor, no abras la cajita. Puede dañarse para siempre o anular la garantía. Mejor probemos los arreglos seguros."
+off_topic: {en: "I can only help with Wi-Fi, home internet and phone problems. What's going on with those?", es: "Solo puedo ayudar con problemas de Wi-Fi, internet de casa y teléfono. ¿Qué está pasando con eso?"}
+no_need_to_share: {en: "No need to share that with me! I don't need passwords, addresses or account numbers to help.", es: "¡No hace falta compartir eso conmigo! No necesito contraseñas, direcciones ni números de cuenta para ayudarte."}
+cap_reached: {en: "I can't answer typed questions right now. Try the buttons, or copy the summary and text Billy.", es: "Ahorita no puedo contestar preguntas escritas. Prueba con los botones, o copia el resumen y escríbele a Billy."}
 
-resolved: {en: "Nice, you fixed it! 🎉"}
-feedback: {en: "Was this helpful?"}
-provider_intro: {en: "This looks like something on your company's side, not anything in your home."}
-provider_fallback: {en: "I don't have a page for that company, but this FCC map shows who serves your area:"}
+resolved: {en: "Nice, you fixed it! 🎉", es: "¡Qué bien, lo arreglaste! 🎉"}
+feedback: {en: "Was this helpful?", es: "¿Te ayudó esto?"}
+provider_intro: {en: "This looks like something on your company's side, not anything in your home.", es: "Esto parece algo de tu compañía de internet, no algo de tu casa."}
+provider_fallback: {en: "I don't have a page for that company, but this FCC map shows who serves your area:", es: "No tengo una página para esa compañía, pero este mapa de la FCC muestra quién da servicio en tu zona:"}
 provider_call_script:
   en: "If you call them, you can say: \"My internet is out on all my devices. I already restarted the box and checked the cables.\""
-escalate: {en: "Okay, let's get Billy in on this. Here's a summary: tap Copy and paste it into your text with Billy."}
+  es: "Si les llamas, puedes decir: \"Mi internet no sirve en ninguno de mis aparatos. Ya reinicié la cajita y revisé los cables.\""
+escalate: {en: "Okay, let's get Billy in on this. Here's a summary: tap Copy and paste it into your text with Billy.", es: "Bueno, vamos a meter a Billy en esto. Aquí está el resumen: toca Copiar y pégalo en tu mensaje para Billy."}

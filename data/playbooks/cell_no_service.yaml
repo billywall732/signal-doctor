@@ -1,7 +1,7 @@
 id: cell_no_service
 area: cell
-title: {en: "No bars, No Service or SOS only"}
-intro: {en: "No service on your phone is stressful. Let's try the quick fixes."}
+title: {en: "No bars, No Service or SOS only", es: "Sin barras, Sin servicio o Solo SOS"}
+intro: {en: "No service on your phone is stressful. Let's try the quick fixes.", es: "Quedarse sin servicio en el teléfono es estresante. Probemos las soluciones rápidas."}
 intents:
   en:
     - "my phone says no service"
@@ -20,52 +20,52 @@ intents:
 requires: [signal_where, device_os]
 steps:
   - id: s1
-    label: {en: "turned airplane mode on and off"}
-    say: {en: "Let's start easy: turn on airplane mode, wait 15 seconds, then turn it off."}
+    label: {en: "turned airplane mode on and off", es: "encendiste y apagaste el modo avión"}
+    say: {en: "Let's start easy: turn on airplane mode, wait 15 seconds, then turn it off.", es: "Empecemos fácil: activa el modo avión, espera 15 segundos y luego desactívalo."}
     how:
-      iphone: {en: "Swipe down from the top right corner and tap the airplane. Wait 15 seconds and tap it again."}
-      android: {en: "Swipe down from the top of the screen and tap Airplane mode. Wait 15 seconds and tap it again."}
-      other: {en: "Look in Settings for Airplane mode, turn it on, wait 15 seconds, and turn it off."}
-    why: {en: "This makes the phone search for the nearest cell tower again."}
+      iphone: {en: "Swipe down from the top right corner and tap the airplane. Wait 15 seconds and tap it again.", es: "Desliza hacia abajo desde la esquina superior derecha y toca el avión. Espera 15 segundos y tócalo otra vez."}
+      android: {en: "Swipe down from the top of the screen and tap Airplane mode. Wait 15 seconds and tap it again.", es: "Desliza hacia abajo desde la parte de arriba de la pantalla y toca Modo avión. Espera 15 segundos y tócalo otra vez."}
+      other: {en: "Look in Settings for Airplane mode, turn it on, wait 15 seconds, and turn it off.", es: "Busca en Ajustes el modo avión, actívalo, espera 15 segundos y desactívalo."}
+    why: {en: "This makes the phone search for the nearest cell tower again.", es: "Esto hace que el teléfono vuelva a buscar la torre de celular más cercana."}
   - id: s2
-    label: {en: "restarted the phone"}
-    say: {en: "Now restart {device}: turn it all the way off, wait 10 seconds, and turn it back on."}
+    label: {en: "restarted the phone", es: "reiniciaste el teléfono"}
+    say: {en: "Now restart {device}: turn it all the way off, wait 10 seconds, and turn it back on.", es: "Ahora reinicia {device}: apágalo por completo, espera 10 segundos y vuelve a encenderlo."}
     how:
-      iphone: {en: "Hold the side button and either volume button until you see the slider, then slide to turn it off. Hold the side button again to turn it on."}
-      android: {en: "Hold the power button (on some phones, power and volume up together) and tap Restart."}
-      other: {en: "Hold the power button and choose Restart or Power off."}
-    why: {en: "A restart clears out glitches in the phone's connection."}
+      iphone: {en: "Hold the side button and either volume button until you see the slider, then slide to turn it off. Hold the side button again to turn it on.", es: "Mantén presionado el botón lateral y cualquiera de los botones de volumen hasta que veas el control deslizante, luego deslízalo para apagarlo. Mantén presionado el botón lateral otra vez para encenderlo."}
+      android: {en: "Hold the power button (on some phones, power and volume up together) and tap Restart.", es: "Mantén presionado el botón de encendido (en algunos teléfonos, encendido y subir volumen juntos) y toca Reiniciar."}
+      other: {en: "Hold the power button and choose Restart or Power off.", es: "Mantén presionado el botón de encendido y elige Reiniciar o Apagar."}
+    why: {en: "A restart clears out glitches in the phone's connection.", es: "Reiniciar borra los errores de la conexión del teléfono."}
   - id: s3
-    label: {en: "checked the phone company's outage page and coverage map"}
-    say: {en: "Let's check your phone company's outage page and coverage map. Use Wi-Fi to open them if you can."}
-    why: {en: "If there's an outage or a gap in coverage, there's nothing to fix on your phone."}
+    label: {en: "checked the phone company's outage page and coverage map", es: "revisé la página de fallas y el mapa de cobertura de la compañía de teléfono"}
+    say: {en: "Let's check your phone company's outage page and coverage map. Use Wi-Fi to open them if you can.", es: "Vamos a revisar la página de fallas y el mapa de cobertura de tu compañía de teléfono. Usa Wi-Fi para abrirlos si puedes."}
+    why: {en: "If there's an outage or a gap in coverage, there's nothing to fix on your phone.", es: "Si hay una falla o un hueco en la cobertura, no hay nada que arreglar en tu teléfono."}
   - id: s4
-    label: {en: "checked for a phone or carrier update"}
-    say: {en: "Check for a software update on {device}. Updates sometimes include new settings from your phone company."}
+    label: {en: "checked for a phone or carrier update", es: "revisé si había actualización del teléfono o de la compañía"}
+    say: {en: "Check for a software update on {device}. Updates sometimes include new settings from your phone company.", es: "Busca una actualización de software en {device}. A veces las actualizaciones traen nuevos ajustes de tu compañía de teléfono."}
     how:
-      iphone: {en: "Open Settings, tap General, tap Software Update. Also tap General, then About: if a 'Carrier Settings Update' pops up, tap Update."}
-      android: {en: "Open Settings, tap System (or Software update), then System update."}
-      other: {en: "Look in Settings for Update or Software update."}
-    why: {en: "Old phone company settings can stop the phone from connecting."}
+      iphone: {en: "Open Settings, tap General, tap Software Update. Also tap General, then About: if a 'Carrier Settings Update' pops up, tap Update.", es: "Abre Ajustes, toca General, toca Actualización de software. También toca General y luego Información: si aparece 'Actualización de configuración de operador', toca Actualizar."}
+      android: {en: "Open Settings, tap System (or Software update), then System update.", es: "Abre Ajustes, toca Sistema (o Actualización de software), luego toca Actualización del sistema."}
+      other: {en: "Look in Settings for Update or Software update.", es: "Busca en Ajustes Actualización o Actualización de software."}
+    why: {en: "Old phone company settings can stop the phone from connecting.", es: "Los ajustes viejos de la compañía de teléfono pueden impedir que el teléfono se conecte."}
   - id: s5
-    label: {en: "took the SIM card out and put it back"}
-    say: {en: "If your phone has a SIM card, pop out the little SIM tray on the side (only the tray, nothing else), wait a few seconds, and push it back in. If your phone uses an eSIM, don't delete it: skip this one."}
-    how: {en: "The SIM tray has a tiny hole next to it. Push the SIM tool (or a straightened paper clip) gently into the hole and the tray slides out."}
-    why: {en: "A SIM card that shifted a little can lose contact."}
+    label: {en: "took the SIM card out and put it back", es: "saqué la tarjeta SIM y la volví a poner"}
+    say: {en: "If your phone has a SIM card, pop out the little SIM tray on the side (only the tray, nothing else), wait a few seconds, and push it back in. If your phone uses an eSIM, don't delete it: skip this one.", es: "Si tu teléfono tiene tarjeta SIM, saca la bandejita de la SIM que está a un lado (solo la bandeja, nada más), espera unos segundos y vuelve a meterla. Si tu teléfono usa eSIM, no la borres: sáltate este paso."}
+    how: {en: "The SIM tray has a tiny hole next to it. Push the SIM tool (or a straightened paper clip) gently into the hole and the tray slides out.", es: "La bandeja de la SIM tiene un agujerito al lado. Empuja con cuidado la herramienta de la SIM (o un clip enderezado) en el agujero y la bandeja va a salir."}
+    why: {en: "A SIM card that shifted a little can lose contact.", es: "Una tarjeta SIM que se movió un poquito puede perder contacto."}
   - id: s6
     only_if: {signal_where: one_place}
-    label: {en: "turned on Wi-Fi calling for that spot"}
-    say: {en: "Since it's only in one place, Wi-Fi calling can cover you there."}
+    label: {en: "turned on Wi-Fi calling for that spot", es: "activé las llamadas por Wi-Fi para ese lugar"}
+    say: {en: "Since it's only in one place, Wi-Fi calling can cover you there.", es: "Como solo pasa en un lugar, las llamadas por Wi-Fi te pueden cubrir ahí."}
     how:
-      iphone: {en: "Open Settings, tap Phone (or Cellular), tap Wi-Fi Calling, and turn it on."}
-      android: {en: "Open the Phone app, tap the three dots, tap Settings, tap Calls (or Calling accounts), and turn on Wi-Fi calling."}
-      other: {en: "Look in your phone's call settings for Wi-Fi calling."}
-    why: {en: "Wi-Fi calling uses your internet when the cell signal can't reach you."}
+      iphone: {en: "Open Settings, tap Phone (or Cellular), tap Wi-Fi Calling, and turn it on.", es: "Abre Ajustes, toca Teléfono (o Celular), toca Llamadas por Wi-Fi y actívalo."}
+      android: {en: "Open the Phone app, tap the three dots, tap Settings, tap Calls (or Calling accounts), and turn on Wi-Fi calling.", es: "Abre la app Teléfono, toca los tres puntitos, toca Configuración, toca Llamadas (o Cuentas de llamadas) y activa las llamadas por Wi-Fi."}
+      other: {en: "Look in your phone's call settings for Wi-Fi calling.", es: "Busca las llamadas por Wi-Fi en los ajustes de llamadas de tu teléfono."}
+    why: {en: "Wi-Fi calling uses your internet when the cell signal can't reach you.", es: "Las llamadas por Wi-Fi usan tu internet cuando la señal del celular no te alcanza."}
   - id: s7
-    label: {en: "talked about resetting network settings"}
-    say: {en: "The last step would be 'Reset network settings'. Only do this with Billy's OK."}
+    label: {en: "talked about resetting network settings", es: "hablamos de restablecer la configuración de red"}
+    say: {en: "The last step would be 'Reset network settings'. Only do this with Billy's OK.", es: "El último paso sería 'Restablecer configuración de red'. Solo hazlo si Billy está de acuerdo."}
     risk: high
-    warning: {en: "Resetting network settings erases all your saved Wi-Fi passwords and Bluetooth connections. Text Billy or call your phone company first."}
+    warning: {en: "Resetting network settings erases all your saved Wi-Fi passwords and Bluetooth connections. Text Billy or call your phone company first.", es: "Restablecer la configuración de red borra todas tus contraseñas de Wi-Fi guardadas y las conexiones de Bluetooth. Primero escribe a Billy o llama a tu compañía de teléfono."}
 links: [carrier.outage, carrier.coverage, carrier.support]
 sources: [own, fcc:wireless-outages]
-tip: {en: "Tip: when you lose service, airplane mode on and off is the quickest thing to try."}
+tip: {en: "Tip: when you lose service, airplane mode on and off is the quickest thing to try.", es: "Consejo: cuando pierdas señal, prender y apagar el modo avión es lo más rápido para probar."}

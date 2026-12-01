@@ -1,7 +1,7 @@
 id: wifi_slow_all
 area: wifi
-title: {en: "Wi-Fi is slow on everything"}
-intro: {en: "Slow Wi-Fi is so annoying. Let's figure out what's going on."}
+title: {en: "Wi-Fi is slow on everything", es: "El Wi-Fi está lento en todo"}
+intro: {en: "Slow Wi-Fi is so annoying. Let's figure out what's going on.", es: "El Wi-Fi lento es tan molesto. Vamos a ver qué está pasando."}
 intents:
   en:
     - "wifi is slow"
@@ -23,56 +23,56 @@ triage:
   - {when: {scope: one_device}, goto: "playbook:wifi_one_device"}
 steps:
   - id: s1
-    say: {en: "Quick check first: take your phone into the same room as your Wi-Fi box and try {thing} again. Is it better in there?"}
+    say: {en: "Quick check first: take your phone into the same room as your Wi-Fi box and try {thing} again. Is it better in there?", es: "Primero una revisión rápida: lleva tu teléfono al mismo cuarto que la cajita del Wi-Fi y vuelve a intentar {thing}. ¿Ahí funciona mejor?"}
     helper: near_box
-    why: {en: "This tells us whether the internet itself is slow, or the Wi-Fi just isn't reaching where you are."}
+    why: {en: "This tells us whether the internet itself is slow, or the Wi-Fi just isn't reaching where you are.", es: "Esto nos dice si el internet en sí está lento, o si el Wi-Fi simplemente no llega a donde estás."}
   - id: s2
     only_if: {near_box: same}
-    label: {en: "restarted the internet box"}
-    say: {en: "Okay, so it's slow even right next to it. Time to give your internet box a fresh start: unplug its power cord, count to 30, and plug it back in."}
-    how: {en: "It's the box where the internet cable comes into the house. Follow its power cord to the wall or power strip and pull it out there. If you have two boxes, unplug both, then plug the one the internet cable goes into back in first. Give it a few minutes to come back."}
-    why: {en: "A restart clears out glitches that build up over time. It fixes a lot of slow internet."}
+    label: {en: "restarted the internet box", es: "reinicié la cajita del internet"}
+    say: {en: "Okay, so it's slow even right next to it. Time to give your internet box a fresh start: unplug its power cord, count to 30, and plug it back in.", es: "Bueno, entonces está lento hasta junto a ella. Es hora de darle un nuevo comienzo a tu cajita del internet: desconecta su cable de corriente, cuenta hasta 30 y conéctala otra vez."}
+    how: {en: "It's the box where the internet cable comes into the house. Follow its power cord to the wall or power strip and pull it out there. If you have two boxes, unplug both, then plug the one the internet cable goes into back in first. Give it a few minutes to come back.", es: "Es la cajita donde entra el cable de internet a la casa. Sigue su cable de corriente hasta la pared o la regleta y desconéctalo ahí. Si tienes dos cajitas, desconéctalas las dos, y luego conecta primero la que tiene el cable de internet. Dale unos minutos para que vuelva a funcionar."}
+    why: {en: "A restart clears out glitches that build up over time. It fixes a lot of slow internet.", es: "Reiniciar borra los errores que se acumulan con el tiempo. Arregla mucho el internet lento."}
     risk: low
   - id: s3
     only_if: {near_box: same}
-    label: {en: "paused big downloads and backups"}
-    say: {en: "Is anyone streaming or downloading something big right now? Pause game updates, big downloads and photo backups for a bit, then try {thing} again."}
+    label: {en: "paused big downloads and backups", es: "pausé las descargas grandes y los respaldos"}
+    say: {en: "Is anyone streaming or downloading something big right now? Pause game updates, big downloads and photo backups for a bit, then try {thing} again.", es: "¿Alguien está viendo algo en streaming o descargando algo grande ahorita? Pausa las actualizaciones de juegos, las descargas grandes y los respaldos de fotos por un rato, y luego vuelve a intentar {thing}."}
     how:
-      iphone: {en: "Photo backups: open Settings, tap your name, tap iCloud, tap Photos, and pause syncing for now."}
-      android: {en: "Photo backups: open Google Photos, tap your picture at the top right, and pause the backup for now."}
-      other: {en: "Look for anything saying 'downloading' or 'updating' on game consoles, computers or TVs, and pause it."}
-    why: {en: "One big download can use up most of your internet and slow down everyone else."}
+      iphone: {en: "Photo backups: open Settings, tap your name, tap iCloud, tap Photos, and pause syncing for now.", es: "Respaldos de fotos: abre Ajustes, toca tu nombre, toca iCloud, toca Fotos y pausa la sincronización por ahora."}
+      android: {en: "Photo backups: open Google Photos, tap your picture at the top right, and pause the backup for now.", es: "Respaldos de fotos: abre Google Photos, toca tu foto arriba a la derecha y pausa el respaldo por ahora."}
+      other: {en: "Look for anything saying 'downloading' or 'updating' on game consoles, computers or TVs, and pause it.", es: "Busca cualquier cosa que diga 'downloading' o 'updating' en consolas de juegos, computadoras o televisiones, y pausala."}
+    why: {en: "One big download can use up most of your internet and slow down everyone else.", es: "Una sola descarga grande puede usar casi todo tu internet y dejar lento a todos los demás."}
   - id: s4
     only_if: {near_box: better}
-    label: {en: "moved the Wi-Fi box up and out in the open"}
-    say: {en: "Good news: the internet itself is fine, the Wi-Fi just isn't reaching you. Try moving the Wi-Fi box up high and out in the open, like on a shelf, not in a cabinet or on the floor."}
-    how: {en: "Keep it plugged into the same cables; you only need a little slack. Higher and more central in the house is better. Keep it away from the microwave, fish tanks and big mirrors."}
-    why: {en: "Wi-Fi spreads out and down from the box, and walls, metal and water block it."}
+    label: {en: "moved the Wi-Fi box up and out in the open", es: "moví la cajita del Wi-Fi arriba y a la vista"}
+    say: {en: "Good news: the internet itself is fine, the Wi-Fi just isn't reaching you. Try moving the Wi-Fi box up high and out in the open, like on a shelf, not in a cabinet or on the floor.", es: "Buena noticia: el internet en sí está bien, el Wi-Fi simplemente no te está llegando. Trata de mover la cajita del Wi-Fi arriba, en un lugar despejado, como en un estante, no en un mueble cerrado ni en el piso."}
+    how: {en: "Keep it plugged into the same cables; you only need a little slack. Higher and more central in the house is better. Keep it away from the microwave, fish tanks and big mirrors.", es: "Déjala conectada con los mismos cables; solo necesitas un poquito de cable extra. Mientras más alta y en el centro de la casa, mejor. Mantenla lejos del microondas, de peceras y de espejos grandes."}
+    why: {en: "Wi-Fi spreads out and down from the box, and walls, metal and water block it.", es: "El Wi-Fi se extiende hacia afuera y hacia abajo desde la cajita, y las paredes, el metal y el agua lo bloquean."}
   - id: s5
     only_if: {near_box: better}
-    label: {en: "tried the 5 GHz network near the box"}
-    say: {en: "If you see two Wi-Fi names, like one ending in 5G or 5GHz, use that one when you're close to the box, and the other one when you're far away."}
+    label: {en: "tried the 5 GHz network near the box", es: "probé la red de 5 GHz cerca de la cajita"}
+    say: {en: "If you see two Wi-Fi names, like one ending in 5G or 5GHz, use that one when you're close to the box, and the other one when you're far away.", es: "Si ves dos nombres de Wi-Fi, como uno que termina en 5G o 5GHz, usa ese cuando estés cerca de la cajita, y el otro cuando estés lejos."}
     how:
-      iphone: {en: "Open Settings, tap Wi-Fi, and look for a second name with 5G or 5GHz in it. Tap it to join. The password is usually the same as your normal Wi-Fi."}
-      android: {en: "Open Settings, tap Network & internet (or Connections), tap Wi-Fi, and look for a second name with 5G or 5GHz in it. Tap it to join."}
-      other: {en: "Open the Wi-Fi settings and look for a second network name with 5G or 5GHz in it."}
-    why: {en: "The 5 GHz one is faster up close but doesn't reach as far through walls."}
+      iphone: {en: "Open Settings, tap Wi-Fi, and look for a second name with 5G or 5GHz in it. Tap it to join. The password is usually the same as your normal Wi-Fi.", es: "Abre Ajustes, toca Wi-Fi y busca un segundo nombre con 5G o 5GHz. Tócalo para conectarte. La contraseña normalmente es la misma que tu Wi-Fi de siempre."}
+      android: {en: "Open Settings, tap Network & internet (or Connections), tap Wi-Fi, and look for a second name with 5G or 5GHz in it. Tap it to join.", es: "Abre Ajustes, toca Red e internet (o Conexiones), toca Wi-Fi y busca un segundo nombre con 5G o 5GHz. Tócalo para conectarte."}
+      other: {en: "Open the Wi-Fi settings and look for a second network name with 5G or 5GHz in it.", es: "Abre los ajustes de Wi-Fi y busca un segundo nombre de red con 5G o 5GHz."}
+    why: {en: "The 5 GHz one is faster up close but doesn't reach as far through walls.", es: "La de 5 GHz es más rápida de cerca, pero no llega tan lejos a través de las paredes."}
   - id: s6
-    label: {en: "turned off Wi-Fi on devices not in use"}
-    say: {en: "Let's lighten the load: turn off Wi-Fi on tablets, old phones and TVs nobody's using right now, then try {thing} again."}
-    why: {en: "Every connected device takes a little of the Wi-Fi's attention, even when it's just sitting there."}
+    label: {en: "turned off Wi-Fi on devices not in use", es: "apagaron el Wi-Fi de los aparatos que no se usan"}
+    say: {en: "Let's lighten the load: turn off Wi-Fi on tablets, old phones and TVs nobody's using right now, then try {thing} again.", es: "Vamos a aligerar la carga: apaga el Wi-Fi en tabletas, teléfonos viejos y televisiones que nadie esté usando ahorita, y luego vuelve a intentar {thing}."}
+    why: {en: "Every connected device takes a little of the Wi-Fi's attention, even when it's just sitting there.", es: "Cada dispositivo conectado le quita un poquito de atención al Wi-Fi, aunque solo esté ahí sentado."}
   - id: s7
-    label: {en: "restarted the phone or TV that's slow"}
-    say: {en: "Now restart the phone, TV or computer you're using: turn it all the way off, wait 10 seconds, and turn it back on."}
+    label: {en: "restarted the phone or TV that's slow", es: "reinicié el teléfono o la tele que estaba lenta"}
+    say: {en: "Now restart the phone, TV or computer you're using: turn it all the way off, wait 10 seconds, and turn it back on.", es: "Ahora reinicia el teléfono, la tele o la computadora que estás usando: apágala por completo, espera 10 segundos y vuelve a encenderla."}
     how:
-      iphone: {en: "Hold the side button and either volume button until you see the slider, then slide to turn it off. Hold the side button again to turn it back on."}
-      android: {en: "Hold the power button (on some phones, power and volume up together) and tap Restart."}
-      other: {en: "For a TV, unplug it from the wall for 10 seconds. For a computer, use Restart from the menu."}
-    why: {en: "Phones and TVs can get stuck on a slow connection until they reconnect fresh."}
+      iphone: {en: "Hold the side button and either volume button until you see the slider, then slide to turn it off. Hold the side button again to turn it back on.", es: "Mantén presionado el botón lateral y cualquiera de los botones de volumen hasta que veas el control deslizante, luego desliza para apagar. Mantén presionado el botón lateral otra vez para encenderlo."}
+      android: {en: "Hold the power button (on some phones, power and volume up together) and tap Restart.", es: "Mantén presionado el botón de encendido (en algunos teléfonos, encendido y subir volumen juntos) y toca Reiniciar."}
+      other: {en: "For a TV, unplug it from the wall for 10 seconds. For a computer, use Restart from the menu.", es: "En una tele, desconéctala de la pared por 10 segundos. En una computadora, usa Reiniciar del menú."}
+    why: {en: "Phones and TVs can get stuck on a slow connection until they reconnect fresh.", es: "Los teléfonos y las televisiones pueden quedarse pegados en una conexión lenta hasta que se vuelvan a conectar de nuevo."}
   - id: s8
-    say: {en: "One more thing, and it's totally optional: want to check your internet speed? Takes 30 seconds, and I'll walk you through it."}
+    say: {en: "One more thing, and it's totally optional: want to check your internet speed? Takes 30 seconds, and I'll walk you through it.", es: "Una cosa más, y es totalmente opcional: ¿quieres revisar la velocidad de tu internet? Toma 30 segundos, y te guío paso a paso."}
     helper: speed_check_guided
-    why: {en: "The number helps Billy see how slow it really is."}
+    why: {en: "The number helps Billy see how slow it really is.", es: "El número le ayuda a Billy a ver qué tan lento está en realidad."}
 links: [isp.outage, isp.support]
 sources: [own, fcc:broadband-speed-guide]
-tip: {en: "Tip: restarting your internet box once a month keeps things running smoothly."}
+tip: {en: "Tip: restarting your internet box once a month keeps things running smoothly.", es: "Consejo: reiniciar tu cajita del internet una vez al mes ayuda a que todo funcione bien."}

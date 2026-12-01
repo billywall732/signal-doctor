@@ -1,7 +1,7 @@
 id: cell_home_signal
 area: cell
-title: {en: "Bad cell signal at home"}
-intro: {en: "Bad signal at home is really common. There are some good ways around it."}
+title: {en: "Bad cell signal at home", es: "Mala señal del celular en casa"}
+intro: {en: "Bad signal at home is really common. There are some good ways around it.", es: "La mala señal en casa es muy común. Hay algunas buenas formas de solucionarlo."}
 intents:
   en:
     - "no signal inside my house"
@@ -20,30 +20,30 @@ intents:
 requires: []
 steps:
   - id: s1
-    label: {en: "checked the coverage map for home"}
-    say: {en: "Let's check your phone company's coverage map for your home. You put your address in on their site, not here."}
-    why: {en: "The map shows whether your home is in a weak spot."}
+    label: {en: "checked the coverage map for home", es: "revisaste el mapa de cobertura de tu casa"}
+    say: {en: "Let's check your phone company's coverage map for your home. You put your address in on their site, not here.", es: "Revisemos el mapa de cobertura de tu compañía de teléfono para tu casa. Pon tu dirección en su sitio, no aquí."}
+    why: {en: "The map shows whether your home is in a weak spot.", es: "El mapa muestra si tu casa está en una zona con señal débil."}
   - id: s2
-    label: {en: "turned on Wi-Fi calling"}
-    say: {en: "The best fix at home is Wi-Fi calling: your calls and texts go over your home internet when the signal is weak."}
+    label: {en: "turned on Wi-Fi calling", es: "activé las llamadas por Wi-Fi"}
+    say: {en: "The best fix at home is Wi-Fi calling: your calls and texts go over your home internet when the signal is weak.", es: "La mejor solución en casa son las llamadas por Wi-Fi: tus llamadas y mensajes pasan por el internet de tu casa cuando la señal está débil."}
     how:
-      iphone: {en: "Open Settings, tap Phone (or Cellular), tap Wi-Fi Calling, and turn it on. If it asks for an emergency address, that's for 911 and goes to your phone company, not to me."}
-      android: {en: "Open the Phone app, tap the three dots, tap Settings, tap Calls (or Calling accounts), and turn on Wi-Fi calling."}
-      other: {en: "Look in your phone's call settings for Wi-Fi calling."}
-    why: {en: "It works anywhere you have Wi-Fi, even where cell signal can't reach."}
+      iphone: {en: "Open Settings, tap Phone (or Cellular), tap Wi-Fi Calling, and turn it on. If it asks for an emergency address, that's for 911 and goes to your phone company, not to me.", es: "Abre Ajustes, toca Teléfono (o Celular), toca Llamadas por Wi-Fi y actívalo. Si pide una dirección de emergencia, es para el 911 y va a tu compañía de teléfono, no a mí."}
+      android: {en: "Open the Phone app, tap the three dots, tap Settings, tap Calls (or Calling accounts), and turn on Wi-Fi calling.", es: "Abre la app Teléfono, toca los tres puntitos, toca Configuración, toca Llamadas (o Cuentas de llamadas) y activa las llamadas por Wi-Fi."}
+      other: {en: "Look in your phone's call settings for Wi-Fi calling.", es: "Busca las llamadas por Wi-Fi en los ajustes de llamadas de tu teléfono."}
+    why: {en: "It works anywhere you have Wi-Fi, even where cell signal can't reach.", es: "Funciona en cualquier lugar donde haya Wi-Fi, incluso donde la señal del celular no llega."}
   - id: s3
-    label: {en: "tried near a window"}
-    say: {en: "For now, try calling from near a window or on the top floor."}
-    why: {en: "Signal comes in best through windows and higher up."}
+    label: {en: "tried near a window", es: "probaste cerca de una ventana"}
+    say: {en: "For now, try calling from near a window or on the top floor.", es: "Por ahora, intenta llamar cerca de una ventana o en el piso de arriba."}
+    why: {en: "Signal comes in best through windows and higher up.", es: "La señal entra mejor por las ventanas y en los pisos más altos."}
   - id: s4
-    label: {en: "checked for a spot with better signal"}
-    say: {en: "Walk around the house and watch the bars: is there a spot that does better?"}
-    why: {en: "Metal roofs, basements and thick walls block signal, so one spot is often better. Knowing it helps right away and helps Billy later."}
+    label: {en: "checked for a spot with better signal", es: "revisaste si hay un lugar con mejor señal"}
+    say: {en: "Walk around the house and watch the bars: is there a spot that does better?", es: "Camina por la casa y fíjate en las barritas: ¿hay algún lugar donde se vean mejor?"}
+    why: {en: "Metal roofs, basements and thick walls block signal, so one spot is often better. Knowing it helps right away and helps Billy later.", es: "Los techos de metal, los sótanos y las paredes gruesas bloquean la señal, así que un lugar suele ser mejor. Saberlo te ayuda al momento y le ayuda a Billy después."}
   - id: s5
-    label: {en: "asked about a signal booster"}
-    say: {en: "Some phone companies offer a signal booster or network extender for homes with weak signal. Ask them about it on their support page."}
+    label: {en: "asked about a signal booster", es: "preguntaste por un amplificador de señal"}
+    say: {en: "Some phone companies offer a signal booster or network extender for homes with weak signal. Ask them about it on their support page.", es: "Algunas compañías de teléfono ofrecen un amplificador de señal o un extensor de red para casas con señal débil. Pregúntales sobre eso en su página de soporte."}
     on: {no: provider}
-    why: {en: "A booster can bring full bars into the house."}
+    why: {en: "A booster can bring full bars into the house.", es: "Un amplificador puede traer barras completas a la casa."}
 links: [carrier.coverage, carrier.support]
 sources: [own]
-tip: {en: "Tip: keep Wi-Fi calling on at home; it only kicks in when the cell signal is weak."}
+tip: {en: "Tip: keep Wi-Fi calling on at home; it only kicks in when the cell signal is weak.", es: "Consejo: deja activadas las llamadas por Wi-Fi en casa; solo se activan cuando la señal del celular está débil."}

@@ -1,7 +1,7 @@
 id: cell_dropped_calls
 area: cell
-title: {en: "Calls keep dropping"}
-intro: {en: "Dropped calls are so annoying, especially mid-sentence. Let's see what helps."}
+title: {en: "Calls keep dropping", es: "Las llamadas se siguen cortando"}
+intro: {en: "Dropped calls are so annoying, especially mid-sentence. Let's see what helps.", es: "Las llamadas cortadas son muy molestas, sobre todo a la mitad de una frase. Veamos qué ayuda."}
 intents:
   en:
     - "my calls keep dropping"
@@ -21,51 +21,51 @@ requires: [drop_where, device_os]
 steps:
   - id: s1
     only_if: {drop_where: at_home}
-    label: {en: "turned on Wi-Fi calling"}
-    say: {en: "Since it's at home, let's turn on Wi-Fi calling. Your calls will go over your home internet when the cell signal is weak."}
+    label: {en: "turned on Wi-Fi calling", es: "activé las llamadas por Wi-Fi"}
+    say: {en: "Since it's at home, let's turn on Wi-Fi calling. Your calls will go over your home internet when the cell signal is weak.", es: "Como estás en casa, activemos las llamadas por Wi-Fi. Tus llamadas irán por el internet de tu casa cuando la señal del celular esté débil."}
     how:
-      iphone: {en: "Open Settings, tap Phone (or Cellular), tap Wi-Fi Calling, and turn it on. If it asks for an emergency address, that's for 911 and goes to your phone company, not to me."}
-      android: {en: "Open the Phone app, tap the three dots, tap Settings, tap Calls (or Calling accounts), and turn on Wi-Fi calling."}
-      other: {en: "Look in your phone's call settings for Wi-Fi calling."}
-    why: {en: "Homes often block cell signal, but your Wi-Fi is right there."}
+      iphone: {en: "Open Settings, tap Phone (or Cellular), tap Wi-Fi Calling, and turn it on. If it asks for an emergency address, that's for 911 and goes to your phone company, not to me.", es: "Abre Ajustes, toca Teléfono (o Celular), toca Llamadas por Wi-Fi y actívalo. Si pide una dirección de emergencia, es para el 911 y va a tu compañía de teléfono, no a mí."}
+      android: {en: "Open the Phone app, tap the three dots, tap Settings, tap Calls (or Calling accounts), and turn on Wi-Fi calling.", es: "Abre la app Teléfono, toca los tres puntitos, toca Configuración, toca Llamadas (o Cuentas de llamadas) y activa las llamadas por Wi-Fi."}
+      other: {en: "Look in your phone's call settings for Wi-Fi calling.", es: "Busca las llamadas por Wi-Fi en los ajustes de llamadas de tu teléfono."}
+    why: {en: "Homes often block cell signal, but your Wi-Fi is right there.", es: "Las casas muchas veces bloquean la señal del celular, pero tu Wi-Fi sí está ahí."}
   - id: s2
     only_if: {drop_where: [in_car, one_spot, everywhere]}
-    label: {en: "checked the coverage map"}
-    say: {en: "Let's check your phone company's coverage map for the places where calls drop."}
-    why: {en: "Some roads and spots just have weak coverage, and the map shows it."}
+    label: {en: "checked the coverage map", es: "revisé el mapa de cobertura"}
+    say: {en: "Let's check your phone company's coverage map for the places where calls drop.", es: "Revisemos el mapa de cobertura de tu compañía de teléfono para los lugares donde se cortan las llamadas."}
+    why: {en: "Some roads and spots just have weak coverage, and the map shows it.", es: "Algunas calles y lugares simplemente tienen cobertura débil, y el mapa lo muestra."}
   - id: s3
-    label: {en: "checked for a software update"}
-    say: {en: "Check if {device} has a software update waiting, and install it."}
+    label: {en: "checked for a software update", es: "revisé si había una actualización de software"}
+    say: {en: "Check if {device} has a software update waiting, and install it.", es: "Revisa si {device} tiene una actualización de software pendiente, e instálala."}
     how:
-      iphone: {en: "Open Settings, tap General, tap Software Update. Plug in the charger first."}
-      android: {en: "Open Settings, tap System (or Software update), then System update."}
-      other: {en: "Look in Settings for Update or Software update."}
-    why: {en: "Updates often fix call problems."}
+      iphone: {en: "Open Settings, tap General, tap Software Update. Plug in the charger first.", es: "Abre Ajustes, toca General, toca Actualización de software. Conecta primero el cargador."}
+      android: {en: "Open Settings, tap System (or Software update), then System update.", es: "Abre Ajustes, toca Sistema (o Actualización de software), luego toca Actualización del sistema."}
+      other: {en: "Look in Settings for Update or Software update.", es: "Busca en Ajustes Actualización o Actualización de software."}
+    why: {en: "Updates often fix call problems.", es: "Las actualizaciones muchas veces arreglan problemas de llamadas."}
   - id: s4
-    label: {en: "restarted the phone"}
-    say: {en: "Now restart {device}: turn it all the way off, wait 10 seconds, and turn it back on."}
+    label: {en: "restarted the phone", es: "reiniciaste el teléfono"}
+    say: {en: "Now restart {device}: turn it all the way off, wait 10 seconds, and turn it back on.", es: "Ahora reinicia {device}: apágalo por completo, espera 10 segundos y vuelve a encenderlo."}
     how:
-      iphone: {en: "Hold the side button and either volume button, slide to turn off, then hold the side button to turn it on."}
-      android: {en: "Hold the power button (or power and volume up) and tap Restart."}
-      other: {en: "Hold the power button and choose Restart."}
-    why: {en: "A restart clears out glitches in the phone's connection."}
+      iphone: {en: "Hold the side button and either volume button, slide to turn off, then hold the side button to turn it on.", es: "Mantén presionado el botón lateral y cualquiera de los botones de volumen, desliza para apagar y luego mantén presionado el botón lateral para encenderlo."}
+      android: {en: "Hold the power button (or power and volume up) and tap Restart.", es: "Mantén presionado el botón de encendido (o encendido y subir volumen) y toca Reiniciar."}
+      other: {en: "Hold the power button and choose Restart.", es: "Mantén presionado el botón de encendido y elige Reiniciar."}
+    why: {en: "A restart clears out glitches in the phone's connection.", es: "Reiniciar borra los errores de la conexión del teléfono."}
   - id: s5
-    label: {en: "tried without the phone case"}
-    say: {en: "If your phone case is thick or has metal in it, take it off for a day and see if calls do better."}
-    why: {en: "Metal and thick cases can block a bit of the signal."}
+    label: {en: "tried without the phone case", es: "probaste sin la funda del teléfono"}
+    say: {en: "If your phone case is thick or has metal in it, take it off for a day and see if calls do better.", es: "Si tu funda del teléfono es gruesa o tiene metal, quítala por un día y mira si las llamadas funcionan mejor."}
+    why: {en: "Metal and thick cases can block a bit of the signal.", es: "Las fundas de metal o gruesas pueden bloquear un poco la señal."}
   - id: s6
-    label: {en: "checked the phone's network mode"}
-    say: {en: "Check that your phone is set to use the newest network (5G or LTE), not an older one."}
+    label: {en: "checked the phone's network mode", es: "revisaste el modo de red del teléfono"}
+    say: {en: "Check that your phone is set to use the newest network (5G or LTE), not an older one.", es: "Revisa que tu teléfono esté configurado para usar la red más nueva (5G o LTE), no una más vieja."}
     how:
-      iphone: {en: "Open Settings, tap Cellular, tap Cellular Data Options, tap Voice & Data, and pick 5G Auto or LTE."}
-      android: {en: "Open Settings, tap Network & internet (or Connections), tap Mobile network, and set Preferred network type to the top 5G or LTE option."}
-      other: {en: "Look in the mobile network settings for Preferred network type."}
-    why: {en: "An older network setting can drop calls more often."}
+      iphone: {en: "Open Settings, tap Cellular, tap Cellular Data Options, tap Voice & Data, and pick 5G Auto or LTE.", es: "Abre Ajustes, toca Celular, toca Opciones de datos celulares, toca Voz y datos, y elige 5G Auto o LTE."}
+      android: {en: "Open Settings, tap Network & internet (or Connections), tap Mobile network, and set Preferred network type to the top 5G or LTE option.", es: "Abre Configuración, toca Red e internet (o Conexiones), toca Red móvil, y pon Tipo de red preferido en la opción 5G o LTE de arriba."}
+      other: {en: "Look in the mobile network settings for Preferred network type.", es: "Busca Tipo de red preferido en los ajustes de red móvil."}
+    why: {en: "An older network setting can drop calls more often.", es: "Una configuración de red más vieja puede hacer que las llamadas se corten más seguido."}
   - id: s7
     only_if: {drop_where: everywhere}
-    say: {en: "If calls drop everywhere, it could be the phone itself or the account. Your phone company can check both."}
+    say: {en: "If calls drop everywhere, it could be the phone itself or the account. Your phone company can check both.", es: "Si las llamadas se cortan en todos lados, puede ser el teléfono o la cuenta. Tu compañía de teléfono puede revisar las dos cosas."}
     on: {no: provider}
-    why: {en: "They can see things on their end that we can't from here."}
+    why: {en: "They can see things on their end that we can't from here.", es: "Ellos pueden ver cosas de su lado que nosotros no podemos ver desde aquí."}
 links: [carrier.coverage, carrier.support]
 sources: [own]
-tip: {en: "Tip: keep Wi-Fi calling on at home; it only kicks in when the cell signal is weak."}
+tip: {en: "Tip: keep Wi-Fi calling on at home; it only kicks in when the cell signal is weak.", es: "Consejo: deja activadas las llamadas por Wi-Fi en casa; solo se activan cuando la señal del celular está débil."}

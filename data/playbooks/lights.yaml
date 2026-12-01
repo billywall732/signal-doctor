@@ -1,7 +1,7 @@
 id: lights
 area: internet
-title: {en: "The lights on the box look wrong"}
-intro: {en: "Those little lights tell us a lot. Let's see what yours are saying."}
+title: {en: "The lights on the box look wrong", es: "Las luces de la cajita se ven raras"}
+intro: {en: "Those little lights tell us a lot. Let's see what yours are saying.", es: "Esas lucecitas nos dicen mucho. Vamos a ver qué están diciendo las tuyas."}
 intents:
   en:
     - "the light on my modem is red"
@@ -20,28 +20,28 @@ intents:
 requires: []
 steps:
   - id: s1
-    say: {en: "Tell me about the light that looks wrong."}
+    say: {en: "Tell me about the light that looks wrong.", es: "Cuéntame sobre la luz que se ve rara."}
     helper: lights
     on: {provider: provider}
-    why: {en: "Each light has a job, so which one it is matters."}
+    why: {en: "Each light has a job, so which one it is matters.", es: "Cada luz tiene su trabajo, así que importa cuál es."}
   - id: s2
-    label: {en: "checked the power cord and outlet"}
-    say: {en: "Let's make sure the box has steady power: check that the power cord is pushed in at both ends and the outlet works."}
-    how: {en: "Follow the cord from the box to the wall or power strip. Make sure a power strip is switched on. Plug a lamp or charger into the outlet to test it."}
-    why: {en: "Low or missing power makes lights act strange."}
+    label: {en: "checked the power cord and outlet", es: "revisé el cable de corriente y el contacto"}
+    say: {en: "Let's make sure the box has steady power: check that the power cord is pushed in at both ends and the outlet works.", es: "Vamos a asegurarnos de que la cajita tenga corriente estable: revisa que el cable de corriente esté bien metido en los dos extremos y que el contacto funcione."}
+    how: {en: "Follow the cord from the box to the wall or power strip. Make sure a power strip is switched on. Plug a lamp or charger into the outlet to test it.", es: "Sigue el cable desde la cajita hasta la pared o la regleta. Asegúrate de que la regleta esté prendida. Conecta una lámpara o un cargador en el contacto para probarlo."}
+    why: {en: "Low or missing power makes lights act strange.", es: "Si la corriente está baja o no llega, las luces se portan raro."}
   - id: s3
-    label: {en: "waited 5 minutes after a restart"}
-    say: {en: "If you restarted the box recently, wait a full 5 minutes. Blinking while it starts up is normal."}
-    why: {en: "The box goes through a few stages when it starts, and the lights change along the way."}
+    label: {en: "waited 5 minutes after a restart", es: "esperé 5 minutos después de reiniciar"}
+    say: {en: "If you restarted the box recently, wait a full 5 minutes. Blinking while it starts up is normal.", es: "Si reiniciaste la cajita hace poco, espera un rato completo de 5 minutos. Que parpadee mientras arranca es normal."}
+    why: {en: "The box goes through a few stages when it starts, and the lights change along the way.", es: "La cajita pasa por varias etapas al arrancar, y las luces cambian en el camino."}
   - id: s4
-    label: {en: "checked the cables were pushed in"}
-    say: {en: "Check that the internet cable from the wall is pushed in snug on both ends."}
-    how: {en: "It might be round with a screw-on end, thin like a phone cord, or a thin fiber cable. Gently push or twist each one. Don't bend the fiber one sharply."}
-    why: {en: "A loose cable is the most common reason for a red internet light."}
+    label: {en: "checked the cables were pushed in", es: "revisé que los cables estuvieran bien conectados"}
+    say: {en: "Check that the internet cable from the wall is pushed in snug on both ends.", es: "Revisa que el cable de internet que sale de la pared esté bien metido en los dos extremos."}
+    how: {en: "It might be round with a screw-on end, thin like a phone cord, or a thin fiber cable. Gently push or twist each one. Don't bend the fiber one sharply.", es: "Puede ser redondo con punta de rosca, delgado como cable de teléfono, o un cable delgado de fibra. Empuja o gira cada uno con cuidado. No dobles mucho el de fibra."}
+    why: {en: "A loose cable is the most common reason for a red internet light.", es: "Un cable suelto es la razón más común de una luz roja de internet."}
   - id: s5
-    say: {en: "If the internet light is still red or orange after all that, it's usually on your company's side."}
+    say: {en: "If the internet light is still red or orange after all that, it's usually on your company's side.", es: "Si la luz de internet sigue roja o naranja después de todo eso, normalmente el problema está del lado de tu compañía de internet."}
     on: {no: provider}
-    why: {en: "At that point the box is fine; it just can't reach your company."}
+    why: {en: "At that point the box is fine; it just can't reach your company.", es: "Para entonces la cajita del internet está bien; solo que no puede conectarse con tu compañía."}
 links: [isp.outage, isp.support]
 sources: [own]
-tip: {en: "Tip: take a quick photo of the lights when everything's working, so you can compare next time."}
+tip: {en: "Tip: take a quick photo of the lights when everything's working, so you can compare next time.", es: "Consejo: toma una foto rápida de las luces cuando todo esté funcionando, para que puedas compararla la próxima vez."}

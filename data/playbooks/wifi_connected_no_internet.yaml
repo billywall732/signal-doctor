@@ -1,7 +1,7 @@
 id: wifi_connected_no_internet
 area: wifi
-title: {en: "Connected, but nothing loads"}
-intro: {en: "Connected but nothing loads is a tricky one. Let's figure it out."}
+title: {en: "Connected, but nothing loads", es: "Conectado, pero no carga nada"}
+intro: {en: "Connected but nothing loads is a tricky one. Let's figure it out.", es: "Conectado pero no carga nada es un problema complicado. Vamos a averiguarlo."}
 intents:
   en:
     - "wifi connected but no internet"
@@ -22,43 +22,43 @@ triage:
   - {when: {scope: all_devices}, goto: "playbook:internet_down"}
 steps:
   - id: s1
-    label: {en: "looked for a sign-in page in the browser"}
-    say: {en: "Open your web browser (not an app) and go to any website: hotels, airports and some apartment buildings show a sign-in page first. Do you see one?"}
-    how: {en: "Open Safari or Chrome and type example.com in the bar at the top. If a page asks you to accept terms or enter a room number, do that, then try your apps again."}
-    why: {en: "Places with shared Wi-Fi often block the internet until you accept their page."}
+    label: {en: "looked for a sign-in page in the browser", es: "buscaron una página de inicio de sesión en el navegador"}
+    say: {en: "Open your web browser (not an app) and go to any website: hotels, airports and some apartment buildings show a sign-in page first. Do you see one?", es: "Abre tu navegador de internet (no una app) y entra a cualquier sitio: hoteles, aeropuertos y algunos edificios de apartamentos muestran primero una página para iniciar sesión. ¿Ves una?"}
+    how: {en: "Open Safari or Chrome and type example.com in the bar at the top. If a page asks you to accept terms or enter a room number, do that, then try your apps again.", es: "Abre Safari o Chrome y escribe example.com en la barra de arriba. Si una página te pide aceptar términos o poner un número de cuarto, hazlo y luego prueba tus apps otra vez."}
+    why: {en: "Places with shared Wi-Fi often block the internet until you accept their page.", es: "Los lugares con Wi-Fi compartido muchas veces bloquean el internet hasta que aceptas su página."}
   - id: s2
-    label: {en: "turned Wi-Fi off and on"}
-    say: {en: "Turn Wi-Fi off, wait 10 seconds, and turn it back on."}
+    label: {en: "turned Wi-Fi off and on", es: "apagaron y prendieron el Wi-Fi"}
+    say: {en: "Turn Wi-Fi off, wait 10 seconds, and turn it back on.", es: "Apaga el Wi-Fi, espera 10 segundos y préndelo otra vez."}
     how:
-      iphone: {en: "Open Settings, tap Wi-Fi, switch it off, wait 10 seconds, and switch it on."}
-      android: {en: "Swipe down from the top of the screen, tap Wi-Fi to turn it off, wait 10 seconds, and tap it again."}
-      other: {en: "Click the Wi-Fi icon, turn it off, wait 10 seconds, and turn it on."}
-    why: {en: "This makes the device ask the Wi-Fi box for a fresh connection."}
+      iphone: {en: "Open Settings, tap Wi-Fi, switch it off, wait 10 seconds, and switch it on.", es: "Abre Ajustes, toca Wi-Fi, apágalo, espera 10 segundos y préndelo."}
+      android: {en: "Swipe down from the top of the screen, tap Wi-Fi to turn it off, wait 10 seconds, and tap it again.", es: "Desliza el dedo desde arriba de la pantalla, toca Wi-Fi para apagarlo, espera 10 segundos y tócalo otra vez."}
+      other: {en: "Click the Wi-Fi icon, turn it off, wait 10 seconds, and turn it on.", es: "Haz clic en el ícono del Wi-Fi, apágalo, espera 10 segundos y préndelo."}
+    why: {en: "This makes the device ask the Wi-Fi box for a fresh connection.", es: "Esto hace que el aparato le pida a la cajita del Wi-Fi una conexión nueva."}
   - id: s3
-    label: {en: "restarted the internet box"}
-    say: {en: "If you're at home, give your internet box a fresh start: unplug its power cord, count to 30, and plug it back in. If you're somewhere else, skip this one."}
-    how: {en: "Pull the plug at the wall or power strip. If you have two boxes, unplug both, then plug the one the internet cable goes into back in first."}
-    why: {en: "The box may have lost its connection to the internet even though Wi-Fi still shows up."}
+    label: {en: "restarted the internet box", es: "reinicié la cajita del internet"}
+    say: {en: "If you're at home, give your internet box a fresh start: unplug its power cord, count to 30, and plug it back in. If you're somewhere else, skip this one.", es: "Si estás en casa, dale un reinicio a la cajita del internet: desconecta el cable de corriente, cuenta hasta 30 y conéctalo otra vez. Si estás en otro lugar, sáltate este paso."}
+    how: {en: "Pull the plug at the wall or power strip. If you have two boxes, unplug both, then plug the one the internet cable goes into back in first.", es: "Desconecta el cable de la pared o de la regleta. Si tienes dos cajitas, desconéctalas las dos y luego conecta primero la que tiene el cable de internet."}
+    why: {en: "The box may have lost its connection to the internet even though Wi-Fi still shows up.", es: "Puede que la cajita perdiera la conexión con el internet, aunque el Wi-Fi todavía aparezca."}
   - id: s4
-    label: {en: "forgot the Wi-Fi network and joined again"}
-    say: {en: "Let's make your device forget this Wi-Fi and join it again fresh. You'll need the Wi-Fi password (no need to share it with me)."}
+    label: {en: "forgot the Wi-Fi network and joined again", es: "olvidaron la red Wi-Fi y se volvieron a conectar"}
+    say: {en: "Let's make your device forget this Wi-Fi and join it again fresh. You'll need the Wi-Fi password (no need to share it with me).", es: "Vamos a hacer que tu aparato olvide este Wi-Fi y se conecte otra vez desde cero. Vas a necesitar la contraseña del Wi-Fi (no hace falta que me la compartas)."}
     how:
-      iphone: {en: "Open Settings, tap Wi-Fi, tap the (i) next to the network, and tap Forget This Network. Then join it again."}
-      android: {en: "Open Settings, tap Network & internet (or Connections), tap Wi-Fi, tap the gear by the network, and tap Forget. Then join it again."}
-      other: {en: "In the Wi-Fi settings, choose Forget (or Remove) on the network, then join it again."}
-    why: {en: "This clears out an old connection that might be stuck."}
+      iphone: {en: "Open Settings, tap Wi-Fi, tap the (i) next to the network, and tap Forget This Network. Then join it again.", es: "Abre Ajustes, toca Wi-Fi, toca la (i) al lado de la red y toca Olvidar esta red. Luego conéctate otra vez."}
+      android: {en: "Open Settings, tap Network & internet (or Connections), tap Wi-Fi, tap the gear by the network, and tap Forget. Then join it again.", es: "Abre Configuración, toca Red e internet (o Conexiones), toca Wi-Fi, toca el engranaje junto a la red y toca Olvidar. Luego conéctate otra vez."}
+      other: {en: "In the Wi-Fi settings, choose Forget (or Remove) on the network, then join it again.", es: "En los ajustes de Wi-Fi, elige Olvidar (o Quitar) en la red y luego conéctate otra vez."}
+    why: {en: "This clears out an old connection that might be stuck.", es: "Esto borra una conexión vieja que tal vez se quedó atorada."}
   - id: s5
-    label: {en: "turned off VPN and ad blockers for a test"}
-    say: {en: "If you have a VPN, ad blocker or security app, turn it off for a minute and try again."}
-    why: {en: "These apps can block the internet when they glitch."}
+    label: {en: "turned off VPN and ad blockers for a test", es: "apagaron la VPN y los bloqueadores de anuncios para una prueba"}
+    say: {en: "If you have a VPN, ad blocker or security app, turn it off for a minute and try again.", es: "Si tienes una VPN, un bloqueador de anuncios o una app de seguridad, apágala un minuto y vuelve a intentar."}
+    why: {en: "These apps can block the internet when they glitch.", es: "Estas apps pueden bloquear el internet cuando se traban."}
   - id: s6
-    label: {en: "restarted the device"}
-    say: {en: "Last one: restart your phone or computer all the way, then try again."}
+    label: {en: "restarted the device", es: "reinició el dispositivo"}
+    say: {en: "Last one: restart your phone or computer all the way, then try again.", es: "Última: reinicia tu teléfono o computadora por completo y luego intenta otra vez."}
     how:
-      iphone: {en: "Hold the side button and either volume button, slide to turn off, then hold the side button to turn it on."}
-      android: {en: "Hold the power button (or power and volume up) and tap Restart."}
-      other: {en: "Use Restart from the menu."}
-    why: {en: "A restart clears out network glitches on the device."}
+      iphone: {en: "Hold the side button and either volume button, slide to turn off, then hold the side button to turn it on.", es: "Mantén presionado el botón lateral y cualquiera de los botones de volumen, desliza para apagar y luego mantén presionado el botón lateral para encenderlo."}
+      android: {en: "Hold the power button (or power and volume up) and tap Restart.", es: "Mantén presionado el botón de encendido (o encendido y subir volumen) y toca Reiniciar."}
+      other: {en: "Use Restart from the menu.", es: "Usa Reiniciar del menú."}
+    why: {en: "A restart clears out network glitches on the device.", es: "Reiniciar borra los errores de red del dispositivo."}
 links: [isp.outage, isp.support]
 sources: [own]
-tip: {en: "Tip: on hotel or airport Wi-Fi, always open a website in the browser first to catch the sign-in page."}
+tip: {en: "Tip: on hotel or airport Wi-Fi, always open a website in the browser first to catch the sign-in page.", es: "Consejo: en el Wi-Fi de un hotel o aeropuerto, abre primero una página web en el navegador para ver la página de inicio de sesión."}

@@ -1,7 +1,7 @@
 id: mesh_extender
 area: internet
-title: {en: "Extender or mesh not working"}
-intro: {en: "Extenders and mesh points can be finicky. Let's get yours back."}
+title: {en: "Extender or mesh not working", es: "El extensor o la malla no funciona"}
+intro: {en: "Extenders and mesh points can be finicky. Let's get yours back.", es: "Los extensores y los puntos de malla pueden ser difíciles. Vamos a regresar el tuyo."}
 intents:
   en:
     - "my wifi extender isn't working"
@@ -20,36 +20,36 @@ intents:
 requires: []
 steps:
   - id: s1
-    label: {en: "restarted the extender"}
-    say: {en: "Let's restart the extender first: unplug it, count to 30, and plug it back in. Give it 2 minutes."}
-    why: {en: "A restart makes it reconnect to the main Wi-Fi box."}
+    label: {en: "restarted the extender", es: "reinicié el extensor"}
+    say: {en: "Let's restart the extender first: unplug it, count to 30, and plug it back in. Give it 2 minutes.", es: "Primero reiniciemos el extensor: desconéctalo, cuenta hasta 30 y conéctalo otra vez. Espera 2 minutos."}
+    why: {en: "A restart makes it reconnect to the main Wi-Fi box.", es: "Al reiniciarlo, se vuelve a conectar con la cajita principal del Wi-Fi."}
   - id: s2
-    label: {en: "restarted the whole system, main box first"}
-    say: {en: "Now restart everything in order: unplug the main box and all extenders. Plug the main box in first, wait 2 minutes, then plug in the extenders."}
-    how: {en: "The main box is the one with the internet cable going into it. The extenders are the other units around the house."}
-    why: {en: "The extenders need the main box up and running before they can join it."}
+    label: {en: "restarted the whole system, main box first", es: "reinicié todo el sistema, primero la cajita principal"}
+    say: {en: "Now restart everything in order: unplug the main box and all extenders. Plug the main box in first, wait 2 minutes, then plug in the extenders.", es: "Ahora reinicia todo en orden: desconecta la cajita principal y todos los extensores. Conecta primero la cajita principal, espera 2 minutos y luego conecta los extensores."}
+    how: {en: "The main box is the one with the internet cable going into it. The extenders are the other units around the house.", es: "La cajita principal es la que tiene el cable de internet conectado. Los extensores son las otras unidades que están por la casa."}
+    why: {en: "The extenders need the main box up and running before they can join it.", es: "Los extensores necesitan que la cajita principal ya esté funcionando antes de poder unirse a ella."}
   - id: s3
-    label: {en: "moved the extender halfway to the dead spot"}
-    say: {en: "Where the extender sits matters a lot. Move it about halfway between the main box and the weak spot, not in the weak spot itself."}
-    why: {en: "The extender needs a good signal from the main box to pass along. In the dead spot, it has nothing to repeat."}
+    label: {en: "moved the extender halfway to the dead spot", es: "moví el extensor a la mitad del camino hacia el punto muerto"}
+    say: {en: "Where the extender sits matters a lot. Move it about halfway between the main box and the weak spot, not in the weak spot itself.", es: "Dónde está el extensor importa mucho. Muévelo más o menos a la mitad entre la cajita principal y el punto débil, no en el punto débil mismo."}
+    why: {en: "The extender needs a good signal from the main box to pass along. In the dead spot, it has nothing to repeat.", es: "El extensor necesita una buena señal de la cajita principal para pasarla. En el punto muerto no tiene nada que repetir."}
   - id: s4
-    label: {en: "checked the extender's light in its app"}
-    say: {en: "If your mesh system has an app, open it and check what it says about that unit."}
-    how: {en: "The app is usually made by the same company as the units, like eero, Google Home or Orbi. Sign in there yourself; I don't need anything from it."}
-    why: {en: "The app usually says exactly what's wrong, like 'weak connection' or 'offline'."}
+    label: {en: "checked the extender's light in its app", es: "revisé la luz del extensor en su app"}
+    say: {en: "If your mesh system has an app, open it and check what it says about that unit.", es: "Si tu sistema de malla tiene app, ábrela y revisa qué dice sobre esa unidad."}
+    how: {en: "The app is usually made by the same company as the units, like eero, Google Home or Orbi. Sign in there yourself; I don't need anything from it.", es: "La app normalmente es de la misma compañía que las unidades, como eero, Google Home o Orbi. Entra tú mismo; yo no necesito nada de ahí."}
+    why: {en: "The app usually says exactly what's wrong, like 'weak connection' or 'offline'.", es: "La app normalmente dice exactamente qué está mal, como 'conexión débil' o 'sin conexión'."}
   - id: s5
-    label: {en: "tested the internet next to the main box"}
-    say: {en: "Stand right next to the main Wi-Fi box and try a video. Does it work well there?"}
-    why: {en: "If it's bad next to the main box too, the problem is the internet itself, not the extender."}
+    label: {en: "tested the internet next to the main box", es: "probé el internet junto a la cajita principal"}
+    say: {en: "Stand right next to the main Wi-Fi box and try a video. Does it work well there?", es: "Párate justo al lado de la cajita principal del Wi-Fi y pon un video. ¿Funciona bien ahí?"}
+    why: {en: "If it's bad next to the main box too, the problem is the internet itself, not the extender.", es: "Si también está mal junto a la cajita principal, el problema es el internet mismo, no el extensor."}
   - id: s6
-    label: {en: "tried re-pairing in the maker's app"}
-    say: {en: "Some apps have a button to reconnect or re-pair a unit. If you see one, follow the app's steps."}
-    why: {en: "Re-pairing makes the unit join the main box fresh."}
+    label: {en: "tried re-pairing in the maker's app", es: "intenté volver a emparejar en la app del fabricante"}
+    say: {en: "Some apps have a button to reconnect or re-pair a unit. If you see one, follow the app's steps.", es: "Algunas apps tienen un botón para volver a conectar o emparejar una unidad. Si lo ves, sigue los pasos de la app."}
+    why: {en: "Re-pairing makes the unit join the main box fresh.", es: "Volver a emparejar hace que la unidad se una otra vez a la cajita principal."}
   - id: s7
-    label: {en: "talked about resetting the extender"}
-    say: {en: "The last step would be resetting the extender and setting it up again. Only do this with Billy's help."}
+    label: {en: "talked about resetting the extender", es: "hablamos de restablecer el extensor"}
+    say: {en: "The last step would be resetting the extender and setting it up again. Only do this with Billy's help.", es: "El último paso sería restablecer el extensor y configurarlo otra vez. Solo hazlo con la ayuda de Billy."}
     risk: high
-    warning: {en: "Resetting an extender erases its setup, and it won't work until it's set up again. Text Billy before doing this."}
+    warning: {en: "Resetting an extender erases its setup, and it won't work until it's set up again. Text Billy before doing this.", es: "Restablecer un extensor borra su configuración, y no funcionará hasta que lo configures otra vez. Mándale un mensaje a Billy antes de hacer esto."}
 links: [isp.support]
 sources: [own]
-tip: {en: "Tip: extenders work best about halfway between the main box and the weak spot."}
+tip: {en: "Tip: extenders work best about halfway between the main box and the weak spot.", es: "Consejo: los extensores funcionan mejor más o menos a la mitad entre la cajita principal y el punto débil."}

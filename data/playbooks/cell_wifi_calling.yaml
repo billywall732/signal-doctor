@@ -1,7 +1,7 @@
 id: cell_wifi_calling
 area: cell
-title: {en: "Wi-Fi calling"}
-intro: {en: "Wi-Fi calling is great for spots with bad signal. Let's get it set up. Heads up: your phone may ask for an emergency address. That's so 911 can find you, and it goes to your phone company, never to me."}
+title: {en: "Wi-Fi calling", es: "Llamadas por Wi-Fi"}
+intro: {en: "Wi-Fi calling is great for spots with bad signal. Let's get it set up. Heads up: your phone may ask for an emergency address. That's so 911 can find you, and it goes to your phone company, never to me.", es: "Las llamadas por Wi-Fi son geniales en lugares con mala señal. Vamos a configurarlas. Ojo: tu teléfono tal vez pida una dirección de emergencia. Es para que el 911 te pueda encontrar, y se la manda a tu compañía de teléfono, nunca a mí."}
 intents:
   en:
     - "how do i set up wifi calling"
@@ -20,37 +20,37 @@ intents:
 requires: [device_os]
 steps:
   - id: s1
-    label: {en: "checked that Wi-Fi is working"}
-    say: {en: "First, make sure {device} is on Wi-Fi and websites load."}
-    why: {en: "Wi-Fi calling needs working Wi-Fi."}
+    label: {en: "checked that Wi-Fi is working", es: "revisé que el Wi-Fi funcione"}
+    say: {en: "First, make sure {device} is on Wi-Fi and websites load.", es: "Primero, asegúrate de que {device} esté conectado al Wi-Fi y que las páginas de internet carguen."}
+    why: {en: "Wi-Fi calling needs working Wi-Fi.", es: "Las llamadas por Wi-Fi necesitan un Wi-Fi que funcione."}
   - id: s2
-    label: {en: "turned on Wi-Fi calling"}
-    say: {en: "Now turn on Wi-Fi calling. It may ask for an emergency address: that's so 911 can find you, and it goes to your phone company, never to me."}
+    label: {en: "turned on Wi-Fi calling", es: "activé las llamadas por Wi-Fi"}
+    say: {en: "Now turn on Wi-Fi calling. It may ask for an emergency address: that's so 911 can find you, and it goes to your phone company, never to me.", es: "Ahora activa las llamadas por Wi-Fi. Tal vez pida una dirección de emergencia: es para que el 911 te pueda encontrar, y se la manda a tu compañía de teléfono, nunca a mí."}
     how:
-      iphone: {en: "Open Settings, tap Phone (or Cellular), tap Wi-Fi Calling, and turn on Wi-Fi Calling on This iPhone."}
-      android: {en: "Open the Phone app, tap the three dots, tap Settings, tap Calls (or Calling accounts), and turn on Wi-Fi calling."}
-      other: {en: "Look in your phone's call settings for Wi-Fi calling."}
-    why: {en: "Your phone company needs the 911 address before Wi-Fi calling works."}
+      iphone: {en: "Open Settings, tap Phone (or Cellular), tap Wi-Fi Calling, and turn on Wi-Fi Calling on This iPhone.", es: "Abre Ajustes, toca Teléfono (o Celular), toca Llamadas por Wi-Fi, y activa Llamadas por Wi-Fi en este iPhone."}
+      android: {en: "Open the Phone app, tap the three dots, tap Settings, tap Calls (or Calling accounts), and turn on Wi-Fi calling.", es: "Abre la app Teléfono, toca los tres puntitos, toca Configuración, toca Llamadas (o Cuentas de llamadas) y activa las llamadas por Wi-Fi."}
+      other: {en: "Look in your phone's call settings for Wi-Fi calling.", es: "Busca las llamadas por Wi-Fi en los ajustes de llamadas de tu teléfono."}
+    why: {en: "Your phone company needs the 911 address before Wi-Fi calling works.", es: "Tu compañía de teléfono necesita la dirección del 911 antes de que las llamadas por Wi-Fi funcionen."}
   - id: s3
-    label: {en: "restarted the phone"}
-    say: {en: "Now restart {device}: turn it all the way off, wait 10 seconds, and turn it back on."}
+    label: {en: "restarted the phone", es: "reiniciaste el teléfono"}
+    say: {en: "Now restart {device}: turn it all the way off, wait 10 seconds, and turn it back on.", es: "Ahora reinicia {device}: apágalo por completo, espera 10 segundos y vuelve a encenderlo."}
     how:
-      iphone: {en: "Hold the side button and either volume button, slide to turn off, then hold the side button to turn it on."}
-      android: {en: "Hold the power button (or power and volume up) and tap Restart."}
-      other: {en: "Hold the power button and choose Restart."}
-    why: {en: "A restart makes the new setting kick in."}
+      iphone: {en: "Hold the side button and either volume button, slide to turn off, then hold the side button to turn it on.", es: "Mantén presionado el botón lateral y cualquiera de los botones de volumen, desliza para apagar y luego mantén presionado el botón lateral para encenderlo."}
+      android: {en: "Hold the power button (or power and volume up) and tap Restart.", es: "Mantén presionado el botón de encendido (o encendido y subir volumen) y toca Reiniciar."}
+      other: {en: "Hold the power button and choose Restart.", es: "Mantén presionado el botón de encendido y elige Reiniciar."}
+    why: {en: "A restart makes the new setting kick in.", es: "Reiniciar hace que el nuevo ajuste empiece a funcionar."}
   - id: s4
-    label: {en: "checked for 'Wi-Fi' next to the carrier name"}
-    say: {en: "Look at the top of your screen: you should see 'Wi-Fi' next to your phone company's name. Do you see it?"}
+    label: {en: "checked for 'Wi-Fi' next to the carrier name", es: "revisé que diga 'Wi-Fi' junto al nombre de la compañía"}
+    say: {en: "Look at the top of your screen: you should see 'Wi-Fi' next to your phone company's name. Do you see it?", es: "Mira la parte de arriba de la pantalla: deberías ver 'Wi-Fi' junto al nombre de tu compañía de teléfono. ¿Lo ves?"}
     how:
-      iphone: {en: "Swipe down from the top right corner. It shows next to the signal bars."}
-      android: {en: "Look for a phone icon with Wi-Fi waves at the top of the screen."}
-      other: {en: "Look at the top of the screen near the signal bars."}
-    why: {en: "That's how you know calls will go over Wi-Fi."}
+      iphone: {en: "Swipe down from the top right corner. It shows next to the signal bars.", es: "Desliza el dedo hacia abajo desde la esquina de arriba a la derecha. Aparece junto a las barritas de señal."}
+      android: {en: "Look for a phone icon with Wi-Fi waves at the top of the screen.", es: "Busca un ícono de teléfono con ondas de Wi-Fi arriba en la pantalla."}
+      other: {en: "Look at the top of the screen near the signal bars.", es: "Mira la parte de arriba de la pantalla, cerca de las barritas de señal."}
+    why: {en: "That's how you know calls will go over Wi-Fi.", es: "Así sabes que las llamadas van a salir por Wi-Fi."}
   - id: s5
-    say: {en: "If you can't find the Wi-Fi calling setting at all, your phone company may need to turn it on for your line."}
+    say: {en: "If you can't find the Wi-Fi calling setting at all, your phone company may need to turn it on for your line.", es: "Si no encuentras para nada el ajuste de llamadas por Wi-Fi, tal vez tu compañía de teléfono tenga que activarlo en tu línea."}
     on: {no: provider}
-    why: {en: "Some plans need Wi-Fi calling turned on from their side."}
+    why: {en: "Some plans need Wi-Fi calling turned on from their side.", es: "Algunos planes necesitan que la compañía active las llamadas por Wi-Fi de su lado."}
 links: [carrier.support]
 sources: [own, fcc:wifi-calling]
-tip: {en: "Tip: Wi-Fi calling only kicks in when the cell signal is weak, so it's fine to leave it on."}
+tip: {en: "Tip: Wi-Fi calling only kicks in when the cell signal is weak, so it's fine to leave it on.", es: "Tip: las llamadas por Wi-Fi solo se activan cuando la señal del celular está débil, así que no hay problema en dejarlas prendidas."}

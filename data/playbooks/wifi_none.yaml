@@ -1,7 +1,7 @@
 id: wifi_none
 area: wifi
-title: {en: "No Wi-Fi at all"}
-intro: {en: "No Wi-Fi at all is the worst. Let's get it back."}
+title: {en: "No Wi-Fi at all", es: "Sin Wi-Fi"}
+intro: {en: "No Wi-Fi at all is the worst. Let's get it back.", es: "Quedarse sin Wi-Fi es lo peor. Vamos a recuperarlo."}
 intents:
   en:
     - "my wifi is gone"
@@ -21,40 +21,40 @@ requires: [network_visible, router_lights]
 steps:
   - id: s1
     only_if: {router_lights: lights_off}
-    label: {en: "checked the power cord and outlet"}
-    say: {en: "No lights usually means no power. Check that the Wi-Fi box's power cord is pushed in all the way at both ends, and try a different outlet if you can."}
-    how: {en: "Follow the cord from the back of the box to the wall or power strip. If it's on a power strip, make sure the strip's switch is on. To test an outlet, plug a lamp or phone charger into it."}
-    why: {en: "Loose plugs and switched-off power strips cause this more often than you'd think."}
+    label: {en: "checked the power cord and outlet", es: "revisé el cable de corriente y el contacto"}
+    say: {en: "No lights usually means no power. Check that the Wi-Fi box's power cord is pushed in all the way at both ends, and try a different outlet if you can.", es: "Si no hay luces, normalmente no hay corriente. Revisa que el cable de corriente de la cajita del Wi-Fi esté bien metido en los dos extremos, y prueba con otro contacto si puedes."}
+    how: {en: "Follow the cord from the back of the box to the wall or power strip. If it's on a power strip, make sure the strip's switch is on. To test an outlet, plug a lamp or phone charger into it.", es: "Sigue el cable desde atrás de la cajita hasta la pared o la multicontacto. Si está en una multicontacto, asegúrate de que su interruptor esté prendido. Para probar un contacto, conecta una lámpara o el cargador del teléfono."}
+    why: {en: "Loose plugs and switched-off power strips cause this more often than you'd think.", es: "Los enchufes flojos y las multicontactos apagados causan esto más seguido de lo que piensas."}
   - id: s2
     only_if: {router_lights: lights_on}
-    say: {en: "The box has power, good. Let's look at its lights."}
+    say: {en: "The box has power, good. Let's look at its lights.", es: "La cajita tiene corriente, qué bueno. Veamos sus luces."}
     helper: lights
     on: {provider: provider}
-    why: {en: "The lights tell us if the box is talking to your internet company."}
+    why: {en: "The lights tell us if the box is talking to your internet company.", es: "Las luces nos dicen si la cajita se está comunicando con tu compañía de internet."}
   - id: s3
-    label: {en: "restarted the internet box"}
-    say: {en: "Let's give the box a fresh start: unplug its power cord, count to 30, and plug it back in. Then wait about 5 minutes for it to come back up."}
-    how: {en: "Pull the plug at the wall or power strip. If you have two boxes, unplug both, then plug the one the internet cable goes into back in first."}
-    why: {en: "A restart clears out glitches. Your Wi-Fi name should come back once it's fully started."}
+    label: {en: "restarted the internet box", es: "reinicié la cajita del internet"}
+    say: {en: "Let's give the box a fresh start: unplug its power cord, count to 30, and plug it back in. Then wait about 5 minutes for it to come back up.", es: "Démosle a la cajita un nuevo comienzo: desconecta el cable de corriente, cuenta hasta 30 y conéctalo otra vez. Luego espera unos 5 minutos para que vuelva a encender."}
+    how: {en: "Pull the plug at the wall or power strip. If you have two boxes, unplug both, then plug the one the internet cable goes into back in first.", es: "Desconecta el cable de la pared o de la regleta. Si tienes dos cajitas, desconéctalas las dos y luego conecta primero la que tiene el cable de internet."}
+    why: {en: "A restart clears out glitches. Your Wi-Fi name should come back once it's fully started.", es: "Reiniciar borra los errores. El nombre de tu Wi-Fi debería volver a aparecer cuando termine de encender."}
   - id: s4
-    label: {en: "looked for the Wi-Fi name on another device"}
-    say: {en: "Now check the Wi-Fi list on a different phone or laptop. Does your network's name show up there?"}
-    why: {en: "If it shows up on another device, the problem is with the first phone, not the box."}
+    label: {en: "looked for the Wi-Fi name on another device", es: "busqué el nombre del Wi-Fi en otro aparato"}
+    say: {en: "Now check the Wi-Fi list on a different phone or laptop. Does your network's name show up there?", es: "Ahora revisa la lista de Wi-Fi en otro teléfono o laptop. ¿Aparece ahí el nombre de tu red?"}
+    why: {en: "If it shows up on another device, the problem is with the first phone, not the box.", es: "Si aparece en otro aparato, el problema está en el primer teléfono, no en la cajita."}
   - id: s5
-    label: {en: "checked the Wi-Fi name on the box's sticker"}
-    say: {en: "Find the Wi-Fi name on the sticker on the bottom or back of the box (keep the password to yourself, I don't need it). Is that exact name in your Wi-Fi list?"}
-    why: {en: "Sometimes the name was changed, and we're looking for the wrong one."}
+    label: {en: "checked the Wi-Fi name on the box's sticker", es: "revisé el nombre del Wi-Fi en la etiqueta de la cajita"}
+    say: {en: "Find the Wi-Fi name on the sticker on the bottom or back of the box (keep the password to yourself, I don't need it). Is that exact name in your Wi-Fi list?", es: "Busca el nombre del Wi-Fi en la etiqueta de abajo o de atrás de la cajita (guarda la contraseña para ti, no la necesito). ¿Ese nombre exacto aparece en tu lista de Wi-Fi?"}
+    why: {en: "Sometimes the name was changed, and we're looking for the wrong one.", es: "A veces el nombre se cambió, y estamos buscando el equivocado."}
   - id: s6
-    label: {en: "tried a laptop plugged in with a cable"}
-    say: {en: "If you have a laptop and a network cable, plug the laptop straight into the box. Does the internet work that way?"}
-    how: {en: "A network cable has a plug like a wide phone plug. Push one end into a yellow or numbered port on the box and the other into the laptop's matching port. Many newer laptops don't have that port, and that's okay: skip this one."}
-    why: {en: "If the cable works, the internet is fine and only the Wi-Fi part is stuck."}
+    label: {en: "tried a laptop plugged in with a cable", es: "probé una laptop conectada con cable"}
+    say: {en: "If you have a laptop and a network cable, plug the laptop straight into the box. Does the internet work that way?", es: "Si tienes una laptop y un cable de red, conecta la laptop directo a la cajita. ¿El internet funciona así?"}
+    how: {en: "A network cable has a plug like a wide phone plug. Push one end into a yellow or numbered port on the box and the other into the laptop's matching port. Many newer laptops don't have that port, and that's okay: skip this one.", es: "Un cable de red tiene un conector parecido a un teléfono, pero más ancho. Mete un extremo en un puerto amarillo o numerado de la cajita y el otro en el puerto correspondiente de la laptop. Muchas laptops nuevas no tienen ese puerto, y no pasa nada: sáltate este paso."}
+    why: {en: "If the cable works, the internet is fine and only the Wi-Fi part is stuck.", es: "Si el cable funciona, el internet está bien y solo falla la parte del Wi-Fi."}
   - id: s7
-    label: {en: "talked about a factory reset"}
-    say: {en: "The last thing would be a factory reset, which puts the box back the way it came from the store. Only do this with Billy's OK."}
+    label: {en: "talked about a factory reset", es: "hablamos de restablecer de fábrica"}
+    say: {en: "The last thing would be a factory reset, which puts the box back the way it came from the store. Only do this with Billy's OK.", es: "Lo último sería restablecer de fábrica, que regresa la cajita a como salió de la tienda. Solo hazlo si Billy te dice que sí."}
     risk: high
-    warning: {en: "A factory reset erases your Wi-Fi name and password, and every device will need to reconnect. Text Billy before doing this."}
-    how: {en: "Billy will walk you through it if it's needed."}
+    warning: {en: "A factory reset erases your Wi-Fi name and password, and every device will need to reconnect. Text Billy before doing this.", es: "Restablecer de fábrica borra el nombre y la contraseña de tu Wi-Fi, y cada aparato tendrá que volver a conectarse. Escríbele a Billy antes de hacerlo."}
+    how: {en: "Billy will walk you through it if it's needed.", es: "Billy te guía paso a paso si hace falta."}
 links: [isp.outage, isp.support]
 sources: [own]
-tip: {en: "Tip: keep the Wi-Fi box on a power strip you won't switch off by accident."}
+tip: {en: "Tip: keep the Wi-Fi box on a power strip you won't switch off by accident.", es: "Consejo: deja la cajita del Wi-Fi en un multicontacto que no vayas a apagar por accidente."}

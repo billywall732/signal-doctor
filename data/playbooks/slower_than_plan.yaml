@@ -1,7 +1,7 @@
 id: slower_than_plan
 area: internet
-title: {en: "Slower than what I pay for"}
-intro: {en: "Paying for fast internet and not getting it is the worst. Let's see what's really going on."}
+title: {en: "Slower than what I pay for", es: "Más lento de lo que pago"}
+intro: {en: "Paying for fast internet and not getting it is the worst. Let's see what's really going on.", es: "Pagar por internet rápido y no recibirlo es lo peor. Vamos a ver qué está pasando de verdad."}
 intents:
   en:
     - "not getting the speed i pay for"
@@ -20,33 +20,33 @@ intents:
 requires: [wired_device]
 steps:
   - id: s1
-    say: {en: "First, take your phone next to your Wi-Fi box and try again. Is it better right there?"}
+    say: {en: "First, take your phone next to your Wi-Fi box and try again. Is it better right there?", es: "Primero, pon tu teléfono junto a tu cajita del Wi-Fi y vuelve a probar. ¿Funciona mejor ahí mismo?"}
     helper: near_box
-    why: {en: "Wi-Fi always loses speed through walls, so we want to test close to the box."}
+    why: {en: "Wi-Fi always loses speed through walls, so we want to test close to the box.", es: "El Wi-Fi siempre pierde velocidad al atravesar paredes, por eso queremos probar cerca de la cajita."}
   - id: s2
-    label: {en: "restarted the internet box"}
-    say: {en: "Let's give the box a fresh start: unplug its power cord, count to 30, and plug it back in. Wait a few minutes for it to come back."}
-    how: {en: "Pull the plug at the wall or power strip. If you have two boxes, unplug both, then plug the one the internet cable goes into back in first."}
-    why: {en: "A restart clears out slowdowns that build up over time."}
+    label: {en: "restarted the internet box", es: "reinicié la cajita del internet"}
+    say: {en: "Let's give the box a fresh start: unplug its power cord, count to 30, and plug it back in. Wait a few minutes for it to come back.", es: "Vamos a darle un nuevo comienzo a la cajita: desconecta su cable de corriente, cuenta hasta 30 y conéctala otra vez. Espera unos minutos a que vuelva a funcionar."}
+    how: {en: "Pull the plug at the wall or power strip. If you have two boxes, unplug both, then plug the one the internet cable goes into back in first.", es: "Desconecta el cable de la pared o de la regleta. Si tienes dos cajitas, desconéctalas las dos y luego conecta primero la que tiene el cable de internet."}
+    why: {en: "A restart clears out slowdowns that build up over time.", es: "Un reinicio quita las lentitudes que se acumulan con el tiempo."}
   - id: s3
-    say: {en: "Now let's check the speed right next to the box. I'll walk you through it."}
+    say: {en: "Now let's check the speed right next to the box. I'll walk you through it.", es: "Ahora veamos la velocidad justo al lado de la cajita. Yo te guío."}
     helper: speed_check_guided
-    why: {en: "This is the one case where the number really matters."}
+    why: {en: "This is the one case where the number really matters.", es: "Este es el único caso en que el número sí importa mucho."}
   - id: s4
     only_if: {wired_device: has_wired}
-    label: {en: "checked the speed with a cable"}
-    say: {en: "Plug your computer into the box with a network cable, and check the speed again on the computer at fast.com."}
-    how: {en: "Push one end of the cable into a yellow or numbered port on the box and the other into the computer. Then open the browser, type fast.com, and wait for the big number to stop."}
-    why: {en: "A cable gets close to the full plan speed. Wi-Fi usually gets about half to two-thirds of it."}
+    label: {en: "checked the speed with a cable", es: "revisé la velocidad con cable"}
+    say: {en: "Plug your computer into the box with a network cable, and check the speed again on the computer at fast.com.", es: "Conecta tu computadora a la cajita con un cable de red y revisa la velocidad otra vez en la computadora en fast.com."}
+    how: {en: "Push one end of the cable into a yellow or numbered port on the box and the other into the computer. Then open the browser, type fast.com, and wait for the big number to stop.", es: "Mete un extremo del cable en un puerto amarillo o numerado de la cajita y el otro en la computadora. Luego abre el navegador, escribe fast.com y espera a que se detenga el número grande."}
+    why: {en: "A cable gets close to the full plan speed. Wi-Fi usually gets about half to two-thirds of it.", es: "Con cable se acerca a la velocidad completa de tu plan. Con Wi-Fi normalmente llega a la mitad o a dos tercios de eso."}
   - id: s5
-    label: {en: "checked again at a different time"}
-    say: {en: "Try the speed check again at a different time of day, like morning and evening, and remember both numbers."}
-    why: {en: "If it's only slow at busy times, it may be your company's network or your neighbors."}
+    label: {en: "checked again at a different time", es: "revisé otra vez a otra hora"}
+    say: {en: "Try the speed check again at a different time of day, like morning and evening, and remember both numbers.", es: "Haz la prueba de velocidad otra vez a otra hora del día, como en la mañana y en la noche, y anota los dos números."}
+    why: {en: "If it's only slow at busy times, it may be your company's network or your neighbors.", es: "Si solo está lento en horas de mucho uso, puede ser la red de tu compañía de internet o de tus vecinos."}
   - id: s6
-    label: {en: "compared the speed with the plan"}
-    say: {en: "On Wi-Fi, getting about half to two-thirds of your plan is normal. If you're way below that more than once, it's worth calling your company with the numbers."}
+    label: {en: "compared the speed with the plan", es: "comparé la velocidad con el plan"}
+    say: {en: "On Wi-Fi, getting about half to two-thirds of your plan is normal. If you're way below that more than once, it's worth calling your company with the numbers.", es: "Con Wi-Fi, llegar a la mitad o a dos tercios de tu plan es normal. Si estás muy por debajo de eso más de una vez, vale la pena llamar a tu compañía de internet con los números."}
     on: {no: provider}
-    why: {en: "Your company can check the line and the box from their end."}
+    why: {en: "Your company can check the line and the box from their end.", es: "Tu compañía de internet puede revisar la línea y la cajita desde su lado."}
 links: [isp.support]
 sources: [own, fcc:broadband-speed-guide]
-tip: {en: "Tip: for the real plan speed, check with a cable right next to the box."}
+tip: {en: "Tip: for the real plan speed, check with a cable right next to the box.", es: "Consejo: para ver la velocidad real de tu plan, revisa con cable justo al lado de la cajita."}

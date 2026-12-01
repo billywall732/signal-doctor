@@ -1,7 +1,7 @@
 id: cell_slow_data
 area: cell
-title: {en: "Mobile data is slow"}
-intro: {en: "Slow data when you're out and about is no fun. Let's try a few things."}
+title: {en: "Mobile data is slow", es: "Los datos móviles están lentos"}
+intro: {en: "Slow data when you're out and about is no fun. Let's try a few things.", es: "Los datos lentos cuando andas por ahí no son nada divertidos. Vamos a probar algunas cosas."}
 intents:
   en:
     - "my mobile data is slow"
@@ -20,41 +20,41 @@ intents:
 requires: [device_os]
 steps:
   - id: s1
-    label: {en: "turned airplane mode on and off"}
-    say: {en: "Let's start easy: turn on airplane mode, wait 15 seconds, then turn it off."}
+    label: {en: "turned airplane mode on and off", es: "encendiste y apagaste el modo avión"}
+    say: {en: "Let's start easy: turn on airplane mode, wait 15 seconds, then turn it off.", es: "Empecemos fácil: activa el modo avión, espera 15 segundos y luego desactívalo."}
     how:
-      iphone: {en: "Swipe down from the top right corner and tap the airplane. Wait 15 seconds and tap it again."}
-      android: {en: "Swipe down from the top of the screen and tap Airplane mode. Wait 15 seconds and tap it again."}
-      other: {en: "Look in Settings for Airplane mode, turn it on, wait 15 seconds, and turn it off."}
-    why: {en: "This makes the phone connect to the best nearby tower again."}
+      iphone: {en: "Swipe down from the top right corner and tap the airplane. Wait 15 seconds and tap it again.", es: "Desliza hacia abajo desde la esquina superior derecha y toca el avión. Espera 15 segundos y tócalo otra vez."}
+      android: {en: "Swipe down from the top of the screen and tap Airplane mode. Wait 15 seconds and tap it again.", es: "Desliza hacia abajo desde la parte de arriba de la pantalla y toca Modo avión. Espera 15 segundos y tócalo otra vez."}
+      other: {en: "Look in Settings for Airplane mode, turn it on, wait 15 seconds, and turn it off.", es: "Busca en Ajustes el modo avión, actívalo, espera 15 segundos y desactívalo."}
+    why: {en: "This makes the phone connect to the best nearby tower again.", es: "Esto hace que el teléfono se conecte otra vez a la mejor torre cercana."}
   - id: s2
-    label: {en: "turned off Low Data Mode / Data Saver"}
-    say: {en: "Check that Low Data Mode (iPhone) or Data Saver (Android) is turned off."}
+    label: {en: "turned off Low Data Mode / Data Saver", es: "desactivé el Modo de datos reducidos / Ahorro de datos"}
+    say: {en: "Check that Low Data Mode (iPhone) or Data Saver (Android) is turned off.", es: "Revisa que el Modo de datos reducidos (iPhone) o el Ahorro de datos (Android) esté desactivado."}
     how:
-      iphone: {en: "Open Settings, tap Cellular, tap Cellular Data Options, and turn off Low Data Mode."}
-      android: {en: "Open Settings, tap Network & internet (or Connections), tap Data Saver (or Data usage), and turn it off."}
-      other: {en: "Look in Settings for Data Saver or Low Data Mode and turn it off."}
-    why: {en: "These modes save data by slowing things down on purpose."}
+      iphone: {en: "Open Settings, tap Cellular, tap Cellular Data Options, and turn off Low Data Mode.", es: "Abre Ajustes, toca Celular, toca Opciones de datos celulares y desactiva el Modo de datos reducidos."}
+      android: {en: "Open Settings, tap Network & internet (or Connections), tap Data Saver (or Data usage), and turn it off.", es: "Abre Ajustes, toca Red e internet (o Conexiones), toca Ahorro de datos (o Uso de datos) y desactívalo."}
+      other: {en: "Look in Settings for Data Saver or Low Data Mode and turn it off.", es: "Busca en Ajustes el Ahorro de datos o el Modo de datos reducidos y desactívalo."}
+    why: {en: "These modes save data by slowing things down on purpose.", es: "Estos modos ahorran datos a propósito, haciendo que todo vaya más lento."}
   - id: s3
-    label: {en: "checked the plan's data limit"}
-    say: {en: "Some plans slow your data down after you use a certain amount each month. Your phone company's app shows how much you've used and what your plan includes."}
-    why: {en: "If you've hit the limit, it's not something your phone can fix."}
+    label: {en: "checked the plan's data limit", es: "revisé el límite de datos del plan"}
+    say: {en: "Some plans slow your data down after you use a certain amount each month. Your phone company's app shows how much you've used and what your plan includes.", es: "Algunos planes hacen más lentos los datos después de que usas cierta cantidad cada mes. La app de tu compañía de teléfono muestra cuánto has usado y qué incluye tu plan."}
+    why: {en: "If you've hit the limit, it's not something your phone can fix.", es: "Si ya llegaste al límite, tu teléfono no lo puede arreglar."}
   - id: s4
-    label: {en: "restarted the phone"}
-    say: {en: "Now restart {device}: turn it all the way off, wait 10 seconds, and turn it back on."}
+    label: {en: "restarted the phone", es: "reiniciaste el teléfono"}
+    say: {en: "Now restart {device}: turn it all the way off, wait 10 seconds, and turn it back on.", es: "Ahora reinicia {device}: apágalo por completo, espera 10 segundos y vuelve a encenderlo."}
     how:
-      iphone: {en: "Hold the side button and either volume button, slide to turn off, then hold the side button to turn it on."}
-      android: {en: "Hold the power button (or power and volume up) and tap Restart."}
-      other: {en: "Hold the power button and choose Restart."}
-    why: {en: "A restart clears out glitches in the data connection."}
+      iphone: {en: "Hold the side button and either volume button, slide to turn off, then hold the side button to turn it on.", es: "Mantén presionado el botón lateral y cualquiera de los botones de volumen, desliza para apagar y luego mantén presionado el botón lateral para encenderlo."}
+      android: {en: "Hold the power button (or power and volume up) and tap Restart.", es: "Mantén presionado el botón de encendido (o encendido y subir volumen) y toca Reiniciar."}
+      other: {en: "Hold the power button and choose Restart.", es: "Mantén presionado el botón de encendido y elige Reiniciar."}
+    why: {en: "A restart clears out glitches in the data connection.", es: "Reiniciar borra fallas en la conexión de datos."}
   - id: s5
-    label: {en: "tried another spot"}
-    say: {en: "Try walking to a different spot, ideally outside or near a window, and check again."}
-    why: {en: "Buildings and crowds can slow data in one place."}
+    label: {en: "tried another spot", es: "probé otro lugar"}
+    say: {en: "Try walking to a different spot, ideally outside or near a window, and check again.", es: "Intenta caminar a otro lugar, de preferencia afuera o cerca de una ventana, y revisa otra vez."}
+    why: {en: "Buildings and crowds can slow data in one place.", es: "Los edificios y las multitudes pueden hacer más lentos los datos en un solo lugar."}
   - id: s6
-    say: {en: "If your plan has a limit and you've hit it, your phone company is the one to talk to about it."}
+    say: {en: "If your plan has a limit and you've hit it, your phone company is the one to talk to about it.", es: "Si tu plan tiene límite y ya lo alcanzaste, la compañía de teléfono es la que puede ayudarte con eso."}
     on: {no: provider}
-    why: {en: "Only they can change your plan or check for slowdowns on their side."}
+    why: {en: "Only they can change your plan or check for slowdowns on their side.", es: "Solo ellos pueden cambiar tu plan o revisar si hay lentitud de su lado."}
 links: [carrier.support, carrier.coverage]
 sources: [own]
-tip: {en: "Tip: your phone company's app shows how much data you've used this month."}
+tip: {en: "Tip: your phone company's app shows how much data you've used this month.", es: "Tip: la app de tu compañía de teléfono muestra cuántos datos has usado este mes."}

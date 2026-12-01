@@ -3,12 +3,12 @@
 # Every value is {en, es}; translate_playbooks.py drafts es.
 
 meanings:
-  no_power: {en: "No lights usually means the box isn't getting power. Let's check the plug and the outlet."}
-  starting_up: {en: "Blinking right after a restart is usually normal. The box is starting up, which can take a few minutes. Let's give it 5 minutes and check again."}
-  no_provider_connection: {en: "A red or orange internet light usually means the box can't reach your internet company. That's often on their side."}
-  device_problem: {en: "A red or orange light there usually means the box itself has a problem. Your company's light guide will say for sure."}
-  usually_ok: {en: "Solid green, white or blue usually means that part is working fine."}
-  activity_or_connecting: {en: "Blinking usually means it's busy sending data or still connecting. That's normal for a few minutes."}
-  unclear: {en: "That color usually means different things on different boxes. Your company's light guide will say for sure."}
+  no_power: {en: "No lights usually means the box isn't getting power. Let's check the plug and the outlet.", es: "Si no hay luces, normalmente significa que la cajita no tiene corriente. Revisemos el enchufe y el contacto."}
+  starting_up: {en: "Blinking right after a restart is usually normal. The box is starting up, which can take a few minutes. Let's give it 5 minutes and check again.", es: "Que parpadeen justo después de reiniciar normalmente está bien. La cajita está arrancando, lo cual puede tardar unos minutos. Esperemos 5 minutos y revisemos otra vez."}
+  no_provider_connection: {en: "A red or orange internet light usually means the box can't reach your internet company. That's often on their side.", es: "Una luz roja o naranja en la del internet normalmente significa que la cajita no puede llegar a tu compañía de internet. Muchas veces el problema está de su lado."}
+  device_problem: {en: "A red or orange light there usually means the box itself has a problem. Your company's light guide will say for sure.", es: "Una luz roja o naranja ahí normalmente significa que la cajita tiene un problema. La guía de luces de tu compañía te dirá con certeza."}
+  usually_ok: {en: "Solid green, white or blue usually means that part is working fine.", es: "Verde, blanco o azul fijo normalmente significa que esa parte está funcionando bien."}
+  activity_or_connecting: {en: "Blinking usually means it's busy sending data or still connecting. That's normal for a few minutes.", es: "Si parpadea, normalmente significa que está ocupada enviando datos o todavía conectándose. Es normal por unos minutos."}
+  unclear: {en: "That color usually means different things on different boxes. Your company's light guide will say for sure.", es: "Ese color normalmente significa cosas distintas en cajitas distintas. La guía de luces de tu compañía te dirá con certeza."}
 
-guide_hint: {en: "Every box is a little different, so here's your company's support page with their light guide:"}
+guide_hint: {en: "Every box is a little different, so here's your company's support page with their light guide:", es: "Cada cajita es un poco diferente, así que aquí está la página de soporte de tu compañía con su guía de luces:"}

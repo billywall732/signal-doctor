@@ -1,7 +1,7 @@
 id: billing_account
 area: other
-title: {en: "Bill, plan, account or contract"}
-intro: {en: "Bills and plans are something only your company can look at."}
+title: {en: "Bill, plan, account or contract", es: "Factura, plan, cuenta o contrato"}
+intro: {en: "Bills and plans are something only your company can look at.", es: "Las facturas y los planes solo los puede revisar tu compañía."}
 intents:
   en:
     - "my bill went up"
@@ -20,9 +20,9 @@ intents:
 requires: []
 steps:
   - id: s1
-    say: {en: "That's something only your company can see, so here's their support page. Have your bill handy when you contact them, but you don't need to share anything from it with me."}
+    say: {en: "That's something only your company can see, so here's their support page. Have your bill handy when you contact them, but you don't need to share anything from it with me.", es: "Eso solo lo puede ver tu compañía, así que aquí está su página de ayuda. Ten a la mano tu factura cuando les escribas, pero no me compartas nada de ella."}
     on: {no: provider, yes: provider}
-    why: {en: "Your bill and account are private, and only your company can change them."}
+    why: {en: "Your bill and account are private, and only your company can change them.", es: "Tu factura y tu cuenta son privadas, y solo tu compañía las puede cambiar."}
 links: [isp.support, carrier.support]
 sources: [own]
-tip: {en: "Tip: most companies' apps show your bill and plan anytime."}
+tip: {en: "Tip: most companies' apps show your bill and plan anytime.", es: "Tip: la mayoría de las apps de las compañías te muestran tu factura y tu plan en cualquier momento."}

@@ -1,7 +1,7 @@
 id: wifi_one_device
 area: wifi
-title: {en: "One device can't connect"}
-intro: {en: "Okay, so everything else is fine and just one device is being stubborn. Let's sort it out."}
+title: {en: "One device can't connect", es: "Un aparato no se puede conectar"}
+intro: {en: "Okay, so everything else is fine and just one device is being stubborn. Let's sort it out.", es: "Okay, entonces todo lo demás está bien y solo un aparato anda necio. Vamos a resolverlo."}
 intents:
   en:
     - "my phone won't connect to the wifi"
@@ -20,56 +20,56 @@ intents:
 requires: [device_os]
 steps:
   - id: s1
-    label: {en: "turned airplane mode on and off"}
-    say: {en: "Let's start easy: turn on airplane mode, wait 15 seconds, then turn it off. Then try joining the Wi-Fi again."}
+    label: {en: "turned airplane mode on and off", es: "encendiste y apagaste el modo avión"}
+    say: {en: "Let's start easy: turn on airplane mode, wait 15 seconds, then turn it off. Then try joining the Wi-Fi again.", es: "Empecemos fácil: activa el modo avión, espera 15 segundos y desactívalo. Luego intenta conectarte otra vez al Wi-Fi."}
     how:
-      iphone: {en: "Swipe down from the top right corner and tap the airplane. Wait 15 seconds and tap it again. Make sure the Wi-Fi icon is on (blue)."}
-      android: {en: "Swipe down from the top of the screen and tap Airplane mode. Wait 15 seconds and tap it again. Make sure Wi-Fi is on."}
-      other: {en: "On a laptop, turn Wi-Fi off from the Wi-Fi icon, wait 15 seconds, and turn it back on. On a TV, look in Settings under Network."}
-    why: {en: "This makes the device let go of its connections and start fresh."}
+      iphone: {en: "Swipe down from the top right corner and tap the airplane. Wait 15 seconds and tap it again. Make sure the Wi-Fi icon is on (blue).", es: "Desliza el dedo desde la esquina superior derecha y toca el avioncito. Espera 15 segundos y tócalo otra vez. Asegúrate de que el icono del Wi-Fi esté encendido (azul)."}
+      android: {en: "Swipe down from the top of the screen and tap Airplane mode. Wait 15 seconds and tap it again. Make sure Wi-Fi is on.", es: "Desliza el dedo desde la parte de arriba de la pantalla y toca Modo avión. Espera 15 segundos y tócalo otra vez. Asegúrate de que el Wi-Fi esté encendido."}
+      other: {en: "On a laptop, turn Wi-Fi off from the Wi-Fi icon, wait 15 seconds, and turn it back on. On a TV, look in Settings under Network.", es: "En una laptop, apaga el Wi-Fi desde el icono del Wi-Fi, espera 15 segundos y vuelve a encenderlo. En una tele, busca en Ajustes dentro de Red."}
+    why: {en: "This makes the device let go of its connections and start fresh.", es: "Esto hace que el aparato suelte sus conexiones y empiece de nuevo."}
   - id: s2
-    label: {en: "restarted {device}"}
-    say: {en: "Now restart {device}: turn it all the way off, wait 10 seconds, and turn it back on."}
+    label: {en: "restarted {device}", es: "reiniciaste {device}"}
+    say: {en: "Now restart {device}: turn it all the way off, wait 10 seconds, and turn it back on.", es: "Ahora reinicia {device}: apágalo por completo, espera 10 segundos y vuelve a encenderlo."}
     how:
-      iphone: {en: "Hold the side button and either volume button until you see the slider, then slide to turn it off. Hold the side button again to turn it on."}
-      android: {en: "Hold the power button (on some phones, power and volume up together) and tap Restart."}
-      other: {en: "Use Restart from the menu, or unplug it for 10 seconds if it's a TV."}
-    why: {en: "A restart clears out glitches in the device's Wi-Fi."}
+      iphone: {en: "Hold the side button and either volume button until you see the slider, then slide to turn it off. Hold the side button again to turn it on.", es: "Mantén presionado el botón lateral y cualquiera de los botones de volumen hasta que veas el control deslizante, luego deslízalo para apagarlo. Mantén presionado el botón lateral otra vez para encenderlo."}
+      android: {en: "Hold the power button (on some phones, power and volume up together) and tap Restart.", es: "Mantén presionado el botón de encendido (en algunos teléfonos, encendido y subir volumen juntos) y toca Reiniciar."}
+      other: {en: "Use Restart from the menu, or unplug it for 10 seconds if it's a TV.", es: "Usa Reiniciar del menú, o desconéctalo por 10 segundos si es una tele."}
+    why: {en: "A restart clears out glitches in the device's Wi-Fi.", es: "Reiniciar borra los errores del Wi-Fi en el aparato."}
   - id: s3
-    label: {en: "forgot the Wi-Fi network and joined again"}
-    say: {en: "Let's make it forget your Wi-Fi and join again fresh. Have the password from the sticker on the Wi-Fi box ready (no need to share it with me)."}
+    label: {en: "forgot the Wi-Fi network and joined again", es: "olvidaron la red Wi-Fi y se volvieron a conectar"}
+    say: {en: "Let's make it forget your Wi-Fi and join again fresh. Have the password from the sticker on the Wi-Fi box ready (no need to share it with me).", es: "Vamos a hacer que olvide tu Wi-Fi y se conecte de nuevo desde cero. Ten a la mano la contraseña de la etiqueta de la cajita del Wi-Fi (no me la compartas)."}
     how:
-      iphone: {en: "Open Settings, tap Wi-Fi, tap the little (i) next to your network, and tap Forget This Network. Then tap your network in the list and join it with the password from the sticker."}
-      android: {en: "Open Settings, tap Network & internet (or Connections), tap Wi-Fi, tap the gear next to your network, and tap Forget. Then tap your network and join it with the password from the sticker."}
-      other: {en: "In the Wi-Fi settings, find your network, choose Forget (or Remove), then join it again with the password."}
-    why: {en: "The device may be holding on to an old or wrong password. Forgetting the network clears it."}
+      iphone: {en: "Open Settings, tap Wi-Fi, tap the little (i) next to your network, and tap Forget This Network. Then tap your network in the list and join it with the password from the sticker.", es: "Abre Ajustes, toca Wi-Fi, toca la (i) pequeña junto a tu red y toca Olvidar esta red. Luego toca tu red en la lista y conéctate con la contraseña de la etiqueta."}
+      android: {en: "Open Settings, tap Network & internet (or Connections), tap Wi-Fi, tap the gear next to your network, and tap Forget. Then tap your network and join it with the password from the sticker.", es: "Abre Configuración, toca Red e internet (o Conexiones), toca Wi-Fi, toca el engranaje junto a tu red y toca Olvidar. Luego toca tu red y conéctate con la contraseña de la etiqueta."}
+      other: {en: "In the Wi-Fi settings, find your network, choose Forget (or Remove), then join it again with the password.", es: "En los ajustes del Wi-Fi, busca tu red, elige Olvidar (o Quitar) y vuelve a conectarte con la contraseña."}
+    why: {en: "The device may be holding on to an old or wrong password. Forgetting the network clears it.", es: "El aparato puede estar guardando una contraseña vieja o equivocada. Olvidar la red la borra."}
     links:
-      - {label: {en: "Apple's guide: forget a Wi-Fi network"}, url: "https://support.apple.com/102480"}
-      - {label: {en: "Google's guide: Wi-Fi on Android"}, url: "https://support.google.com/android/answer/9075847"}
+      - {label: {en: "Apple's guide: forget a Wi-Fi network", es: "Guía de Apple: olvidar una red Wi-Fi"}, url: "https://support.apple.com/102480"}
+      - {label: {en: "Google's guide: Wi-Fi on Android", es: "Guía de Google: Wi-Fi en Android"}, url: "https://support.google.com/android/answer/9075847"}
   - id: s4
-    label: {en: "set the date and time to automatic"}
-    say: {en: "Check that the date and time on {device} are set automatically."}
+    label: {en: "set the date and time to automatic", es: "pon la fecha y la hora en automático"}
+    say: {en: "Check that the date and time on {device} are set automatically.", es: "Revisa que la fecha y la hora en {device} estén configuradas automáticamente."}
     how:
-      iphone: {en: "Open Settings, tap General, tap Date & Time, and turn on Set Automatically."}
-      android: {en: "Open Settings, tap System, tap Date & time, and turn on Set time automatically."}
-      other: {en: "Look in Settings for Date & time and turn on the automatic option."}
-    why: {en: "A wrong date can stop secure connections from working."}
+      iphone: {en: "Open Settings, tap General, tap Date & Time, and turn on Set Automatically.", es: "Abre Ajustes, toca General, toca Fecha y hora, y activa Ajustar automáticamente."}
+      android: {en: "Open Settings, tap System, tap Date & time, and turn on Set time automatically.", es: "Abre Configuración, toca Sistema, toca Fecha y hora, y activa Ajustar hora automáticamente."}
+      other: {en: "Look in Settings for Date & time and turn on the automatic option.", es: "Busca Fecha y hora en Ajustes y activa la opción automática."}
+    why: {en: "A wrong date can stop secure connections from working.", es: "Una fecha equivocada puede impedir que las conexiones seguras funcionen."}
   - id: s5
-    label: {en: "turned off VPN and private address for a test"}
-    say: {en: "If {device} has a VPN or security app, turn it off for a minute and try again. Turn it back on afterward."}
+    label: {en: "turned off VPN and private address for a test", es: "apagué la VPN y la dirección privada para una prueba"}
+    say: {en: "If {device} has a VPN or security app, turn it off for a minute and try again. Turn it back on afterward.", es: "Si {device} tiene una VPN o una app de seguridad, apágala un minuto y vuelve a intentar. Luego vuélvela a encender."}
     how:
-      iphone: {en: "Open Settings, tap VPN, and switch it off. Also tap Wi-Fi, tap the (i) by your network, and turn off Private Wi-Fi Address for a test."}
-      android: {en: "Open the VPN or security app and turn it off for now. In Wi-Fi settings, tap the gear by your network and set Privacy to use the device MAC for a test."}
-      other: {en: "Turn off any VPN or security app for a minute."}
-    why: {en: "Some VPNs and privacy features don't get along with certain Wi-Fi boxes."}
+      iphone: {en: "Open Settings, tap VPN, and switch it off. Also tap Wi-Fi, tap the (i) by your network, and turn off Private Wi-Fi Address for a test.", es: "Abre Ajustes, toca VPN y apágala. También toca Wi-Fi, toca la (i) junto a tu red y apaga Dirección privada de Wi-Fi para una prueba."}
+      android: {en: "Open the VPN or security app and turn it off for now. In Wi-Fi settings, tap the gear by your network and set Privacy to use the device MAC for a test.", es: "Abre la VPN o la app de seguridad y apágala por ahora. En los ajustes de Wi-Fi, toca el engranaje junto a tu red y cambia Privacidad para usar la dirección MAC del dispositivo para una prueba."}
+      other: {en: "Turn off any VPN or security app for a minute.", es: "Apaga cualquier VPN o app de seguridad por un minuto."}
+    why: {en: "Some VPNs and privacy features don't get along with certain Wi-Fi boxes.", es: "Algunas VPN y funciones de privacidad no se llevan bien con ciertas cajitas del Wi-Fi."}
   - id: s6
-    label: {en: "checked for a software update"}
-    say: {en: "Last one: check if {device} has a software update waiting, and install it if it does."}
+    label: {en: "checked for a software update", es: "revisé si había una actualización de software"}
+    say: {en: "Last one: check if {device} has a software update waiting, and install it if it does.", es: "Última cosa: revisa si {device} tiene una actualización de software pendiente, y si la tiene, instálala."}
     how:
-      iphone: {en: "Open Settings, tap General, tap Software Update. It's best to plug in the charger first."}
-      android: {en: "Open Settings, tap System (or Software update), then System update."}
-      other: {en: "Look in Settings for Update or Software update."}
-    why: {en: "Updates often fix Wi-Fi bugs."}
+      iphone: {en: "Open Settings, tap General, tap Software Update. It's best to plug in the charger first.", es: "Abre Ajustes, toca General y luego Actualización de software. Lo mejor es conectar el cargador primero."}
+      android: {en: "Open Settings, tap System (or Software update), then System update.", es: "Abre Ajustes, toca Sistema (o Actualización de software), luego toca Actualización del sistema."}
+      other: {en: "Look in Settings for Update or Software update.", es: "Busca en Ajustes Actualización o Actualización de software."}
+    why: {en: "Updates often fix Wi-Fi bugs.", es: "Las actualizaciones muchas veces arreglan errores del Wi-Fi."}
 links: [isp.support]
 sources: [own]
-tip: {en: "Tip: if this happens again, forgetting the network and rejoining is usually the quickest fix."}
+tip: {en: "Tip: if this happens again, forgetting the network and rejoining is usually the quickest fix.", es: "Un consejito: si esto vuelve a pasar, olvidar la red y volver a conectarte suele ser lo más rápido."}
