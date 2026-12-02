@@ -7,12 +7,19 @@ Nothing is stored: each browser tab has one Session in server memory, dropped af
 """
 
 import os
+import sys
 
 os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")  # before importing gradio
 
+from dotenv import load_dotenv  # noqa: E402
+
+# Before the signal_doctor imports: they read SD_DAILY_LLM_CALLS etc. at import time. Values are never printed.
+# Not under pytest: tests must never see the real API key.
+if "pytest" not in sys.modules:
+    load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
+
 import html  # noqa: E402
 import re  # noqa: E402
-import sys  # noqa: E402
 
 import gradio as gr  # noqa: E402
 
@@ -193,9 +200,6 @@ def launch_options(argv: list[str], env: dict) -> dict:
 
 
 def main() -> None:
-    from dotenv import load_dotenv
-
-    load_dotenv(Path(__file__).resolve().parent / ".env")  # SD_PASSWORD, ANTHROPIC_API_KEY; never printed
     options = launch_options(sys.argv[1:], dict(os.environ))  # before loading models: fail fast
 
     from signal_doctor.llm import Answerer

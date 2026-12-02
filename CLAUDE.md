@@ -1,6 +1,6 @@
 # Signal Doctor
 
-Bilingual (English/Spanish) mobile chat that walks Billy's friends and family through Wi-Fi, home internet and cell fixes one step at a time. Also a portfolio piece: code quality, tests and a clear README matter. Repo: `signal-doctor` (GitHub remote added later). Hosted on Hugging Face Spaces (Gradio SDK), behind a password.
+Bilingual (English/Spanish) mobile chat that walks Billy's friends and family through Wi-Fi, home internet and cell fixes one step at a time. Also a portfolio piece: code quality, tests and a clear README matter. Repo: `signal-doctor` (GitHub remote added later). Hosted on Billy's PC behind a Cloudflare Tunnel (`app.py --public` via `start-public.bat`), behind a password; moving to a free Hugging Face ZeroGPU Space is a later step.
 
 Design pack in `docs\`: read `docs\claude-code-handoff.md` (build prompt, non-negotiable rules) and the numbered docs before writing code. `docs\prototype.html` is the UX to match.
 
@@ -8,15 +8,15 @@ Design pack in `docs\`: read `docs\claude-code-handoff.md` (build prompt, non-ne
 - Python 3.12, LangGraph (InMemorySaver only), LlamaIndex + Chroma, `intfloat/multilingual-e5-small` embeddings
 - Gradio 6 Blocks UI (`app.py`)
 - Claude Haiku 5.5 (`claude-haiku-5-5`), fallback only: low-confidence routing and off-script questions
-- pytest; GitHub Actions for tests and a 12-hour keep-warm ping
+- pytest; GitHub Actions for tests and a monthly link check
 
 ## Commands
 - `py -3.12 -m venv .venv` then `.\.venv\Scripts\Activate.ps1`
 - `pip install -r requirements.txt`
 - `pytest`
-- `python app.py`: run locally
+- `python app.py`: run locally (`--lan` for a phone on the same Wi-Fi)
 - `python eval\run_eval.py`: eval with mocked LLM (`--live` calls the API: ask first)
-- Deploy: `git push` to the HF Space remote (ask first, every time)
+- Public: `start-public.bat` (runs `app.py --public`: 127.0.0.1:7860 only, refuses to start without `SD_PASSWORD`). Billy runs cloudflared and the tunnel himself; never ask for or handle the tunnel token.
 
 ## Working rules
 - Windows/PowerShell commands. `pathlib` everywhere; read/write files as UTF-8.

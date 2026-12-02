@@ -22,9 +22,9 @@ LLM_MODEL = "claude-haiku-5-5"
 OFF_TOPIC = "off_topic"
 # Route locally only when the classifier's top probability reaches this.
 # Tuned on the dev set in scripts/tune_router.py (never on the test_router phrases).
-CUTOFF = float(os.getenv("SD_ROUTER_CUTOFF", "0.7"))
+CUTOFF = float(os.getenv("SD_ROUTER_CUTOFF") or "0.7")
 # Skipping the LLM to say "off-topic" needs a higher bar: a wrong off-topic reply is a dead end.
-OFF_TOPIC_CUTOFF = float(os.getenv("SD_ROUTER_OFF_TOPIC_CUTOFF", "0.85"))
+OFF_TOPIC_CUTOFF = float(os.getenv("SD_ROUTER_OFF_TOPIC_CUTOFF") or "0.85")
 C = 1.0  # features are standardized first: raw e5 vectors sit so close together that probabilities stay flat
 
 SYSTEM = """You sort one message from a non-technical person into a home Wi-Fi, home internet or cell phone help topic.

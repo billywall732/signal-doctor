@@ -101,7 +101,8 @@ signal-doctor/
 │  ├─ fetch_sources.py          # allowlist of approved URLs only
 │  └─ translate_playbooks.py    # one-time: Haiku drafts say.es / why.es, you review
 ├─ .github/workflows/
-│  └─ tests.yml                 # pytest on push (no API key needed)
+│  ├─ tests.yml                 # pytest on push (no API key needed)
+│  └─ linkcheck.yml             # monthly: provider and device-maker links still load (status codes only)
 ├─ eval/
 │  ├─ scenarios.yaml            # 25 scenarios (04-test-scenarios.yaml)
 │  ├─ run_eval.py

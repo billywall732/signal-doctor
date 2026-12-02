@@ -39,7 +39,7 @@ PROVIDERS = yaml.safe_load(PROVIDERS_YAML.read_text(encoding="utf-8"))
 
 MAX_TURNS = 30
 SESSION_LLM_CAP = 8
-DAILY_LLM_CAP = int(os.environ.get("SD_DAILY_LLM_CALLS", "300"))
+DAILY_LLM_CAP = int(os.environ.get("SD_DAILY_LLM_CALLS") or "300")  # blank in .env = default
 MAX_SPEED_TRIES = 2
 DEVICE_HOW = {"iphone": "iphone", "android": "android", "other_device": "other"}
 STEP_RESULTS = {"yes": "fixed", "no": "not_fixed", "cant": "skipped"}
