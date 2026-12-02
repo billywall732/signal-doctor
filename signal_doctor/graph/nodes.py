@@ -205,7 +205,7 @@ def goto_target(target: str, **update) -> Command:
 
 def make_nodes(router: Callable | None = None, llm: Callable | None = None) -> dict[str, Callable]:
     """router(text, lang, allow_llm) -> {"playbook_id": str | None, "method": "local" | "llm"}.
-    llm(question, lang, step, playbook) -> str. Both optional until Phases 5 and 6.
+    llm(question, lang, step, playbook) -> {"text", "links"}. Both optional until Phases 5 and 6.
     """
 
     def start(state):
@@ -307,9 +307,8 @@ def make_nodes(router: Callable | None = None, llm: Callable | None = None) -> d
         step = current_step(state) if state["playbook_id"] else None
         pb = playbook(state) if state["playbook_id"] else None
         answer = llm(state["text"], lang, step, pb)
-        return wait_for(
-            state["pending"], outbox=[msg(answer)], llm_calls=state["llm_calls"] + 1, tools_called=["llm_answer"]
-        )
+        outbox = [msg(answer["text"])] + ([{"type": "links", "links": answer["links"]}] if answer["links"] else [])
+        return wait_for(state["pending"], outbox=outbox, llm_calls=state["llm_calls"] + 1, tools_called=["llm_answer"])
 
     def select_playbook(state):
         pb = playbook(state)

@@ -1,0 +1,16 @@
+# Real phrases collected from family and friends for Phase 8 (router check on real wording).
+# Write them exactly as typed (typos, Spanglish and all), but never include names, addresses,
+# phone numbers, account numbers or passwords: replace those with [name], [address] and so on.
+#
+# playbook: the expected playbook id (see data/playbooks/*.yaml), or off_topic.
+# note: optional, e.g. who would say it ("mom", "teen") or why the label is tricky.
+#
+# Example:
+#   en:
+#     - text: "the wifi is acting up again in the back room"
+#       playbook: wifi_weak_rooms
+#       note: "mom"
+
+en: []
+
+es: []

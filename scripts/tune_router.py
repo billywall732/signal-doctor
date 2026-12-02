@@ -57,6 +57,19 @@ DEV = [
     ("no puedo activar las llamadas por wifi", "cell_wifi_calling"),
     ("el control del portón no funciona", "off_topic"),
     ("qué película veo hoy", "off_topic"),
+    # near misses: on-topic phrases that sound off-topic, and off-topic ones that sound on-topic
+    ("my Roku won't connect to wifi", "wifi_one_device"),
+    ("Ring doorbell keeps going offline", "wifi_one_device"),
+    ("my alexa says it's having trouble connecting", "wifi_one_device"),
+    ("la tele no agarra el wifi", "wifi_one_device"),
+    ("el termostato perdió la conexión al wifi", "wifi_one_device"),
+    ("el timbre ring se desconecta a cada rato", "wifi_one_device"),
+    ("my Netflix password", "off_topic"),
+    ("TV remote not working", "off_topic"),
+    ("how do I change my netflix plan", "off_topic"),
+    ("my phone screen is cracked", "off_topic"),
+    ("se me olvidó la contraseña de netflix", "off_topic"),
+    ("la batería del celular se acaba muy rápido", "off_topic"),
 ]
 
 

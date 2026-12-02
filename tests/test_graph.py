@@ -155,7 +155,7 @@ def test_typed_questions_use_the_llm_up_to_the_session_cap():
 
     def llm(question, lang, step, playbook):
         calls.append(question)
-        return "Here's what that means."
+        return {"text": "Here's what that means.", "links": []}
 
     session = Session(build_graph(llm=llm))
     session.start()
@@ -207,7 +207,7 @@ def test_every_playbook_runs_to_an_end(button, lang):
 
 
 def test_start_over_keeps_the_llm_count():
-    session = Session(build_graph(llm=lambda *a: "ok"))
+    session = Session(build_graph(llm=lambda *a: {"text": "ok", "links": []}))
     session.start()
     session.send("btn:wifi")
     session.send("btn:wifi_one_device")
