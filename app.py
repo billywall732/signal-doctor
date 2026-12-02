@@ -1,6 +1,8 @@
 """Signal Doctor: Gradio 6 Blocks UI over the LangGraph flow (signal_doctor/graph).
 
-python app.py   runs locally. On Hugging Face Spaces the password (SD_PASSWORD) is required.
+python app.py            runs locally (127.0.0.1)
+python app.py --lan      reachable from a phone on the same Wi-Fi
+python app.py --public   for the Cloudflare Tunnel: 127.0.0.1 only, SD_PASSWORD required (start-public.bat)
 Nothing is stored: each browser tab has one Session in server memory, dropped after 30 idle minutes.
 """
 
@@ -173,25 +175,43 @@ body.big-text .chip{font-size:1.1rem!important}
 """
 
 
+def launch_options(argv: list[str], env: dict) -> dict:
+    """Where to listen and whether to require the password.
+
+    (default)  127.0.0.1, password only if SD_PASSWORD is set (local testing)
+    --lan      0.0.0.0, so a phone on the same Wi-Fi can open it
+    --public   127.0.0.1 only, for the Cloudflare Tunnel on this PC: the password is required
+    """
+    public, lan = "--public" in argv, "--lan" in argv
+    if public and lan:
+        raise SystemExit("--public and --lan can't be used together: the tunnel needs 127.0.0.1 only")
+    password = env.get("SD_PASSWORD", "").strip()
+    if (public or env.get("SPACE_ID")) and not password:
+        raise SystemExit("SD_PASSWORD is not set: refusing to start a public Signal Doctor without the password")
+    return {"server_name": "0.0.0.0" if lan else "127.0.0.1", "server_port": 7860,
+            "auth": [("family", password)] if password else None, "lan": lan}
+
+
 def main() -> None:
+    from dotenv import load_dotenv
+
+    load_dotenv(Path(__file__).resolve().parent / ".env")  # SD_PASSWORD, ANTHROPIC_API_KEY; never printed
+    options = launch_options(sys.argv[1:], dict(os.environ))  # before loading models: fail fast
+
     from signal_doctor.llm import Answerer
     from signal_doctor.rag.retriever import retrieve
     from signal_doctor.rag.router import Router
 
     retrieve("warm up", k=1)  # builds chroma_db/ at startup if it's missing
     demo = make_demo(build_graph(router=Router(), llm=Answerer()))
-    password = os.environ.get("SD_PASSWORD")
-    if not password and os.environ.get("SPACE_ID"):
-        raise SystemExit("SD_PASSWORD is not set: refusing to run the Space without the password")
-    lan = "--lan" in sys.argv  # reachable from a phone on the same Wi-Fi
-    if lan:
+    if options.pop("lan"):
         import socket
 
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
             probe.connect(("192.0.2.1", 80))  # no packet sent; finds this PC's LAN address
             print(f"On your phone (same Wi-Fi), open: http://{probe.getsockname()[0]}:7860")
-    demo.launch(server_name="0.0.0.0" if lan else None, auth=[("family", password)] if password else None, pwa=True, css=CSS,
-                theme=gr.themes.Base(), footer_links=[], favicon_path=ICON_512, head=HEAD, allowed_paths=[str(ASSETS)])
+    demo.launch(**options, pwa=True, css=CSS, theme=gr.themes.Base(), footer_links=[], favicon_path=ICON_512,
+                head=HEAD, allowed_paths=[str(ASSETS)])
 
 
 if __name__ == "__main__":

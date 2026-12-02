@@ -47,3 +47,18 @@ def test_logo_and_icons():
     assert svg.startswith('<svg class="logo"') and "c2pa" not in svg.split(">", 1)[1] and "<metadata>" not in svg
     assert app.ICON_192.exists() and app.ICON_512.exists()
     assert app.file_url(app.LOGO) in app.HEAD and app.file_url(app.ICON_192) in app.HEAD
+
+
+def test_public_listens_on_localhost_only_and_requires_the_password():
+    opts = app.launch_options(["--public"], {"SD_PASSWORD": "pw"})
+    assert opts["server_name"] == "127.0.0.1" and opts["auth"] == [("family", "pw")] and not opts["lan"]
+    for env in ({}, {"SD_PASSWORD": "  "}):
+        with pytest.raises(SystemExit, match="SD_PASSWORD"):
+            app.launch_options(["--public"], env)
+    with pytest.raises(SystemExit, match="together"):
+        app.launch_options(["--public", "--lan"], {"SD_PASSWORD": "pw"})
+
+
+def test_local_and_lan_modes():
+    assert app.launch_options([], {})["server_name"] == "127.0.0.1" and app.launch_options([], {})["auth"] is None
+    assert app.launch_options(["--lan"], {})["server_name"] == "0.0.0.0"
