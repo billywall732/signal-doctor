@@ -167,13 +167,15 @@ CSS = """
 @media (prefers-color-scheme:dark){:root{--bg:#121110;--surface:#1c1b19;--ink:#f1ede4;--rule:#33302b;--accent:#9ccc3c;
   --brand:#ff6a33;--link:#ff8a5c}}
 .gradio-container{max-width:480px!important;margin:0 auto!important;padding:0 8px!important}
-.app .top{align-items:center;gap:8px;border-top:2px solid var(--accent)}
+.app .top{align-items:center;gap:8px;flex-wrap:wrap!important;border-top:2px solid var(--accent)}
+.app .top>:first-child{flex:1 0 auto!important;min-width:fit-content!important}  /* title never squeezed under EN/ES */
 .brand{display:flex;align-items:center;gap:10px}.brand .logo{width:36px;height:36px;flex:none}
-.brand b{display:block;font-weight:780;font-size:1.12em}.brand small{color:#77736a;font-size:.72em}
+.brand b{display:block;white-space:nowrap;font-weight:780;font-size:1.12em}.brand small{color:#77736a;font-size:.72em}
 .chip{min-height:44px!important;border-radius:999px!important;border:1.5px solid var(--ink)!important;font-weight:600!important}
 .chip.primary{background:var(--brand)!important;border-color:var(--brand)!important;color:#141311!important}
 .iconbtn{min-height:44px;min-width:44px}
 .controls{flex-wrap:wrap!important;gap:8px!important}
+.controls .chip{flex:1 1 calc(50% - 4px)!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere}
 .prog{display:flex;gap:4px;margin:6px 0}.prog i{flex:0 0 18px;height:4px;border-radius:2px;background:var(--rule)}
 .prog i.on{background:var(--accent)}
 details summary{cursor:pointer;color:var(--link);font-weight:600}
