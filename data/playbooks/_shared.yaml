@@ -101,3 +101,48 @@ provider_call_script:
   and: {en: "and", es: "y"}
   ask: {en: "Can you check if there's a problem on your side?", es: "¿Pueden revisar si hay un problema de su lado?"}
 escalate: {en: "Okay, let's get Billy in on this. Here's a summary: tap Copy and paste it into your text with Billy.", es: "Bueno, vamos a meter a Billy en esto. Aquí está el resumen: toca Copiar y pégalo en tu mensaje para Billy."}
+
+# Router training only: things people type that aren't Wi-Fi, home internet or cell problems.
+router_off_topic:
+  en:
+    - "my car battery is dead"
+    - "the check engine light is on"
+    - "what's the forecast for this weekend"
+    - "is it going to rain today"
+    - "how do I make lasagna"
+    - "give me a recipe for chicken soup"
+    - "the tv remote stopped working"
+    - "I can't log in to my bank account"
+    - "forgot my email password"
+    - "how do I reset my facebook password"
+    - "my printer is out of ink"
+    - "the dishwasher won't drain"
+    - "what time does the pharmacy close"
+    - "tell me a joke"
+    - "who is the president"
+    - "help me with my math homework"
+    - "my laptop screen is cracked"
+    - "the washing machine is leaking"
+    - "book me a flight to Mexico"
+    - "write a birthday message for my sister"
+  es:
+    - "se me descargó la batería del carro"
+    - "se prendió la luz del motor"
+    - "cómo va a estar el clima mañana"
+    - "va a llover hoy"
+    - "cómo hago enchiladas"
+    - "dame una receta de pozole"
+    - "el control de la tele no funciona"
+    - "no puedo entrar a mi cuenta del banco"
+    - "olvidé la contraseña de mi correo"
+    - "cómo cambio la contraseña de facebook"
+    - "la impresora no tiene tinta"
+    - "la lavadora no saca el agua"
+    - "a qué hora cierra la farmacia"
+    - "cuéntame un chiste"
+    - "quién ganó el partido"
+    - "ayúdame con la tarea de matemáticas"
+    - "se rompió la pantalla de mi laptop"
+    - "el refrigerador no enfría"
+    - "quiero comprar boletos de avión"
+    - "escríbeme un poema de amor"

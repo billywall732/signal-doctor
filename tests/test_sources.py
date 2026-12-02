@@ -106,3 +106,17 @@ def test_openwrt_rows_are_marked_as_changed_excerpts():
     for line in md.splitlines():
         if "openwrt.org" in line:
             assert "Excerpt, modified" in line and "CC BY-SA 4.0" in line
+
+
+def test_retrieve_returns_text_with_source_url_and_license(tmp_path):
+    from signal_doctor.rag.retriever import retrieve
+
+    text_dir = tmp_path / "text"
+    text_dir.mkdir()
+    for entry, body in [(fs.ALLOWLIST[0], "Email needs 1 Mbps."), (fs.ALLOWLIST[3], "Give your VoIP provider your address.")]:
+        (text_dir / f"{entry['name']}.txt").write_text(fs.header(entry, "2026-12-01") + body, encoding="utf-8")
+    index = ingest.build_index(db_dir=tmp_path / "db", text_dir=text_dir, embed=MockEmbedding(embed_dim=8))
+    chunks = retrieve("why does wifi calling want my address", k=2, index=index)
+    assert len(chunks) == 2
+    assert {c["url"] for c in chunks} == {fs.ALLOWLIST[0]["url"], fs.ALLOWLIST[3]["url"]}
+    assert all(c["text"] and c["source"].startswith("fcc:") and c["license"].startswith("Public domain") for c in chunks)

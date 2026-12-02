@@ -6,6 +6,7 @@ The index is built at startup if missing and never committed (chroma_db/ is giti
     python -m signal_doctor.rag.ingest --rebuild  # rebuild from scratch
 """
 
+import functools
 import sys
 from pathlib import Path
 
@@ -22,6 +23,7 @@ EMBED_MODEL = "intfloat/multilingual-e5-small"
 CHUNK_TOKENS, OVERLAP = 300, 40  # well under e5-small's 512-token limit
 
 
+@functools.cache  # one e5-small in memory, shared by the index, the retriever and the router
 def embed_model():
     from llama_index.embeddings.huggingface import HuggingFaceEmbedding  # heavy import, only when needed
 

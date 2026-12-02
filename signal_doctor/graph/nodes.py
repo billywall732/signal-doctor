@@ -203,7 +203,7 @@ def goto_target(target: str, **update) -> Command:
 
 
 def make_nodes(router: Callable | None = None, llm: Callable | None = None) -> dict[str, Callable]:
-    """router(text, lang, allow_llm) -> {"playbook_id": str | None, "method": "knn" | "llm"}.
+    """router(text, lang, allow_llm) -> {"playbook_id": str | None, "method": "local" | "llm"}.
     llm(question, lang, step, playbook) -> str. Both optional until Phases 5 and 6.
     """
 
