@@ -69,3 +69,40 @@ def test_ingest_builds_once_with_metadata(tmp_path):
     assert node.metadata["url"] == entry["url"] and node.metadata["license"].startswith("Public domain")
     again = ingest.build_index(db_dir=tmp_path / "db", text_dir=text_dir, embed=embed)
     assert again.vector_store._collection.count() == count  # loaded, not rebuilt
+
+
+def test_fcc_language_menu_is_dropped():
+    lines = ["- Español", "- 한국어", "- Tiếng Việt", "Compare typical online activities.", "- Español rocks"]
+    assert fs.clean_fcc(lines) == ["Compare typical online activities.", "- Español rocks"]
+
+
+def test_fcc_related_content_list_is_dropped():
+    lines = ["#### Related Content", "- Getting Broadband Q&A", "- Household Broadband Guide",
+             "Speeds are based on one activity.", "- Restart the router"]
+    assert fs.clean_fcc(lines) == ["Speeds are based on one activity.", "- Restart the router"]
+
+
+@pytest.mark.parametrize("marker", ["#### Printable Version", "## Related Resources", "Date Last Updated/Reviewed:",
+                                    "Bureau/Office:", "Updated: Tuesday, January 13, 2026", "Request Alternate Format",
+                                    "Solicitudes de formato alternativo"])
+def test_fcc_footer_is_cut(marker):
+    lines = ["Online Multiplayer | 4", marker, "Tags:", "- Consumers", "File Your Complaint"]
+    assert fs.clean_fcc(lines) == ["Online Multiplayer | 4"]
+
+
+def test_drop_patterns_remove_lines_and_trailing_sentences():
+    html = ("<main><p>Wider channels mean more interference. Edit htmode options in the file "
+            "/etc/config/wireless and restart.</p><p>HT20 High Throughput 20MHz, 802.11n</p>"
+            "<p>HT40+ means the main channel is higher.</p><p>ASL video: How to plan.</p></main>")
+    entry = next(e for e in fs.ALLOWLIST if e["name"] == "openwrt-wifi-channels")
+    drop = entry["drop"] + [r"^ASL [Vv]ideo: .*$"]
+    assert fs.extract(html, "fcc", drop=drop) == (
+        "Wider channels mean more interference.\n\nHT40+ means the main channel is higher.\n")
+
+
+def test_openwrt_rows_are_marked_as_changed_excerpts():
+    rows = [(e, "2026-12-01") for e in fs.ALLOWLIST]
+    md = fs.license_md(rows)
+    for line in md.splitlines():
+        if "openwrt.org" in line:
+            assert "Excerpt, modified" in line and "CC BY-SA 4.0" in line

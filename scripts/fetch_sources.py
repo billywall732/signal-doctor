@@ -8,6 +8,7 @@ footer shows the expected license. raw/ is gitignored; the cleaned text and LICE
 """
 
 import datetime as dt
+import re
 import sys
 import urllib.request
 from html.parser import HTMLParser
@@ -36,21 +37,23 @@ ALLOWLIST = [
     {"name": "fcc-guia-de-velocidades-de-banda-ancha", "ids": ["fcc:broadband-speed-guide"], "lang": "es",
      "url": FCC + "consumers/guides/guia-de-velocidades-de-banda-ancha", "license": PD},
     {"name": "fcc-home-network-tips", "ids": ["fcc:home-network-tips"], "lang": "en",
-     "url": FCC + "home-network-tips", "license": PD},
+     "url": FCC + "home-network-tips", "license": PD,
+     "drop": [r"^Need Home Internet Service\?[\s\S]*"]},  # low-cost plan referrals, not fixes
     {"name": "fcc-voip-and-911-service", "ids": ["fcc:wifi-calling"], "lang": "en",
      "url": FCC + "consumers/guides/voip-and-911-service", "license": PD},
     {"name": "fcc-emergency", "ids": ["fcc:internet-outages", "fcc:wireless-outages"], "lang": "en",
-     "url": FCC + "emergency", "license": PD},
+     "url": FCC + "emergency", "license": PD,
+     "drop": [r"^Emergency communications tips: Don't be scared, be prepared\.$", r"^ASL [Vv]ideo: .*$"]},  # captions
     # config-heavy wiki pages: keep only the plain-language sections (headings that start with these)
+    # and drop (regex, multiline) admin-only lines
     {"name": "openwrt-wifi-channels", "ids": ["openwrt:wifi-channels"], "lang": "en",
      "url": "https://openwrt.org/docs/guide-user/network/wifi/basic", "license": CC,
-     "keep": ["htmode: Wi-Fi channel width"]},
+     "keep": ["htmode: Wi-Fi channel width"],
+     "drop": [r"^(V?HT\d+[+-]? (Very )?High Throughput|NOHT disables).*$",
+              r" Edit htmode options in the file /etc/config/wireless.*$"]},
     {"name": "openwrt-wifi-placement", "ids": ["openwrt:wifi-placement"], "lang": "en",
      "url": "https://openwrt.org/docs/guide-user/network/architecture/components", "license": CC,
-     "keep": ["Network Components"]},
-    {"name": "openwrt-wide-area-wifi", "ids": ["openwrt:wide-area-wifi"], "lang": "en",
-     "url": "https://openwrt.org/docs/guide-user/network/wifi/wide.area.wifi", "license": CC,
-     "keep": ["Introduction", "Acess Point Configuration"]},  # sic: the page's own spelling
+     "keep": ["Use of physical connections"]},  # the rest is switch/cable shopping and "don't use mesh"
 ]
 
 SKIP = {"script", "style", "nav", "header", "footer", "aside", "form", "pre", "noscript", "svg", "button", "img"}
@@ -117,8 +120,9 @@ class _Text(HTMLParser):
         self.buf = ""
 
 
-def extract(html: str, site: str, keep: list[str] | None = None) -> str:
-    """Plain text of the article; with `keep`, only sections whose heading starts with one of those."""
+def extract(html: str, site: str, keep: list[str] | None = None, drop: list[str] | None = None) -> str:
+    """Plain text of the article; with `keep`, only sections whose heading starts with one of those;
+    `drop` regexes (multiline) are removed from the result."""
     parser = _Text(CONTAINERS[site])
     parser.feed(html)
     parser.close()
@@ -135,7 +139,37 @@ def extract(html: str, site: str, keep: list[str] | None = None) -> str:
             if level:
                 kept.append(line)
         lines = kept
-    return "\n\n".join(lines).strip() + "\n"
+    if site == "fcc":
+        lines = clean_fcc(lines)
+    text = "\n\n".join(lines)
+    for pattern in drop or []:
+        text = re.sub(pattern, "", text, flags=re.M)
+    return re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
+
+
+# FCC page chrome: language menu, "Related Content" links, and everything from the page footer on
+FCC_LANGUAGES = {"English", "Español", "Français", "Kreyòl ayisyen", "Português", "Tagalog", "Tiếng Việt",
+                 "한국어", "繁體中文"}
+FCC_END = ("Printable Version", "Related Resources", "Date Last Updated", "Bureau/Office:", "Updated:",
+           "Request Alternate Format", "Alternate Format Requests", "Solicitudes de formato alternativo")
+
+
+def clean_fcc(lines: list[str]) -> list[str]:
+    out, in_related = [], False
+    for line in lines:
+        bare = line.lstrip("# ")
+        if any(bare.startswith(marker) for marker in FCC_END):
+            break  # footer: printable PDF, dates, tags, accessibility and complaint boilerplate
+        if line.startswith("- ") and line[2:] in FCC_LANGUAGES:
+            continue
+        if bare == "Related Content":
+            in_related = True
+            continue
+        if in_related and line.startswith("- "):
+            continue
+        in_related = False
+        out.append(line)
+    return out
 
 
 def header(entry: dict, fetched: str) -> str:
@@ -166,7 +200,7 @@ def build(entry: dict) -> tuple[str, str]:
         RAW.mkdir(parents=True, exist_ok=True)
         raw_path.write_text(html, encoding="utf-8")
         fetched = dt.date.today().isoformat()
-    text = extract(html, site, entry.get("keep"))
+    text = extract(html, site, entry.get("keep"), entry.get("drop"))
     if len(text) < 200:
         raise ValueError(f"only {len(text)} characters extracted from {entry['url']}; check the page")
     return header(entry, fetched) + text, fetched
@@ -176,19 +210,23 @@ def license_md(rows: list[tuple[dict, str]]) -> str:
     out = [
         "# Source text licenses",
         "",
-        "Plain-text extracts used for retrieval. Changes from the originals: navigation, images and code",
-        "blocks removed; wiki pages trimmed to the sections listed in `scripts/fetch_sources.py`.",
-        "Each file also starts with its source, license and fetch date.",
+        "Plain-text extracts used for retrieval. Each file also starts with its source, license and fetch date.",
+        "The exact sections kept and lines removed are listed in `scripts/fetch_sources.py`.",
         "",
-        "| File | Source | License | Fetched |",
-        "|---|---|---|---|",
+        "| File | Source | License | Fetched | Changes |",
+        "|---|---|---|---|---|",
     ]
     for entry, fetched in rows:
         lic = entry["license"]
         lic = f"[{lic}]({LICENSE_URLS[lic]})" if lic in LICENSE_URLS else lic
-        out.append(f"| text/{entry['name']}.txt | {entry['url']} | {lic} | {fetched} |")
-    out += ["", "OpenWrt wiki pages: © OpenWrt wiki contributors.",
-            "These extracts are shared under the same licenses as their originals.", ""]
+        if entry["license"] == CC:
+            changes = ("Excerpt, modified: only the listed sections kept, admin/config lines removed, "
+                       "converted from HTML to plain text")
+        else:
+            changes = "Converted to plain text; navigation, page footer and listed lines removed"
+        out.append(f"| text/{entry['name']}.txt | {entry['url']} | {lic} | {fetched} | {changes} |")
+    out += ["", "OpenWrt wiki excerpts: © OpenWrt wiki contributors, changed as noted above, and shared under",
+            "CC BY-SA 4.0 like the originals. FCC pages are US federal works in the public domain.", ""]
     return "\n".join(out)
 
 
@@ -206,6 +244,8 @@ def main() -> int:
         print("\n".join(f"FAIL {line}" for line in failed) + "\nNothing written.")
         return 1
     TEXT.mkdir(parents=True, exist_ok=True)
+    for stale in TEXT.glob("*.txt"):  # pages removed from the allowlist must leave the index too
+        stale.unlink()
     for entry, _, content in built:
         (TEXT / f"{entry['name']}.txt").write_text(content, encoding="utf-8")
     LICENSE_MD.write_text(license_md([(e, f) for e, f, _ in built]), encoding="utf-8")

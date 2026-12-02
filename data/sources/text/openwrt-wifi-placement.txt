@@ -1,0 +1,23 @@
+Source: https://openwrt.org/docs/guide-user/network/architecture/components
+Ids: openwrt:wifi-placement
+License: CC BY-SA 4.0
+Lang: en
+Fetched: 2026-12-01
+
+## Use of physical connections
+
+Most importantly: All clients (and of course switches) that can be connected using physical connections (Ethernet, SFP+) should be connected. The reason is because when using roads as an analogy:
+
+Physical connections are like a private Controlled-access_highway, where the communication is Full_duplex (in the vast majority of cases).
+
+This means that a 1GbE connection can do 1GbE download and 1GbE upload at the same time (for a total bidirectional speed of 2GbE) but will not do 2GbE in any single direction. This speed will be constant up to the maximum allowed length of the connection
+
+WiFi connections are like roads with multiple lanes shared between all devices and with the neighbors, and subject to radio interference and speed dropping with distance and obstacles.
+
+Using the same analogy, a WiFi channel in the 2.4 GHz, 5GHz or 6GHz can only ever have a certain physical width (Channel widths are 20,40, 80, 160, 320 MHz). This channel width is the maximum number of lanes that can used for both upload and download.
+
+Assuming that the physical speed of the WiFi connection (WiFi 6) is 1201 Mbps (80 MHz channel, 1024-QAM, 2×2 MIMO) close to the access point, this 1201 Mbps is the maximum shared between multiple devices and neighbors. https://www.wiisfi.com/#PHY
+
+As an example: 520 Mbps DL + 416 UL + 265 a neighbor the actual throughput (taking into account interference, losses and overhead) for the download will probably be about 365 Mbps for the device downloading, and upload of 290 Mbps for another device uploading at the same time, and approximately 185 Mbps used by the neighbor (total for upload and download)
+
+In an ideal scenario where only one device is downloading using this channel and no other devices nearby the speed might actually be 840Mbps (again taking into account interference, losses and overhead).

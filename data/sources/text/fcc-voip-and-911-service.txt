@@ -1,0 +1,55 @@
+Source: https://www.fcc.gov/consumers/guides/voip-and-911-service
+Ids: fcc:wifi-calling
+License: Public domain (US federal work, 17 U.S.C. §105)
+Lang: en
+Fetched: 2026-12-01
+
+Portable interconnected Voice over Internet Protocol (VoIP) services can be used from virtually any internet connection anywhere, which raises challenges for the emergency services community in determining the location from which a 911 call has originated.
+
+You should be aware that:
+
+- VoIP 911 calls may not connect to the 911 call center serving your current location or may improperly ring to the administrative line of the 911 call center, which may not be staffed after hours or by trained 911 operators.
+
+- VoIP 911 calls may correctly connect to the 911 call center but not automatically transmit the caller's phone number and/or location information.
+
+- VoIP customers may need to provide location or other information to their VoIP providers, and update this information each time they change locations for their VoIP 911 service to function properly.
+
+- VoIP service may not work during a power outage or when the internet connection fails or becomes overloaded.
+
+#### Tips for subscribers to fully interconnected VoIP service
+
+If you have or are thinking of subscribing to an interconnected VoIP service, you should:
+
+- Provide your accurate physical address to your interconnected VoIP service provider to ensure that emergency services can quickly be dispatched to your location.
+
+- Be familiar with your VoIP service provider's procedures for updating your address, and promptly update address information in the event of a change.
+
+- Have a clear understanding of any limitations of your 911 service.
+
+- Inform children, babysitters and visitors about your VoIP service and its 911 limitations, if any.
+
+- If your power is out or your internet connection is down, be aware that your VoIP service may not work. Consider installing a backup power supply, maintaining a traditional phone line or having a wireless phone as a backup.
+
+- If you have questions about whether the phone service you are receiving is an interconnected VoIP service, contact your service provider for further information.
+
+- 911 call centers currently lack the technical capability to receive photos and video. In addition, the ability to send text messages to 911 is only available in certain areas.
+
+#### FCC E911 rules
+
+The FCC requires that providers of interconnected VoIP telephone services using the Public Switched Telephone Network (PSTN) meet Enhanced 911 (E911) obligations. E911 systems automatically provide emergency service personnel with a 911 caller's call-back number and, in most cases, location information.
+
+To reduce possible risks to public safety, the FCC requires interconnected VoIP providers to:
+
+- Automatically provide 911 service to all customers as a standard, mandatory feature. VoIP providers may not allow customers to "opt-out" of 911 service.
+
+- Obtain a customer's physical location prior to service activation, and provide one or more easy ways for customers to update the location they have registered with the provider if it changes.
+
+- Transmit all 911 calls, as well as a callback number and the caller's registered physical location, to the appropriate emergency services call center or local emergency authority.
+
+- Take appropriate action to ensure customers have a clear understanding of the limitations, if any, of their 911 service. Providers must distribute labels warning customers if 911 service may be limited or not available and instruct them to place the labels on or near equipment used with VoIP service.
+
+- Obtain affirmative acknowledgement from all customers that they are aware of and understand the limitations of their 911 service.
+
+- Ensure that a 911 call is routed to the appropriate 911 call center in areas where emergency service providers are not capable of receiving or processing the location information or call back numbers are not automatically transmitted with 911 calls.
+
+VoIP service providers that do not fully interconnect with the public network are not currently required to comply with the FCC's 911 and E911 rules.

@@ -1,0 +1,43 @@
+Source: https://www.fcc.gov/home-network-tips
+Ids: fcc:home-network-tips
+License: Public domain (US federal work, 17 U.S.C. §105)
+Lang: en
+Fetched: 2026-12-01
+
+Home internet needs changed significantly during the pandemic. Teleworking and remote education became the new normal, which continues today for many people in the U.S. With kids doing homework, parents teleworking full-time, and everyone needing internet access, it's important to optimize the performance of your home network. To do so, the FCC offers the following tips:
+
+Check Your Plan
+
+For starters, check your internet plan. What speed of service do you subscribe to? Is it enough to meet any new demands?
+
+Test Your Speed
+
+You can download broadband speed test apps, or visit speed test websites, to check your current broadband download and upload speeds, measured in Mbps (megabits per second).
+
+If your speeds are slower than expected, you should contact your internet service provider to find out if they offer troubleshooting tips, or if there is an outage or service disruption in your area that may be affecting your speeds. Sometimes a simple router reboot—by powering it off and then back on again—can resolve a problem.
+
+If these tips don't work, you may have an equipment issue, such as an outdated router. It might need to be updated to take advantage of higher speeds. If updates aren't available, you may need to purchase a new router or rent an upgraded router from your service provider.
+
+In-Home Connectivity
+
+The majority of households with home internet service use the Wi-Fi (wireless) service on their home router. When multiple wireless devices are using the same Wi-Fi network, it can impact performance and create lag, or slower responses.
+
+Modern wireless routers often have two or more Wi-Fi signals: one in the 2.4 GHz band and one in the 5 GHz band.
+
+2.4 GHz connections generally offer broader coverage, but they process data less quickly than 5 GHz connections. 2.4 GHz is also the frequency on which many household devices and most Wi-Fi routers operate. If you see a list of other Wi-Fi networks available in your router's Wi-Fi settings, your performance could be impacted by those neighboring networks.
+
+Routers that use a 5 GHz connection are faster, but their signal covers a shorter range than 2.4 GHz bands. In addition to faster speeds, the 5 GHz band may be less crowded by neighboring Wi-Fi networks and offer more stable connections.
+
+Consider dedicating the 5 GHz network on your router to your most important uses, such as work or school. Change the password or manage the devices that access your Wi-Fi network to keep non-essential devices from connecting. For more advanced network partition options, consult the manual for your router. To maximize Wi-Fi coverage in your home, try to place your router in a central location. A Wi-Fi range extender or mesh network routers can also improve the Wi-Fi signal strength throughout your home.
+
+A direct ethernet cable connection between your router and a device that accesses the internet—such as a cord connecting your laptop and router—will provide the highest speeds and alleviate Wi-Fi congestion issues. Consider relocating your router to the room where you do most of your online activity so you can plug your device directly into the router. If your laptop (or other internet device such as a streaming TV or a gaming system) does not have an ethernet port, an ethernet adaptor may help.
+
+Create an Internet Schedule
+
+Even the latest Wi-Fi routers with fast service speeds can get bogged down by a family of users trying to do things simultaneously like stream video, play graphics-intensive games, use virtual private networks (VPNs) for work, and video conference. Set guidelines with your family members and discuss daily schedules to avoid performance issues and prioritize usage.
+
+Explore Your Options
+
+If you get a good cellular signal in your home, another way to alleviate home Wi-Fi network congestion is to disconnect your cellular devices from your Wi-Fi network. You may also be able to use your cellular device as a mobile hotspot, through which you can connect non-cellular devices like a laptop to your cellular service. However, before switching any of your devices to cellular-only service, check your cellular data plan to make sure you won't go over any data caps and incur overage charges. You can also explore options for fixed wireless service or other cellular alternatives in your area.
+
+If you're not seeing congestion on your in-home Wi-Fi network, turning on Wi-Fi and Wi-Fi calling from your smartphone can conserve data and reduce potential congestion on mobile networks. It can also help prevent data overage charges on your mobile phone plan.
