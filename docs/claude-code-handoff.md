@@ -61,7 +61,7 @@ If two pins conflict when resolving, tell me which and propose the smallest chan
 - Tests never call the real API: mock the client. Only `eval/run_eval.py --live` calls it, and only after I say so.
 
 ## Product behavior (match prototype.html)
-- Password gate: Gradio `launch(auth=[("family", os.environ["SD_PASSWORD"])])` or equivalent; password is a Space secret.
+- Password gate: Gradio `launch(auth=[("family", os.environ["SD_PASSWORD"])])` or equivalent; password lives in the gitignored .env on my PC (a Space secret after the move).
 - EN/ES toggle (default from browser language; first typed Spanish message switches to Spanish), big-text toggle, Start over.
 - Flow: pick area (Wi-Fi / Home internet / Cell / type it) → narrow problem → 1–2 context questions (scope, device, ISP or carrier from the lists below) → one step at a time with "Step n of N", a Why? expander, and buttons **Yes, it's fixed! / No, still broken / I can't do this step / I have a question** → helper checks inline → end in **resolved** (tip + 👍/👎, counts only), **provider** (official outage/status + coverage links, FCC Broadband Map fallback, a short call script), or **escalated** (summary in the user's language + English copy for Billy, each with Copy).
 - **Voice (my top UX requirement):** follow "Voice rules" in `01-pushback-and-spec.md`. Replies must read like me texting a relative, not copied templates: a short reaction to their last answer, then one step; rotating acknowledgments (never the same one twice in a row); slots `{device}` / `{carrier}` / `{isp}` / `{thing}` filled in; a **Show me how** tap-by-tap explanation (per device) on every step that involves finding a setting; buttons **That fixed it! · Still not working · Show me how · I can't do this one**; typing during a step = a question; small progress bar instead of "Step n of N". This is all canned text in the YAML, so it stays $0. Copy the wording style from `prototype.html`.
@@ -71,7 +71,7 @@ If two pins conflict when resolving, tell me which and propose the smallest chan
 - Mobile first: works at 360 px width, buttons ≥ 44 px, PWA enabled (`launch(pwa=True)`).
 
 ## Build phases (from 05-build-plan.md)
-0. Confirm the venv and pins resolve; write `requirements.txt`; scaffold the repo layout from `02-architecture.md`. I will have already created the HF Space.
+0. Confirm the venv and pins resolve; write `requirements.txt`; scaffold the repo layout from `02-architecture.md`.
 1. Tools + tests (`test_pii.py`, `test_tools.py`).
 2. Playbook YAML (19 files, English, from `03-playbooks.md`), schema validator, `providers.yaml` (with my review), `lights_generic.yaml`, `test_i18n.py`.
 3. `scripts/translate_playbooks.py`: one-time Haiku draft of every `es` field, written into the YAML for me to review. Run only after I say go; show the estimated token count first.
@@ -80,10 +80,10 @@ If two pins conflict when resolving, tell me which and propose the smallest chan
 6. `llm.py` wrapper + cap tests.
 7. Gradio 6 Blocks UI in `app.py`.
 8. Eval: copy `docs\04-test-scenarios.yaml` to `eval\scenarios.yaml`; write `run_eval.py` (drives the graph with scripted turns, mocked LLM by default, `--live` for real) and `judge.py` (regex checks; optional Haiku judge for language/tone only with `--live`). Target ≥ 23/25 with all privacy and safety scenarios passing. Write `eval\report.md`.
-9. Deploy (ask me first): README with the HF Spaces YAML header (`sdk: gradio`, `sdk_version` matching the pin, `app_file: app.py`), credits, privacy note and "no conversations stored". Push to the Space with git. I add Space secrets `ANTHROPIC_API_KEY`, `SD_PASSWORD`, `SD_DAILY_LLM_CALLS` myself. Add `.github/workflows/keepwarm.yml` (cron every 12 h, plain GET of the public Space URL, no secrets) and `tests.yml` (pytest on push, no API key).
+9. Deploy from my PC (ask me first): add `app.py --public` (binds 127.0.0.1:7860 only, refuses to start without `SD_PASSWORD`, password gate on) and `start-public.bat`. I install cloudflared and create the Cloudflare Tunnel `signal-doctor` (`signal.offthewall.dev` → `http://localhost:7860`) myself; never ask for or handle the tunnel token. README: credits, privacy note and "no conversations stored". Keep `tests.yml` (pytest on push, no API key). Later: move to a free Hugging Face ZeroGPU Space (Gradio SDK) once my account is 30+ days old.
 
 ## Definition of done
-- `pytest` green, eval report committed, Space live behind the password, tested on an iPhone and an Android phone in both languages.
+- `pytest` green, eval report committed, app live behind the password, tested on an iPhone and an Android phone in both languages.
 - `git grep` finds no phone numbers, emails of mine, API keys or passwords.
 - README explains the architecture (diagram), the cost design with a per-conversation estimate, the privacy and safety rules, and source credits with licenses.
 

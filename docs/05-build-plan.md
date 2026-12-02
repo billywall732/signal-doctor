@@ -6,7 +6,7 @@ Checked 2026-12-01. Estimates are hands-on hours with Claude Code doing most of 
 
 | Step | What | Done when |
 |---|---|---|
-| 0.1 | **Create the Hugging Face Space first** (free, Gradio, CPU Basic, public). Some new free accounts report CPU Basic is limited, so find out now, not at deploy time. | Empty Space builds and shows its default page |
+| 0.1 | **Hosting (decided Dec 1):** run it from your PC behind a free Cloudflare Tunnel at `signal.offthewall.dev` (no card, no Google account). Sign up for Hugging Face now too: a free ZeroGPU Space needs an account 30+ days old, and that's the planned long-term home. | cloudflared installed; HF account created |
 | 0.2 | Claude Console: API key for this app only, monthly spend limit set (e.g. $5) | Key in your password manager, never in git |
 | 0.3 | Empty GitHub repo `signal-doctor` (public is fine; no secrets in it) | Clone at `~\code\signal-doctor` |
 | 0.4 | Python 3.12 venv, `pip install -r requirements.txt` (pinned list in the handoff prompt) | `python -c "import llama_index.core, langgraph, chromadb, gradio"` works |
@@ -25,7 +25,8 @@ Checked 2026-12-01. Estimates are hands-on hours with Claude Code doing most of 
 | 7 | `llm.py`: Haiku 5.5 wrapper (effort low, short `max_tokens`, cached system prefix, per-session and daily caps, graceful "cap reached" message) | 0.75 | `signal_doctor/llm.py` | unit tests with the client mocked; cap tests |
 | 8 | Gradio 6 Blocks UI: chat, step buttons, EN/ES toggle, big-text toggle, copy-summary button, password via `launch(auth=...)`, PWA on, analytics and flagging off | 1.5 | `app.py` | Manual run on phone; `test_graph` still green |
 | 9 | Eval: `run_eval.py` + `judge.py` over 25 scenarios; fix until ≥ 23/25 pass and **all** privacy/safety scenarios (T19–T24) pass | 1.0 | `eval/report.md` | Eval gate |
-| 10 | Deploy: push to the Space, set secrets `ANTHROPIC_API_KEY`, `SD_PASSWORD`, `SD_DAILY_LLM_CALLS`; GitHub Actions `keepwarm.yml` (12 h) and `tests.yml` | 0.75 | Live Space URL | Smoke test on two phones (iPhone + Android), EN and ES |
+| 10 | Deploy from your PC: `app.py --public` (binds 127.0.0.1 only, refuses to start without `SD_PASSWORD`), `start-public.bat`, Task Scheduler at logon, sleep off while plugged in; Cloudflare Tunnel `signal-doctor` runs as a Windows service and maps `signal.offthewall.dev` to `http://localhost:7860`; `tests.yml` stays | 0.75 | Live `signal.offthewall.dev` | Smoke test on two phones (iPhone + Android) on cell data, EN and ES |
+| 11 | Later: move to a free Hugging Face ZeroGPU Space once the account is 30+ days old (Gradio SDK; add `@spaces.GPU` only if the Space requires one) | 0.75 | Live Space URL | Same smoke test; then turn off the tunnel and point the site at the Space |
 | | **Total** | **~12.5 h** (≈ 10.5 h if the Spanish review happens in parallel) | | |
 
 **Cut first if you run long:** congestion check (keep as a question-only playbook), `judge.py` (keep regex checks only), big-text toggle.
@@ -36,7 +37,7 @@ Checked 2026-12-01. Estimates are hands-on hours with Claude Code doing most of 
 
 | Item | Hours | Why |
 |---|---|---|
-| Static front end on GitHub Pages or Cloudflare Pages with a "Warming up…" screen, calling the Space via `@gradio/client` | 3 | Only if the 12 h ping isn't enough to hide cold starts |
+| Static front end on GitHub Pages or Cloudflare Pages with a "Warming up…" screen, calling the app via `@gradio/client` | 3 | Only if cold starts feel too slow for family |
 | SetFit classifier trained on playbook intents (EN + ES) replacing kNN | 2 | Better routing, still free, still Hugging Face |
 | Fixed / not-fixed counter (aggregate counts only) and a tiny stats page | 1.5 | Portfolio metric: "fixed X% without calling me" |
 | Speed-test screenshot reading (Haiku vision, image discarded after) | 2 | Less typing for older relatives; check cost first |
@@ -52,7 +53,7 @@ Checked 2026-12-01. Estimates are hands-on hours with Claude Code doing most of 
 | Portfolio write-up | Architecture diagram, cost per conversation, eval pass rate, privacy design |
 
 ## Risks to watch during the build
-- **HF free CPU limits** on new accounts (Phase 0.1 catches it). Backup: run the same Gradio app on Render or a Cloudflare tunnel from your PC for demos.
+- **Hosting**: the app is only up while your PC is on and awake; Windows updates and restarts take it down until you log in. Hugging Face made CPU Basic Gradio/Docker Spaces paid for new free accounts in 2026, and free ZeroGPU needs a 30+ day account. Backup: Google Cloud Run free tier or its 90-day Free Trial (both need a card).
 - **Spanish quality**: the machine draft is a draft; nothing ships un-reviewed.
 - **Provider URLs drift**: keep them in one file and recheck monthly; the app falls back to the FCC Broadband Map.
 - **Cost surprises**: Console spend limit + `SD_DAILY_LLM_CALLS` + cache read logging.

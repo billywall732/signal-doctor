@@ -8,7 +8,7 @@ flowchart LR
     UI["Gradio 6 Blocks UI<br/>chat + tap buttons + EN/ES toggle"]
   end
 
-  subgraph Space["Hugging Face Space (free CPU, public code, secrets in Space settings)"]
+  subgraph Space["Your PC behind a free Cloudflare Tunnel (signal.offthewall.dev, secrets in .env); later a free HF ZeroGPU Space"]
     AUTH["Shared password<br/>launch(auth=...)"]
     APP["app.py<br/>session id per browser"]
     GRAPH["LangGraph graph<br/>InMemorySaver (no disk)"]
@@ -16,7 +16,7 @@ flowchart LR
     TOOLS["Deterministic tools<br/>speed · lights · congestion · scope · providers · summary"]
     ROUTER["Router<br/>e5 kNN over playbook intents"]
     PB[("Playbooks YAML<br/>19 files, EN source")]
-    CHROMA[("Chroma (persistent dir)<br/>playbooks + FCC + curated OpenWrt/Arch")]
+    CHROMA[("Chroma (persistent dir)<br/>FCC + curated OpenWrt passages")]
     EMB["HF embeddings<br/>intfloat/multilingual-e5-small"]
   end
 
@@ -33,12 +33,11 @@ flowchart LR
   GRAPH -->|"off-script questions only<br/>(daily cap, cached prefix)"| CLAUDE
   TOOLS --> LINKS
 
-  subgraph Build["Build time (your PC or Space startup)"]
+  subgraph Build["Build time (your PC)"]
     FETCH["scripts/fetch_sources.py<br/>approved open pages only"] --> INGEST["rag/ingest.py<br/>LlamaIndex: load → chunk → embed"] --> CHROMA
   end
 
-  subgraph Warm["Keep-awake (free)"]
-    GHA["GitHub Actions cron<br/>ping every 12h"] --> APP
+  subgraph Warm["Later (optional)"]
     PAGES["Phase 2 fallback: static front end<br/>GitHub Pages / Cloudflare<br/>Warming up + @gradio/client"] -.-> APP
   end
 
@@ -60,16 +59,17 @@ A button-only fix costs $0. A conversation with 3 off-script questions at ~3k in
 
 ### Why these choices
 - **multilingual-e5-small** (118M params, 384-dim): runs on free CPU, matches English and Spanish questions to the same English playbook text. Needs `query: ` / `passage: ` prefixes (LlamaIndex `HuggingFaceEmbedding(query_instruction=..., text_instruction=...)`).
-- **Chroma persistent dir** built at Space startup if missing (corpus is small; well under a minute on CPU), so nothing binary goes in git.
-- **InMemorySaver**: conversations vanish when the session ends or the Space restarts. That's the privacy feature.
+- **Chroma persistent dir** built on your PC (and at startup if missing), so nothing binary goes in git.
+- **Hosting**: your PC behind a free Cloudflare Tunnel for now (no open ports, HTTPS from Cloudflare, Gradio bound to 127.0.0.1 only); a free Hugging Face ZeroGPU Space later, once the account is 30+ days old.
+- **InMemorySaver**: conversations vanish when the session ends or the app restarts. That's the privacy feature.
 - **Gradio Blocks, not ChatInterface**: you need custom buttons per step, a language toggle and a summary card.
 
 ## Repo layout (`~\code\signal-doctor`)
 
 ```
 signal-doctor/
-├─ app.py                       # Gradio entry point (HF Spaces runs this)
-├─ README.md                    # HF Space YAML header, credits, privacy note
+├─ app.py                       # Gradio entry point (your PC now, HF Space later)
+├─ README.md                    # credits, privacy note (HF Space YAML header added at the move)
 ├─ requirements.txt             # pinned versions
 ├─ .env.example                 # ANTHROPIC_API_KEY, SD_PASSWORD, SD_DAILY_LLM_CALLS (no phone numbers, ever)
 ├─ .gitignore                   # .env, chroma_db/, __pycache__, .venv
@@ -101,7 +101,6 @@ signal-doctor/
 │  ├─ fetch_sources.py          # allowlist of approved URLs only
 │  └─ translate_playbooks.py    # one-time: Haiku drafts say.es / why.es, you review
 ├─ .github/workflows/
-│  ├─ keepwarm.yml              # cron ping every 12h
 │  └─ tests.yml                 # pytest on push (no API key needed)
 ├─ eval/
 │  ├─ scenarios.yaml            # 25 scenarios (04-test-scenarios.yaml)
