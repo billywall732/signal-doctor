@@ -1,5 +1,5 @@
 Source: https://www.fcc.gov/consumers/guides/broadband-speed-guide
-Title: Broadband speed guide: internet speed needed for streaming, video calls and games / Velocidad de internet para videos, videollamadas y juegos
+Title: Broadband speed guide: internet speed needed for streaming, video calls and games / Velocidad de internet (megas) para videos, videollamadas y juegos
 Ids: fcc:broadband-speed-guide
 License: Public domain (US federal work, 17 U.S.C. §105)
 Lang: en

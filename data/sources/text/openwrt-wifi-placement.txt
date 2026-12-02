@@ -1,5 +1,5 @@
 Source: https://openwrt.org/docs/guide-user/network/architecture/components
-Title: Wi-Fi router placement and wired connections / Dónde poner el router y conexiones por cable
+Title: Wi-Fi router placement and wired connections / Dónde poner el módem o router y conectar por cable (ethernet)
 Ids: openwrt:wifi-placement
 License: CC BY-SA 4.0
 Lang: en

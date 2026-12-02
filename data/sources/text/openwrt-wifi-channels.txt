@@ -1,5 +1,5 @@
 Source: https://openwrt.org/docs/guide-user/network/wifi/basic
-Title: Wi-Fi channels and channel width / Canales del Wi-Fi y ancho de canal
+Title: Wi-Fi channels and channel width / Canales del Wi-Fi, ancho de canal e interferencia de los vecinos
 Ids: openwrt:wifi-channels
 License: CC BY-SA 4.0
 Lang: en

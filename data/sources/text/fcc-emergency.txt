@@ -1,5 +1,5 @@
 Source: https://www.fcc.gov/emergency
-Title: Internet and phone outages and emergencies / Apagones y cortes de internet y teléfono en emergencias
+Title: Internet and phone outages and emergencies / Cortes de luz y apagones; cortes de internet y teléfono en emergencias
 Ids: fcc:internet-outages, fcc:wireless-outages
 License: Public domain (US federal work, 17 U.S.C. §105)
 Lang: en
