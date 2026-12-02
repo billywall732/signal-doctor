@@ -32,6 +32,7 @@ from signal_doctor.tools.summary import make_summary
 from .state import initial_state
 
 PLAYBOOKS = load_playbooks()
+SUBPROBLEM_BUTTON = {pid: btn for subs in buttons.SUBPROBLEMS.values() for btn, pid in subs.items()}  # playbook id -> its button
 SHARED = load_shared()
 LIGHTS = load_yaml(PLAYBOOK_DIR.parent / "lights_generic.yaml")
 PROVIDERS = yaml.safe_load(PROVIDERS_YAML.read_text(encoding="utf-8"))
@@ -255,6 +256,8 @@ def make_nodes(router: Callable | None = None, llm: Callable | None = None) -> d
 
     def pick_problem(state):
         btn, lang = state["button"], state["lang"]
+        if btn == buttons.SOMETHING_ELSE:
+            return Command(goto="start")
         if btn in buttons.AREAS:
             subs = list(buttons.SUBPROBLEMS[btn])
             return wait_for({"kind": "subproblem", "buttons": subs, "expects": "buttons_or_text"}, area=btn)
@@ -288,6 +291,10 @@ def make_nodes(router: Callable | None = None, llm: Callable | None = None) -> d
             update["llm_calls"] = state["llm_calls"] + 1 if take_llm_call(state) else SESSION_LLM_CAP
         if result.get("playbook_id") in PLAYBOOKS:
             return Command(update={**update, "playbook_id": result["playbook_id"]}, goto="select_playbook")
+        if result.get("suggest"):  # unsure and no LLM budget: offer the two likeliest problems as buttons
+            choices = [SUBPROBLEM_BUTTON[pid] for pid in result["suggest"] if pid in SUBPROBLEM_BUTTON][:2]
+            pending = {"kind": "subproblem", "buttons": choices + [buttons.SOMETHING_ELSE], "expects": "buttons_or_text"}
+            return wait_for(pending, outbox=[msg(tx(SHARED["route_suggest"], lang))], **update)
         return wait_for(state["pending"], outbox=[msg(tx(SHARED["off_topic"], lang))], **update)
 
     def answer_question(state):

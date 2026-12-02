@@ -135,6 +135,7 @@ _BUTTONS = {
     "group_texts": ("Group texts", "Mensajes de grupo"),
     "has_wired": ("Yes, I have one", "Sí, tengo una"),
     "no_wired": ("No", "No"),
+    "something_else": ("Something else", "Otra cosa"),
     "bill_phone": ("Phone bill", "Factura del teléfono"),
     "bill_internet": ("Internet bill", "Factura del internet"),
     "near_better": ("Much better there", "Mucho mejor ahí"),

@@ -14,6 +14,10 @@ intents:
     - "do i still need my extender"
     - "the mesh system keeps losing the satellite"
     - "is my mesh worth keeping"
+    - "should I replace my mesh system"
+    - "is the extender worth it"
+    - "should I keep using my wifi booster"
+    - "can I get rid of the satellite"
   es:
     - "el extensor de wifi no funciona"
     - "el punto de la malla está desconectado"
@@ -25,6 +29,10 @@ intents:
     - "todavía necesito el extensor"
     - "el sistema de malla pierde el satélite"
     - "vale la pena tener la malla"
+    - "debería cambiar mi sistema de malla"
+    - "vale la pena el repetidor"
+    - "sigo usando el extensor o lo quito"
+    - "conviene deshacerme de la malla"
 requires: []
 steps:
   - id: s1

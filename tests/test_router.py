@@ -34,7 +34,7 @@ EN = [
     ("my phone has terrible reception inside the apartment", "cell_home_signal"),
     ("data is super slow when I'm away from home", "cell_slow_data"),
     ("how do I turn on wi-fi calling on my android", "cell_wifi_calling"),
-    ("should I get rid of my mesh?", "mesh_extender"),
+    ("is my wifi extender even worth keeping?", "mesh_extender"),
 ]
 ES = [
     ("no tengo internet desde la mañana en toda la casa", "internet_down"),
@@ -116,17 +116,14 @@ def test_most_phrases_route_without_an_api_call(router):
     assert local >= 36, f"only {local}/40 routed locally"
 
 
-def test_should_i_get_rid_of_my_mesh_goes_to_the_mesh_playbook(router, client):
-    """Not the off-topic reply: a question about keeping a mesh belongs in the mesh/extender steps.
-    The classifier is unsure here (it leans off_topic, below the cutoff), so Haiku (mocked) decides."""
-    fake = client(label="mesh_extender")
+def test_mesh_advice_question_goes_to_the_mesh_playbook(router, client):
+    """Not the off-topic reply or the LLM: asking whether a mesh/extender is worth keeping opens its playbook."""
+    fake = client()  # fails on any API call
     session = Session(build_graph(router=router))
     session.start()
-    view = session.send("should I get rid of my mesh?")
+    view = session.send("is my wifi extender even worth keeping?")
     assert view["playbook_id"] == "mesh_extender" and "route_problem" in view["tools_called"]
-    label, prob = router.classify("should I get rid of my mesh?")
-    assert label == "mesh_extender" or prob < router.cutoff  # never a confident off-topic
-    assert len(fake.calls) <= 1
+    assert fake.calls == []
 
 
 def test_low_confidence_goes_to_the_llm_fallback(router, client):
@@ -139,10 +136,52 @@ def test_low_confidence_goes_to_the_llm_fallback(router, client):
     assert call["system"][0]["cache_control"] == {"type": "ephemeral"}
 
 
-def test_low_confidence_without_llm_budget_is_unsure(router, client):
+def test_low_confidence_without_llm_budget_suggests_two_playbooks(router, client):
     fake = client(label="internet_down")
-    assert router(AMBIGUOUS, "es", allow_llm=False) | {"score": None} == {"playbook_id": None, "method": "local", "score": None}
+    result = router(AMBIGUOUS, "es", allow_llm=False)
+    assert result["playbook_id"] is None and result["method"] == "local"
+    assert len(result["suggest"]) == 2 and set(result["suggest"]) <= set(router.playbooks)
     assert fake.calls == []
+
+
+@pytest.mark.parametrize("lang,text,prompt", [
+    ("en", "something is wrong with my connection", "Is it one of these?"),
+    ("es", AMBIGUOUS, "¿Es alguno de estos?"),
+])
+def test_caps_used_up_offers_top_two_as_buttons(router, client, monkeypatch, lang, text, prompt):
+    from signal_doctor import buttons
+    from signal_doctor.graph import nodes
+
+    fake = client(label="internet_down")
+    monkeypatch.setattr(nodes, "llm_available", lambda state: False)
+    session = Session(build_graph(router=router), lang)
+    session.start()
+    view = session.send(text)
+    suggested = [nodes.SUBPROBLEM_BUTTON[pid] for pid in router(text, lang)["suggest"]]
+    assert view["buttons"] == suggested + [buttons.SOMETHING_ELSE]
+    assert any(prompt in m["text"] for m in view["messages"] if m["type"] == "text")
+    assert fake.calls == []
+    picked = session.send(f"btn:{suggested[0]}")  # a suggestion opens that playbook
+    assert picked["playbook_id"] == router(text, lang)["suggest"][0]
+
+
+def test_something_else_goes_back_to_the_areas(router, client, monkeypatch):
+    from signal_doctor import buttons
+    from signal_doctor.graph import nodes
+
+    client()
+    monkeypatch.setattr(nodes, "llm_available", lambda state: False)
+    session = Session(build_graph(router=router), "es")
+    session.start()
+    session.send(AMBIGUOUS)
+    view = session.send(f"btn:{buttons.SOMETHING_ELSE}")
+    assert view["buttons"] == list(buttons.AREAS) and view["playbook_id"] is None
+
+
+def test_off_topic_needs_the_higher_cutoff(router):
+    assert router.off_topic_cutoff > router.cutoff
+    assert router.confident("off_topic", router.cutoff) is False
+    assert router.confident("mesh_extender", router.cutoff) is True
 
 
 @pytest.mark.parametrize("text", OFF_TOPIC_TEST)

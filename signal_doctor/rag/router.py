@@ -3,7 +3,8 @@ playbooks' example phrases (plus off-topic examples) runs locally; Claude Haiku 
 the classifier's top probability is below the cutoff and the LLM caps allow it.
 
 Router()(text, lang, allow_llm) -> {"playbook_id": str | None, "method": "local" | "llm", "score": float}
-playbook_id None means off-topic or unsure: the graph then shows the off-topic / "pick a button" reply.
+playbook_id None means off-topic or unsure. When unsure and the LLM caps are used up, "suggest" holds
+the two most likely playbook ids, which the graph offers as buttons.
 """
 
 import os
@@ -22,6 +23,8 @@ OFF_TOPIC = "off_topic"
 # Route locally only when the classifier's top probability reaches this.
 # Tuned on the dev set in scripts/tune_router.py (never on the test_router phrases).
 CUTOFF = float(os.getenv("SD_ROUTER_CUTOFF", "0.7"))
+# Skipping the LLM to say "off-topic" needs a higher bar: a wrong off-topic reply is a dead end.
+OFF_TOPIC_CUTOFF = float(os.getenv("SD_ROUTER_OFF_TOPIC_CUTOFF", "0.85"))
 C = 1.0  # features are standardized first: raw e5 vectors sit so close together that probabilities stay flat
 
 SYSTEM = """You sort one message from a non-technical person into a home Wi-Fi, home internet or cell phone help topic.
@@ -40,7 +43,7 @@ def training_phrases(playbooks: dict, shared: dict) -> list[tuple[str, str]]:
 
 class Router:
     def __init__(self, embed=None, client=None, playbooks: dict | None = None, shared: dict | None = None,
-                 cutoff: float | None = None, c: float = C):
+                 cutoff: float | None = None, off_topic_cutoff: float | None = None, c: float = C):
         if embed is None:
             from signal_doctor.rag.ingest import embed_model
 
@@ -49,6 +52,7 @@ class Router:
         self.embed = embed
         self._client = client
         self.cutoff = CUTOFF if cutoff is None else cutoff
+        self.off_topic_cutoff = OFF_TOPIC_CUTOFF if off_topic_cutoff is None else off_topic_cutoff
         pairs = training_phrases(self.playbooks, shared or load_shared())
         # "query: " on both sides: e5's prefix for comparing short texts with each other
         X = np.array([embed.get_query_embedding(phrase) for _, phrase in pairs])
@@ -61,19 +65,27 @@ class Router:
         )
         self.system = SYSTEM.format(catalog=catalog)
 
-    def classify(self, text: str) -> tuple[str, float]:
-        """Most likely label (a playbook id or off_topic) and its probability."""
+    def ranked(self, text: str) -> list[tuple[str, float]]:
+        """Every label (playbook ids and off_topic) with its probability, most likely first."""
         probs = self.model.predict_proba([self.embed.get_query_embedding(text)])[0]
-        best = int(np.argmax(probs))
-        return str(self.model.classes_[best]), float(probs[best])
+        return [(str(self.model.classes_[i]), float(probs[i])) for i in np.argsort(-probs)]
+
+    def classify(self, text: str) -> tuple[str, float]:
+        """Most likely label and its probability."""
+        return self.ranked(text)[0]
+
+    def confident(self, label: str, prob: float) -> bool:
+        return prob >= (self.off_topic_cutoff if label == OFF_TOPIC else self.cutoff)
 
     def __call__(self, text: str, lang: str = "en", allow_llm: bool = False) -> dict:
-        label, prob = self.classify(text)
-        if prob >= self.cutoff:
+        ranked = self.ranked(text)
+        label, prob = ranked[0]
+        if self.confident(label, prob):
             return {"playbook_id": None if label == OFF_TOPIC else label, "method": "local", "score": prob}
-        if not allow_llm:
-            return {"playbook_id": None, "method": "local", "score": prob}
-        return {"playbook_id": self.llm_route(text), "method": "llm", "score": prob}
+        if allow_llm:
+            return {"playbook_id": self.llm_route(text), "method": "llm", "score": prob}
+        suggest = [pid for pid, _ in ranked if pid != OFF_TOPIC][:2]
+        return {"playbook_id": None, "method": "local", "score": prob, "suggest": suggest}
 
     def llm_route(self, text: str) -> str | None:
         """One small structured-output call. Any API error or refusal counts as unsure (None)."""

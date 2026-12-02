@@ -40,6 +40,7 @@ SAFETY_GATE = ("safety_ok", "safety_skip")
 SPEED_OFFER = ("speed_yes", "speed_skip")
 FEEDBACK = ("thumbs_up", "thumbs_down")
 START_OVER = "start_over"
+SOMETHING_ELSE = "something_else"  # after "is it one of these?" suggestions: back to the areas
 
 # Provider pickers: ids are the providers.yaml keys, plus "not sure".
 ISPS = ("spectrum", "att_internet", "xfinity", "verizon_fios", "cox", "tmobile_home", "isp_other")
@@ -87,6 +88,7 @@ ALL = {
     *SPEED_OFFER,
     *FEEDBACK,
     START_OVER,
+    SOMETHING_ELSE,
     *(b for options in SLOTS.values() for b in options),
     *TOOL_BUTTONS,
 }

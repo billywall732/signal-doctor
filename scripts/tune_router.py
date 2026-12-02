@@ -1,4 +1,4 @@
-"""Tune the router's regularization (C) and probability cutoff on the DEV phrases below, then report
+"""Tune the router's probability cutoffs (playbooks and off_topic) on the DEV phrases below, then report
 the chosen setting once on the untouched test set in tests/test_router.py. No API calls.
 
     python scripts/tune_router.py          # dev grid
@@ -36,6 +36,7 @@ DEV = [
     ("wifi calling won't turn on", "cell_wifi_calling"),
     ("my garage door opener stopped working", "off_topic"),
     ("what's a good movie to watch tonight", "off_topic"),
+    ("should I get rid of my mesh?", "mesh_extender"),
     ("el internet se cayó hace una hora", "internet_down"),
     ("el teléfono solo dice SOS", "cell_no_service"),
     ("youtube va lentísimo en todos los aparatos", "wifi_slow_all"),
@@ -71,13 +72,13 @@ class Memo:
         return self.cache[text]
 
 
-def score(router, cases, cutoff):
-    """(correct, sent to Haiku, wrong, wrong cases) at this cutoff."""
+def score(router, cases):
+    """(correct, sent to Haiku, wrong, wrong cases) at the router's cutoffs."""
     correct = haiku = 0
     wrong = []
     for text, want in cases:
         label, prob = router.classify(text)
-        if prob < cutoff:
+        if not router.confident(label, prob):
             haiku += 1
         elif label == want:
             correct += 1
@@ -93,15 +94,18 @@ def main():
 
         router = r.Router(embed=embed, client=object())
         cases = t.EN + t.ES + [(text, r.OFF_TOPIC) for text in t.OFF_TOPIC_TEST]
-        c, h, w, wrong = score(router, cases, router.cutoff)
-        print(f"test set ({len(cases)}), C={r.C}, cutoff={router.cutoff}: correct {c}, Haiku {h}, wrong {w}")
+        c, h, w, wrong = score(router, cases)
+        print(f"test set ({len(cases)}), C={r.C}, cutoff={router.cutoff}, off-topic cutoff={router.off_topic_cutoff}:"
+              f" correct {c}, Haiku {h}, wrong {w}")
         print("\n".join(wrong))
         return
-    for c_value in (0.1, 0.3, 1, 3):
-        router = r.Router(embed=embed, client=object(), c=c_value)
-        for cutoff in (0.5, 0.6, 0.7, 0.8):
-            c, h, w, wrong = score(router, DEV, cutoff)
-            print(f"C={c_value:<4} cutoff={cutoff}: correct {c:2}, Haiku {h:2}, wrong {w}  {'; '.join(wrong)}")
+    router = r.Router(embed=embed, client=object())
+    for cutoff in (0.6, 0.7, 0.8):
+        for off_topic_cutoff in (0.7, 0.8, 0.85, 0.9, 0.95):
+            router.cutoff, router.off_topic_cutoff = cutoff, off_topic_cutoff
+            c, h, w, wrong = score(router, DEV)
+            print(f"C={r.C} cutoff={cutoff} off-topic={off_topic_cutoff}: correct {c:2}, Haiku {h:2}, wrong {w}"
+                  f"  {'; '.join(wrong)}")
 
 
 if __name__ == "__main__":

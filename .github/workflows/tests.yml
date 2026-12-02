@@ -25,5 +25,6 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: hf-${{ runner.os }}-multilingual-e5-small
-      - run: pip install -r requirements.txt
+      # CPU-only PyTorch wheel (~200 MB) instead of the default CUDA build (~2 GB)
+      - run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
       - run: pytest -q
