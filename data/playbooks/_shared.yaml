@@ -108,6 +108,10 @@ router_off_topic:
   en:
     - "my car battery is dead"
     - "the check engine light is on"
+    - "how do I cancel hulu"
+    - "upgrade my spotify plan"
+    - "who's using my netflix account"
+    - "change my disney plus subscription"
     - "what's the forecast for this weekend"
     - "is it going to rain today"
     - "how do I make lasagna"
@@ -147,3 +151,7 @@ router_off_topic:
     - "el refrigerador no enfría"
     - "quiero comprar boletos de avión"
     - "escríbeme un poema de amor"
+    - "cómo cancelo hulu"
+    - "cambiar mi plan de spotify"
+    - "quién usa mi cuenta de netflix"
+    - "cuánto cuesta netflix al mes"

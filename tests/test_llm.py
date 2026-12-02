@@ -118,6 +118,8 @@ def test_graph_shows_the_answer_with_source_links_and_stops_at_the_cap():
     assert view["messages"][0]["text"] == "It's for 911."
     assert view["messages"][1]["links"] == [{"label": "FCC: wifi calling", "url": CHUNKS[1]["url"]}]
     assert "llm_answer" in view["tools_called"]
+    sent = client.calls[0]["messages"][0]["content"]
+    assert "{device}" not in sent and "make sure iPhone is on Wi-Fi" in sent  # the step's slots are filled
     for _ in range(nodes.SESSION_LLM_CAP + 2):
         last = session.send("and why is that?")
     assert len(client.calls) == nodes.SESSION_LLM_CAP

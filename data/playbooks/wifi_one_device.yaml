@@ -12,6 +12,10 @@ intents:
     - "everything works except my phone"
     - "my game console won't join the wifi"
     - "the printer won't connect to wifi"
+    - "my smart plug keeps dropping off the wifi"
+    - "the security camera keeps going offline"
+    - "my smart speaker keeps losing the wifi"
+    - "the video doorbell says it's disconnected"
   es:
     - "mi celular no se conecta al wifi"
     - "la laptop no agarra el wifi pero los demás sí"
@@ -21,6 +25,10 @@ intents:
     - "un aparato dice contraseña incorrecta"
     - "la consola no se conecta al wifi"
     - "la impresora no agarra el wifi"
+    - "el enchufe inteligente se desconecta del wifi"
+    - "la cámara de seguridad se queda sin conexión"
+    - "la bocina inteligente pierde el wifi"
+    - "el timbre con cámara dice desconectado"
 requires: [device_os]
 steps:
   - id: s1

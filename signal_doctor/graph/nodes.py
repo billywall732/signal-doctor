@@ -305,6 +305,8 @@ def make_nodes(router: Callable | None = None, llm: Callable | None = None) -> d
         if llm is None or not take_llm_call(state):
             return wait_for(state["pending"], outbox=[msg(tx(SHARED["cap_reached"], lang))])
         step = current_step(state) if state["playbook_id"] else None
+        if step:  # the LLM sees the step as the user does: {device} etc. filled in
+            step = {**step, "say": {**step["say"], lang: fill(step["say"][lang], state)}}
         pb = playbook(state) if state["playbook_id"] else None
         answer = llm(state["text"], lang, step, pb)
         outbox = [msg(answer["text"])] + ([{"type": "links", "links": answer["links"]}] if answer["links"] else [])
