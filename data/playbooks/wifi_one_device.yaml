@@ -10,6 +10,8 @@ intents:
     - "one device keeps saying incorrect password"
     - "my tv won't connect to wifi anymore"
     - "everything works except my phone"
+    - "my game console won't join the wifi"
+    - "the printer won't connect to wifi"
   es:
     - "mi celular no se conecta al wifi"
     - "la laptop no agarra el wifi pero los demás sí"
@@ -17,6 +19,8 @@ intents:
     - "la tele ya no se conecta al wifi"
     - "todo funciona menos mi teléfono"
     - "un aparato dice contraseña incorrecta"
+    - "la consola no se conecta al wifi"
+    - "la impresora no agarra el wifi"
 requires: [device_os]
 steps:
   - id: s1

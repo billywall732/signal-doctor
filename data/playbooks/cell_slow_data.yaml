@@ -10,6 +10,7 @@ intents:
     - "apps won't load when i'm not on wifi"
     - "phone internet crawls outside the house"
     - "lte is super slow"
+    - "my phone is slow on data when i'm out"
   es:
     - "mis datos móviles están lentos"
     - "el internet del celular está muy lento"
@@ -17,6 +18,8 @@ intents:
     - "las apps no cargan cuando no estoy en wifi"
     - "fuera de la casa el internet del cel no sirve"
     - "el lte está lentísimo"
+    - "cuando salgo de la casa el celular va lento"
+    - "con datos el teléfono va lentísimo"
 requires: [device_os]
 steps:
   - id: s1

@@ -10,6 +10,7 @@ intents:
     - "no internet at all at home"
     - "the whole house lost internet"
     - "every device says offline"
+    - "the internet went out"
   es:
     - "se fue el internet"
     - "nada en la casa tiene internet"
@@ -17,6 +18,7 @@ intents:
     - "no hay nada de internet en la casa"
     - "toda la casa se quedó sin internet"
     - "todos los aparatos dicen sin conexión"
+    - "se cayó el internet en toda la casa"
 requires: [wired_too, cell_works, neighbors_down]
 triage:
   - {when: {scope_verdict: isp_outage_likely}, goto: provider}

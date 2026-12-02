@@ -10,6 +10,7 @@ intents:
     - "the wifi name disappeared from the list"
     - "wifi is completely dead"
     - "can't find my home network anymore"
+    - "my network name is gone from every device"
   es:
     - "no hay wifi"
     - "desapareció mi red de wifi"
@@ -17,6 +18,8 @@ intents:
     - "el wifi no funciona para nada"
     - "no encuentro mi red en la lista"
     - "se murió el wifi de la casa"
+    - "no veo mi red de wifi en ningún aparato"
+    - "el nombre de mi wifi ya no sale"
 requires: [network_visible, router_lights]
 steps:
   - id: s1

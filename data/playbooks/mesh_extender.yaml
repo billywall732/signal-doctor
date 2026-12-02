@@ -10,6 +10,10 @@ intents:
     - "extender light is orange"
     - "my booster isn't giving any wifi"
     - "second wifi unit lost connection"
+    - "my mesh wifi isn't working right"
+    - "do i still need my extender"
+    - "the mesh system keeps losing the satellite"
+    - "is my mesh worth keeping"
   es:
     - "el extensor de wifi no funciona"
     - "el punto de la malla está desconectado"
@@ -17,6 +21,10 @@ intents:
     - "la luz del extensor está naranja"
     - "el repetidor no da wifi"
     - "la segunda unidad de wifi perdió la conexión"
+    - "la malla de wifi no funciona bien"
+    - "todavía necesito el extensor"
+    - "el sistema de malla pierde el satélite"
+    - "vale la pena tener la malla"
 requires: []
 steps:
   - id: s1
