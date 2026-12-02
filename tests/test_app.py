@@ -40,3 +40,10 @@ def test_demo_builds_and_a_real_step_renders():
         view = session.send(turn)
     labels = [app.label(b, "en", bool(view["step"])) for b in view["buttons"]]
     assert labels[0] == "That fixed it!" and app.step_html(view, "en").startswith('<div class="prog"')
+
+
+def test_logo_and_icons():
+    svg = app.logo_svg()
+    assert svg.startswith('<svg class="logo"') and "c2pa" not in svg.split(">", 1)[1] and "<metadata>" not in svg
+    assert app.ICON_192.exists() and app.ICON_512.exists()
+    assert app.file_url(app.LOGO) in app.HEAD and app.file_url(app.ICON_192) in app.HEAD

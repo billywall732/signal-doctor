@@ -9,9 +9,12 @@ import os
 os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")  # before importing gradio
 
 import html  # noqa: E402
+import re  # noqa: E402
 import sys  # noqa: E402
 
 import gradio as gr  # noqa: E402
+
+from pathlib import Path  # noqa: E402
 
 from signal_doctor import buttons  # noqa: E402
 from signal_doctor.graph.build import Session, build_graph  # noqa: E402
@@ -20,6 +23,25 @@ from signal_doctor.i18n import t  # noqa: E402
 from signal_doctor.tools.pii import scrub_pii  # noqa: E402
 
 IDLE_SECONDS = 30 * 60
+ASSETS = Path(__file__).resolve().parent / "assets"
+LOGO = ASSETS / "signal-doctor-logo.svg"
+ICON_192, ICON_512 = ASSETS / "signal-doctor-192.png", ASSETS / "signal-doctor-512.png"
+
+
+def logo_svg() -> str:
+    """The logo inlined in the header, without its metadata block (C2PA provenance, ~8 KB)."""
+    svg = re.sub(r"<metadata>.*?</metadata>", "", LOGO.read_text(encoding="utf-8"), flags=re.DOTALL)
+    return svg.replace("<svg ", '<svg class="logo" aria-hidden="true" focusable="false" ', 1)
+
+
+def file_url(path: Path) -> str:
+    return f"/gradio_api/file={path.as_posix()}"
+
+
+# Gradio builds the PWA manifest icons (192 and 512 PNG) from favicon_path, so that is the 512 PNG;
+# the SVG is the browser-tab icon and the 192 PNG the iPhone home-screen icon (iOS ignores the manifest).
+HEAD = (f'<link rel="icon" type="image/svg+xml" href="{file_url(LOGO)}">'
+        f'<link rel="apple-touch-icon" sizes="192x192" href="{file_url(ICON_192)}">')
 
 
 def label(btn: str, lang: str, in_step: bool) -> str:
@@ -98,7 +120,7 @@ def make_demo(graph) -> gr.Blocks:
         session = gr.State(None, time_to_live=IDLE_SECONDS, delete_callback=lambda s: s and s.close())
         view = gr.State({})
         with gr.Row(elem_classes="top"):
-            gr.HTML('<div class="brand"><b>Signal Doctor</b><small>Off the Wall</small></div>')
+            gr.HTML(f'<div class="brand">{logo_svg()}<span><b>Signal Doctor</b><small>Off the Wall</small></span></div>')
             lang = gr.Radio([("EN", "en"), ("ES", "es")], value="en", show_label=False, elem_classes="seg", container=False)
             big = gr.Checkbox(label="A+", value=False, elem_classes="iconbtn", container=False)
             again = gr.Button("↺", elem_classes="iconbtn", scale=0, min_width=44)
@@ -137,6 +159,7 @@ CSS = """
   --brand:#ff6a33;--link:#ff8a5c}}
 .gradio-container{max-width:480px!important;margin:0 auto!important;padding:0 8px!important}
 .app .top{align-items:center;gap:8px;border-top:2px solid var(--accent)}
+.brand{display:flex;align-items:center;gap:10px}.brand .logo{width:36px;height:36px;flex:none}
 .brand b{display:block;font-weight:780;font-size:1.12em}.brand small{color:#77736a;font-size:.72em}
 .chip{min-height:44px!important;border-radius:999px!important;border:1.5px solid var(--ink)!important;font-weight:600!important}
 .chip.primary{background:var(--brand)!important;border-color:var(--brand)!important;color:#141311!important}
@@ -168,7 +191,7 @@ def main() -> None:
             probe.connect(("192.0.2.1", 80))  # no packet sent; finds this PC's LAN address
             print(f"On your phone (same Wi-Fi), open: http://{probe.getsockname()[0]}:7860")
     demo.launch(server_name="0.0.0.0" if lan else None, auth=[("family", password)] if password else None, pwa=True, css=CSS,
-                theme=gr.themes.Base(), footer_links=[])
+                theme=gr.themes.Base(), footer_links=[], favicon_path=ICON_512, head=HEAD, allowed_paths=[str(ASSETS)])
 
 
 if __name__ == "__main__":
