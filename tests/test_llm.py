@@ -129,7 +129,7 @@ def test_graph_shows_the_answer_with_source_links_and_stops_at_the_cap():
 def test_prompt_forbids_facts_outside_the_passages():
     """The model's behavior is checked by the live eval; this pins the rule so a prompt edit can't drop it."""
     assert "If the sources don't say it, don't state it" in SYSTEM
-    answer, client, _ = make(reply="I don't know for sure. Let's go back to the step.")
+    answer, client, _ = make(reply="I don't know for sure [2]. Let's go back to the step.")
     result = answer("why does wifi calling want my home address?", "en")
     assert result == {"text": "I don't know for sure. Let's go back to the step.", "links": []}
     assert client.calls[0]["system"] == SYSTEM
@@ -184,3 +184,19 @@ def test_netflix_question_in_the_wifi_calling_playbook_still_finds_the_speed_gui
     answer = Answerer(client=FakeClient(), retrieve=retrieve)
     got = answer.passages("how much speed do I need for netflix?", "en", nodes.PLAYBOOKS["cell_wifi_calling"])
     assert len(got) == 4 and any(c["source"] == "fcc:broadband-speed-guide" for c in got)
+
+
+@pytest.mark.parametrize("reply", [
+    "I don't know for sure why it asks [2]. Let's go back to the step.",
+    "I'm not sure, but email needs 1 Mbps [1]. Back to the step.",
+    "No lo sé con certeza [1]. Sigamos con el paso.",
+    "No tengo una fuente que lo diga [3]. Volvamos al paso.",
+])
+def test_dont_know_answers_get_no_links(reply):
+    answer, _, _ = make(reply=reply)
+    result = answer("q", "es" if reply.startswith("No") else "en")
+    assert result["links"] == [] and "[" not in result["text"]
+
+
+def test_prompt_only_says_dont_know_when_the_sources_dont_answer():
+    assert "only when the sources don't answer the question" in SYSTEM and "Never promise anything for later" in SYSTEM

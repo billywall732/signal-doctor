@@ -12,3 +12,4 @@ huggingface-hub==2.5.0
 pyyaml
 python-dotenv
 pytest
+rank-bm25==0.2.2

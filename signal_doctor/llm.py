@@ -23,8 +23,8 @@ SYSTEM = """You are Signal Doctor. You help a non-technical friend or relative o
 
 Rules:
 - Answer only from the numbered sources and the current step in the message, in at most 3 short sentences. Facts are fine.
-- Never add actions or steps beyond the current step, and never promise anything for later. The app's buttons walk them through the steps.
-- If the sources don't say it, don't state it, not even as common knowledge: say you don't know for sure and go back to the step.
+- Never add actions or steps beyond the current step. Never promise anything for later (no "then I'll help you with..."). The app's buttons walk them through the steps.
+- If the sources don't say it, don't state it, not even as common knowledge. Say you don't know for sure only when the sources don't answer the question; if they do, just answer.
 - End with one short line that brings them back to the current step.
 - Never suggest a factory reset or opening any device.
 - Never ask for or repeat passwords, addresses, account numbers, PINs or SSNs.
@@ -34,6 +34,8 @@ Rules:
 
 REPLY_IN = {"en": "Reply in English.", "es": "Responde en español."}
 _CITE = re.compile(r"\s*\[(\d+)\]")
+# An answer that says it doesn't know gets no source links: a link would look like backing it doesn't have.
+DONT_KNOW = re.compile(r"don't know|do not know|not sure|no lo s[eé]|no s[eé] con certeza|no tengo (una )?fuente", re.IGNORECASE)
 
 
 def _label(source_ids: str) -> str:
@@ -100,7 +102,7 @@ class Answerer:
         answer = "".join(block.text for block in response.content if block.type == "text").strip()
         if not answer:
             return {"text": self.unavailable[lang], "links": []}
-        cited = [int(n) for n in _CITE.findall(answer) if 1 <= int(n) <= len(chunks)]
+        cited = [] if DONT_KNOW.search(answer) else [int(n) for n in _CITE.findall(answer) if 1 <= int(n) <= len(chunks)]
         links, seen = [], set()
         for n in cited:
             url = chunks[n - 1]["url"]

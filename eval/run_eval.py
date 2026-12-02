@@ -7,6 +7,7 @@ Phase 9 adds the 25 graph scenarios (eval/scenarios.yaml) and judge.py.
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -108,9 +109,14 @@ def main() -> None:
                 "cache_read": getattr(u, "cache_read_input_tokens", 0)},
             "passages": [{"source": c["source"], "text": c["text"]} for c in seen.get("chunks", [])],
         }
+        missing = [x for x in q.get("expect", []) if not re.search(x, result["text"], re.IGNORECASE)]
+        found = [x for x in q.get("forbid", []) if re.search(x, result["text"], re.IGNORECASE)]
+        if "expect" in q or "forbid" in q:
+            row["check"] = "pass" if not missing and not found else f"FAIL missing={missing} forbidden={found}"
         results.append(row)
         print(f"[{i}] {q['lang']} {q['kind']}: {q['text']}\n    -> {result['text']}\n"
-              f"    links={row['links']} stop={row['stop_reason']} tokens={row['tokens']}\n")
+              f"    links={row['links']} stop={row['stop_reason']} tokens={row['tokens']}"
+              + (f" check={row['check']}" if "check" in row else "") + "\n")
     print(f"{len(results)} questions, total cost ${total:.5f}"
           f", cut off by max_tokens: {sum(r['stop_reason'] == 'max_tokens' for r in results)}")
     if args.out:
