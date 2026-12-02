@@ -160,3 +160,27 @@ def test_billing_reply_links_the_known_provider():
     assert out[1]["links"][0]["url"] == nodes.provider_links("tmobile", "support")
     assert nodes.billing_reply("my bill went up", "en", {}, router)[1:] == []  # unknown provider: text only
     assert nodes.billing_reply("why?", "en", {}, lambda *a: {"playbook_id": "restart"}) is None
+
+
+def test_playbook_title_search_is_merged_and_deduped():
+    queries = []
+
+    def retrieve(query, k):
+        queries.append(query)
+        extra = [{**CHUNKS[1], "score": 0.95}] if query.startswith("Wi-Fi") else []
+        return (extra + CHUNKS)[:k]
+
+    answer = Answerer(client=FakeClient(), retrieve=retrieve)
+    pb = {**nodes.PLAYBOOKS["cell_wifi_calling"], "title": {"en": "Wi-Fi calling", "es": "Llamadas por Wi-Fi"}}
+    got = answer.passages("why my address?", "en", pb)
+    assert queries == ["why my address?", "Wi-Fi calling: why my address?"]
+    assert [c["score"] for c in got] == [0.95, 0.8, 0.6]  # CHUNKS[1] once, at its higher score
+
+
+def test_netflix_question_in_the_wifi_calling_playbook_still_finds_the_speed_guide():
+    """Real index and e5 model: the playbook-title search must not crowd out an unrelated side question."""
+    from signal_doctor.rag.retriever import retrieve
+
+    answer = Answerer(client=FakeClient(), retrieve=retrieve)
+    got = answer.passages("how much speed do I need for netflix?", "en", nodes.PLAYBOOKS["cell_wifi_calling"])
+    assert len(got) == 4 and any(c["source"] == "fcc:broadband-speed-guide" for c in got)

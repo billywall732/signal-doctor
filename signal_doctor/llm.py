@@ -56,6 +56,19 @@ class Answerer:
         self._client, self._retrieve, self.k = client, retrieve, k
         self.unavailable = load_shared()["cap_reached"]
 
+    def passages(self, question: str, lang: str, playbook: dict | None) -> list[dict]:
+        """Top k of two searches: the raw question, and "<playbook title>: <question>" (finds pages that use
+        other words, e.g. VoIP for Wi-Fi calling). The raw search keeps off-topic side questions working."""
+        found = self._retrieve(question, k=self.k)
+        if playbook:
+            found += self._retrieve(f"{playbook['title'][lang]}: {question}", k=self.k)
+        best = {}
+        for c in found:
+            key = (c["source"], c["text"])
+            if key not in best or c["score"] > best[key]["score"]:
+                best[key] = c
+        return sorted(best.values(), key=lambda c: c["score"], reverse=True)[: self.k]
+
     def __call__(self, question: str, lang: str, step: dict | None = None, playbook: dict | None = None) -> dict:
         import anthropic
 
@@ -65,7 +78,7 @@ class Answerer:
             from signal_doctor.rag.retriever import retrieve
 
             self._retrieve = retrieve
-        chunks = self._retrieve(question, k=self.k)
+        chunks = self.passages(question, lang, playbook)
         if self._client is None:
             self._client = anthropic.Anthropic()
         try:
