@@ -103,6 +103,18 @@ def provider_name(pid: str | None, lang: str, kind: str) -> str:
     return t("generic_carrier" if kind == "carrier" else "generic_isp", lang)
 
 
+def billing_reply(text: str, lang: str, ctx: dict, router) -> list | None:
+    """Fixed reply for a typed bill/plan/account question: the provider's support link, no LLM call."""
+    if router is None or router(text, lang, False).get("playbook_id") != "billing_account":
+        return None
+    out = [msg(tx(SHARED["billing_question"], lang))]
+    pid = next((ctx[k] for k in ("carrier", "provider_isp") if ctx.get(k) in PROVIDERS), None)
+    if pid:
+        out.append({"type": "links", "links": [{"label": t("link_support", lang, name=PROVIDERS[pid]["name"]),
+                                                "url": provider_links(pid, "support")}]})
+    return out
+
+
 def fill(text: str, state: dict) -> str:
     """Fill {device} {isp} {carrier} {thing} from the context slots."""
     ctx, lang = state["context"], state["lang"]
@@ -302,6 +314,9 @@ def make_nodes(router: Callable | None = None, llm: Callable | None = None) -> d
         canned = canned_reply(state)
         if canned:
             return wait_for(state["pending"], outbox=canned[0], tools_called=canned[1])
+        billing = billing_reply(state["text"], lang, state["context"], router)
+        if billing:
+            return wait_for(state["pending"], outbox=billing)
         if llm is None or not take_llm_call(state):
             return wait_for(state["pending"], outbox=[msg(tx(SHARED["cap_reached"], lang))])
         step = current_step(state) if state["playbook_id"] else None

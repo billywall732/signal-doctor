@@ -9,6 +9,7 @@ import os
 os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")  # before importing gradio
 
 import html  # noqa: E402
+import sys  # noqa: E402
 
 import gradio as gr  # noqa: E402
 
@@ -159,7 +160,14 @@ def main() -> None:
     password = os.environ.get("SD_PASSWORD")
     if not password and os.environ.get("SPACE_ID"):
         raise SystemExit("SD_PASSWORD is not set: refusing to run the Space without the password")
-    demo.launch(auth=[("family", password)] if password else None, pwa=True, css=CSS,
+    lan = "--lan" in sys.argv  # reachable from a phone on the same Wi-Fi
+    if lan:
+        import socket
+
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+            probe.connect(("192.0.2.1", 80))  # no packet sent; finds this PC's LAN address
+            print(f"On your phone (same Wi-Fi), open: http://{probe.getsockname()[0]}:7860")
+    demo.launch(server_name="0.0.0.0" if lan else None, auth=[("family", password)] if password else None, pwa=True, css=CSS,
                 theme=gr.themes.Base(), footer_links=[])
 
 

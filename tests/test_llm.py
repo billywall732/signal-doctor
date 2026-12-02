@@ -63,7 +63,7 @@ def test_call_settings_and_frozen_cached_system_prompt():
     assert first["model"] == MODEL == "claude-haiku-5-5"
     assert first["max_tokens"] == 250 and first["thinking"] == {"type": "disabled"}
     assert first["output_config"] == {"effort": "low"}
-    assert first["system"] == second["system"] == [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}}]
+    assert first["system"] == second["system"] == SYSTEM  # frozen, no cache_control (under the cache minimum)
     assert first["messages"][0]["content"].endswith("Reply in English.")
     assert second["messages"][0]["content"].endswith("Responde en español.")
 
@@ -124,3 +124,39 @@ def test_graph_shows_the_answer_with_source_links_and_stops_at_the_cap():
         last = session.send("and why is that?")
     assert len(client.calls) == nodes.SESSION_LLM_CAP
     assert last["messages"][0]["text"] == nodes.SHARED["cap_reached"]["en"]
+
+
+def test_prompt_forbids_facts_outside_the_passages():
+    """The model's behavior is checked by the live eval; this pins the rule so a prompt edit can't drop it."""
+    assert "If the sources don't say it, don't state it" in SYSTEM
+    answer, client, _ = make(reply="I don't know for sure. Let's go back to the step.")
+    result = answer("why does wifi calling want my home address?", "en")
+    assert result == {"text": "I don't know for sure. Let's go back to the step.", "links": []}
+    assert client.calls[0]["system"] == SYSTEM
+
+
+@pytest.mark.parametrize("lang,question,reply_start", [
+    ("en", "can you lower my bill or tell me if I'm overpaying?", "That's something only your company can see"),
+    ("es", "¿me pueden bajar la factura? creo que pago de más", "Eso solo lo puede ver tu compañía"),
+])
+def test_billing_question_gets_the_fixed_reply_and_support_link(lang, question, reply_start):
+    """Typed during a step: no LLM call, no citation, the carrier's support page when known."""
+    calls = []
+    router = lambda text, lang, allow_llm: {"playbook_id": "billing_account", "method": "local"}  # noqa: E731
+    session = Session(build_graph(router=router, llm=lambda *a: calls.append(a)), lang)
+    session.start()
+    for turn in ["btn:cell", "btn:cell_wifi_calling", "btn:iphone"]:
+        session.send(turn)
+    view = session.send(question)
+    assert calls == []
+    assert view["messages"][0]["text"].startswith(reply_start)
+    links = [m for m in view["messages"] if m["type"] == "links"]
+    assert all("fcc.gov" not in link["url"] for m in links for link in m["links"])
+
+
+def test_billing_reply_links_the_known_provider():
+    router = lambda text, lang, allow_llm: {"playbook_id": "billing_account"}  # noqa: E731
+    out = nodes.billing_reply("my bill went up", "en", {"carrier": "tmobile"}, router)
+    assert out[1]["links"][0]["url"] == nodes.provider_links("tmobile", "support")
+    assert nodes.billing_reply("my bill went up", "en", {}, router)[1:] == []  # unknown provider: text only
+    assert nodes.billing_reply("why?", "en", {}, lambda *a: {"playbook_id": "restart"}) is None

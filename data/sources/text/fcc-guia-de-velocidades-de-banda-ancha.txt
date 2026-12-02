@@ -1,4 +1,5 @@
 Source: https://www.fcc.gov/consumers/guides/guia-de-velocidades-de-banda-ancha
+Title: Guía de velocidades de banda ancha: velocidad de internet para videos, videollamadas y juegos / Internet speed guide
 Ids: fcc:broadband-speed-guide
 License: Public domain (US federal work, 17 U.S.C. §105)
 Lang: es

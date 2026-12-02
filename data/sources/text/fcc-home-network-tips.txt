@@ -1,4 +1,5 @@
 Source: https://www.fcc.gov/home-network-tips
+Title: Home network tips: Wi-Fi router placement, speed and devices / Consejos para la red de la casa: dónde poner el router, velocidad y aparatos
 Ids: fcc:home-network-tips
 License: Public domain (US federal work, 17 U.S.C. §105)
 Lang: en

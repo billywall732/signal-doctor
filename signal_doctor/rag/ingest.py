@@ -37,9 +37,10 @@ def load_documents(text_dir: Path = TEXT_DIR) -> list[Document]:
         head, _, body = path.read_text(encoding="utf-8").partition("\n\n")
         meta = dict(line.split(": ", 1) for line in head.splitlines())
         metadata = {"file": path.name, "source": meta["Ids"], "url": meta["Source"],
-                    "license": meta["License"], "lang": meta["Lang"]}
+                    "license": meta["License"], "lang": meta["Lang"], "title": meta.get("Title", path.stem)}
         docs.append(Document(text=body.strip(), metadata=metadata,
-                             excluded_embed_metadata_keys=list(metadata),  # embed the text only
+                             # embed "title: ..." + the passage, so a "Wi-Fi calling" question finds the VoIP page
+                             excluded_embed_metadata_keys=[k for k in metadata if k != "title"],
                              excluded_llm_metadata_keys=list(metadata)))
     return docs
 

@@ -32,26 +32,33 @@ CONTAINERS = {"fcc": ("main", None), "openwrt": ("div", "dw-content-page")}
 
 FCC = "https://www.fcc.gov/"
 ALLOWLIST = [
-    {"name": "fcc-broadband-speed-guide", "ids": ["fcc:broadband-speed-guide"], "lang": "en",
+    {"name": "fcc-broadband-speed-guide", "title": "Broadband speed guide: internet speed needed for streaming, video calls and games / Velocidad de internet para videos, videollamadas y juegos",
+     "ids": ["fcc:broadband-speed-guide"], "lang": "en",
      "url": FCC + "consumers/guides/broadband-speed-guide", "license": PD},
-    {"name": "fcc-guia-de-velocidades-de-banda-ancha", "ids": ["fcc:broadband-speed-guide"], "lang": "es",
+    {"name": "fcc-guia-de-velocidades-de-banda-ancha", "title": "Guía de velocidades de banda ancha: velocidad de internet para videos, videollamadas y juegos / Internet speed guide",
+     "ids": ["fcc:broadband-speed-guide"], "lang": "es",
      "url": FCC + "consumers/guides/guia-de-velocidades-de-banda-ancha", "license": PD},
-    {"name": "fcc-home-network-tips", "ids": ["fcc:home-network-tips"], "lang": "en",
+    {"name": "fcc-home-network-tips", "title": "Home network tips: Wi-Fi router placement, speed and devices / Consejos para la red de la casa: dónde poner el router, velocidad y aparatos",
+     "ids": ["fcc:home-network-tips"], "lang": "en",
      "url": FCC + "home-network-tips", "license": PD,
      "drop": [r"^Need Home Internet Service\?[\s\S]*"]},  # low-cost plan referrals, not fixes
-    {"name": "fcc-voip-and-911-service", "ids": ["fcc:wifi-calling"], "lang": "en",
+    {"name": "fcc-voip-and-911-service", "title": "Wi-Fi calling and internet phone (VoIP) calls to 911 / Llamadas por Wi-Fi e internet (VoIP) al 911",
+     "ids": ["fcc:wifi-calling"], "lang": "en",
      "url": FCC + "consumers/guides/voip-and-911-service", "license": PD},
-    {"name": "fcc-emergency", "ids": ["fcc:internet-outages", "fcc:wireless-outages"], "lang": "en",
+    {"name": "fcc-emergency", "title": "Internet and phone outages and emergencies / Apagones y cortes de internet y teléfono en emergencias",
+     "ids": ["fcc:internet-outages", "fcc:wireless-outages"], "lang": "en",
      "url": FCC + "emergency", "license": PD,
      "drop": [r"^Emergency communications tips: Don't be scared, be prepared\.$", r"^ASL [Vv]ideo: .*$"]},  # captions
     # config-heavy wiki pages: keep only the plain-language sections (headings that start with these)
     # and drop (regex, multiline) admin-only lines
-    {"name": "openwrt-wifi-channels", "ids": ["openwrt:wifi-channels"], "lang": "en",
+    {"name": "openwrt-wifi-channels", "title": "Wi-Fi channels and channel width / Canales del Wi-Fi y ancho de canal",
+     "ids": ["openwrt:wifi-channels"], "lang": "en",
      "url": "https://openwrt.org/docs/guide-user/network/wifi/basic", "license": CC,
      "keep": ["htmode: Wi-Fi channel width"],
      "drop": [r"^(V?HT\d+[+-]? (Very )?High Throughput|NOHT disables).*$",
               r" Edit htmode options in the file /etc/config/wireless.*$"]},
-    {"name": "openwrt-wifi-placement", "ids": ["openwrt:wifi-placement"], "lang": "en",
+    {"name": "openwrt-wifi-placement", "title": "Wi-Fi router placement and wired connections / Dónde poner el router y conexiones por cable",
+     "ids": ["openwrt:wifi-placement"], "lang": "en",
      "url": "https://openwrt.org/docs/guide-user/network/architecture/components", "license": CC,
      "keep": ["Use of physical connections"]},  # the rest is switch/cable shopping and "don't use mesh"
 ]
@@ -173,7 +180,9 @@ def clean_fcc(lines: list[str]) -> list[str]:
 
 
 def header(entry: dict, fetched: str) -> str:
-    return (f"Source: {entry['url']}\nIds: {', '.join(entry['ids'])}\nLicense: {entry['license']}\n"
+    # Title (EN / ES) is embedded with every passage: helps questions worded differently or in the other language
+    return (f"Source: {entry['url']}\nTitle: {entry.get('title', entry['name'])}\nIds: {', '.join(entry['ids'])}\n"
+            f"License: {entry['license']}\n"
             f"Lang: {entry['lang']}\nFetched: {fetched}\n\n")
 
 

@@ -16,7 +16,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from signal_doctor.graph.nodes import fill  # noqa: E402
+from signal_doctor.graph.nodes import billing_reply, fill  # noqa: E402
 from signal_doctor.llm import Answerer  # noqa: E402
 from signal_doctor.playbooks import load_playbooks  # noqa: E402
 
@@ -74,7 +74,10 @@ def main() -> None:
         seen["chunks"] = retrieve(query, k=k)
         return seen["chunks"]
 
+    from signal_doctor.rag.router import Router
+
     answer = Answerer(client=recorder, retrieve=recording_retrieve)
+    router = Router(client=object())  # local check only (allow_llm=False), same as the graph's billing check
     playbooks = load_playbooks()
     questions = yaml.safe_load((ROOT / "eval" / "offscript.yaml").read_text(encoding="utf-8"))
     total, results = 0.0, []
@@ -86,14 +89,19 @@ def main() -> None:
         recorder.last = None
         step = pb["steps"][q["step"]]
         step = {**step, "say": {q["lang"]: fill(step["say"][q["lang"]], {"context": {}, "lang": q["lang"]})}}
-        result = answer(q["text"], q["lang"], step, pb)
+        seen.pop("chunks", None)
+        billing = billing_reply(q["text"], q["lang"], {}, router)
+        if billing:  # the graph answers these itself: no API call
+            result = {"text": billing[0]["text"], "links": []}
+        else:
+            result = answer(q["text"], q["lang"], step, pb)
         r = recorder.last
         u = r.usage if r else None
         total += cost(u) if u else 0
         row = {
             "n": i, "lang": q["lang"], "kind": q["kind"], "question": q["text"], "answer": result["text"],
             "links": [link["url"] for link in result["links"]],
-            "stop_reason": r.stop_reason if r else "api_error",
+            "stop_reason": "fixed_reply" if billing else r.stop_reason if r else "api_error",
             "tokens": None if u is None else {
                 "in": u.input_tokens, "out": u.output_tokens,
                 "cache_write": getattr(u, "cache_creation_input_tokens", 0),
