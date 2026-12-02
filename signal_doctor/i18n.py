@@ -27,6 +27,10 @@ STRINGS = {
         "link_coverage": "{name} coverage map",
         "link_support": "{name} support page",
         "link_fcc": "FCC Broadband Map",
+        "why": "Why?",
+        "type_here": "Type what's going on, or ask a question",
+        "summary_yours": "Your summary (copy it and text it to Billy)",
+        "summary_english": "English copy for Billy",
     },
     "es": {
         "summary_header": "Resumen de Signal Doctor",
@@ -54,6 +58,10 @@ STRINGS = {
         "link_coverage": "Mapa de cobertura de {name}",
         "link_support": "Página de ayuda de {name}",
         "link_fcc": "Mapa de banda ancha de la FCC",
+        "why": "¿Por qué?",
+        "type_here": "Escribe qué está pasando o haz una pregunta",
+        "summary_yours": "Tu resumen (cópialo y mándaselo a Billy por mensaje)",
+        "summary_english": "Copia en inglés para Billy",
     },
 }
 
