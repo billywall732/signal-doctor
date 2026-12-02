@@ -58,5 +58,5 @@ steps:
     risk: high
     warning: {en: "Changing router settings by hand can knock every device offline if something goes wrong. Text Billy before doing this.", es: "Cambiar los ajustes del router a mano puede dejar sin conexión a todos los dispositivos si algo sale mal. Escríbele a Billy antes de hacer esto."}
 links: [isp.support]
-sources: [own, openwrt:wifi-channels, archwiki:wireless-channels]
+sources: [own, openwrt:wifi-channels]
 tip: {en: "Tip: in apartments, the 5 GHz Wi-Fi network is usually the less crowded one.", es: "Consejo: en los departamentos, la red de Wi-Fi de 5 GHz suele ser la menos llena."}

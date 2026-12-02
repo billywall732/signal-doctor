@@ -49,7 +49,7 @@ If two pins conflict when resolving, tell me which and propose the smallest chan
 
 **Content and licensing**
 - Steps come only from my playbook YAML (fixed decision tree). The LLM never invents steps.
-- Ingest only: my playbooks, FCC consumer guides (US federal works, public domain under 17 U.S.C. §105; skip third-party images), selected OpenWrt wiki pages (CC BY-SA 4.0) and selected Arch Wiki pages (GNU FDL 1.3 or later). Record every page in `data/sources/SOURCES.md` with URL, license and date fetched, and credit them in README.
+- Ingest only: FCC consumer guides (US federal works, public domain under 17 U.S.C. §105; skip third-party images) and selected OpenWrt wiki pages (CC BY-SA 4.0). No Arch Wiki. Playbooks are not ingested (the current step and playbook go to the LLM directly). Cleaned text lives in `data/sources/text/` (committed; raw HTML in `data/sources/raw/` is gitignored), and `data/sources/LICENSE.md` lists every file's URL, license and date fetched. Credit them in README.
 - Apple, Google, carrier, ISP and modem/router maker pages are **linked only**, never fetched into the index or copied.
 - `fetch_sources.py` uses an explicit URL allowlist; propose the list to me first (about 10–20 pages total), then fetch only what I approve.
 

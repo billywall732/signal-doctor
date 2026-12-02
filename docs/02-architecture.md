@@ -94,8 +94,9 @@ signal-doctor/
 │  ├─ providers.yaml            # outage / coverage / support URLs (verified by hand)
 │  ├─ lights_generic.yaml
 │  └─ sources/
-│     ├─ SOURCES.md             # every page: URL, license, date fetched
-│     ├─ fcc/  openwrt/  archwiki/   # markdown copies with license header
+│     ├─ LICENSE.md             # every file: URL, license, date fetched
+│     ├─ text/                  # cleaned FCC + OpenWrt text with license header (committed)
+│     └─ raw/                   # saved/downloaded HTML (gitignored)
 ├─ scripts/
 │  ├─ fetch_sources.py          # allowlist of approved URLs only
 │  └─ translate_playbooks.py    # one-time: Haiku drafts say.es / why.es, you review

@@ -1,7 +1,7 @@
 """Build data/sources/text/ from the approved allowlist (nothing else is ever fetched).
 
 FCC pages: fcc.gov blocks scripts, so Billy saves them from a browser as data/sources/raw/fcc-<slug>.html
-and this script only reads them. OpenWrt and Arch Wiki pages are downloaded, and saved only if the page
+and this script only reads them. OpenWrt wiki pages are downloaded, and saved only if the page
 footer shows the expected license. raw/ is gitignored; the cleaned text and LICENSE.md are committed.
 
     python scripts/fetch_sources.py
@@ -21,15 +21,13 @@ USER_AGENT = "signal-doctor-fetch/0.1"  # honest UA; OpenWrt shows a bot check t
 
 PD = "Public domain (US federal work, 17 U.S.C. §105)"
 CC = "CC BY-SA 4.0"
-FDL = "GNU FDL 1.3 or later"
 LICENSE_URLS = {
     CC: "https://creativecommons.org/licenses/by-sa/4.0/",
-    FDL: "https://www.gnu.org/licenses/fdl-1.3.html",
 }
 # text that must be in the downloaded page before anything is saved
-LICENSE_MARKERS = {CC: "CC Attribution-Share Alike 4.0 International", FDL: "GNU Free Documentation License 1.3 or later"}
+LICENSE_MARKERS = {CC: "CC Attribution-Share Alike 4.0 International"}
 # (tag, id-or-class) of the element that holds the article
-CONTAINERS = {"fcc": ("main", None), "openwrt": ("div", "dw-content-page"), "archwiki": ("div", "mw-content-text")}
+CONTAINERS = {"fcc": ("main", None), "openwrt": ("div", "dw-content-page")}
 
 FCC = "https://www.fcc.gov/"
 ALLOWLIST = [
@@ -53,9 +51,6 @@ ALLOWLIST = [
     {"name": "openwrt-wide-area-wifi", "ids": ["openwrt:wide-area-wifi"], "lang": "en",
      "url": "https://openwrt.org/docs/guide-user/network/wifi/wide.area.wifi", "license": CC,
      "keep": ["Introduction", "Acess Point Configuration"]},  # sic: the page's own spelling
-    {"name": "archwiki-wireless-channels", "ids": ["archwiki:wireless-channels"], "lang": "en",
-     "url": "https://wiki.archlinux.org/title/Network_configuration/Wireless", "license": FDL,
-     "keep": ["Respecting the regulatory domain", "Power saving"]},
 ]
 
 SKIP = {"script", "style", "nav", "header", "footer", "aside", "form", "pre", "noscript", "svg", "button", "img"}
@@ -192,7 +187,7 @@ def license_md(rows: list[tuple[dict, str]]) -> str:
         lic = entry["license"]
         lic = f"[{lic}]({LICENSE_URLS[lic]})" if lic in LICENSE_URLS else lic
         out.append(f"| text/{entry['name']}.txt | {entry['url']} | {lic} | {fetched} |")
-    out += ["", "OpenWrt wiki pages: © OpenWrt wiki contributors. Arch Wiki pages: © ArchWiki contributors.",
+    out += ["", "OpenWrt wiki pages: © OpenWrt wiki contributors.",
             "These extracts are shared under the same licenses as their originals.", ""]
     return "\n".join(out)
 
